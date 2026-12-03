@@ -18,5 +18,10 @@
       "root": "tools/server/tests",
       "pythonVersion": "3.10",
     },
+    {
+      // uses X | Y union syntax
+      "root": "parkville",
+      "pythonVersion": "3.10",
+    },
   ],
  }
