@@ -153,3 +153,9 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+
+# Parkville C++ local files
+parkville_cpp/build/
+.env
+.env.*
+!.env.example
