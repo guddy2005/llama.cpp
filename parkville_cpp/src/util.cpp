@@ -2,6 +2,7 @@
 
 #include <cctype>
 #include <fstream>
+#include <iostream>
 #include <sstream>
 #include <sys/stat.h>
 #ifdef _WIN32
@@ -93,8 +94,9 @@ Regex::Regex(const std::string& pattern, bool icase) : pattern(pattern) {
         if (icase) flags |= std::regex::icase;
         re_ = std::regex(pattern, flags);
         valid_ = true;
-    } catch (const std::regex_error&) {
+    } catch (const std::regex_error& e) {
         valid_ = false;
+        std::cerr << "[INVALID REGEX] " << e.what() << " | code=" << e.code() << " | pattern=" << pattern << std::endl;
     }
 }
 

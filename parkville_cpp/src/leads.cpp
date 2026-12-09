@@ -91,7 +91,7 @@ Lead Lead::from_row(const std::map<std::string, std::string>& row) {
 namespace {
 // (?<!\d)\+?[\d][\d\s().\-]{8,17}\d(?!\d)
 const Regex PHONE_CANDIDATE_RE(
-    "(?<![0-9])\\+?[0-9][0-9\\s().\\-]{8,17}[0-9](?![0-9])");
+    "(^|[^0-9])(\\+?[0-9][0-9\\s().\\-]{8,17}[0-9])([^0-9]|$)");
 const Regex NON_DIGIT_RE("[^0-9]");
 }  // namespace
 
@@ -102,7 +102,7 @@ std::string normalize_phone(const std::string& text) {
     std::string::const_iterator search_start = text.cbegin();
     std::smatch m;
     while (std::regex_search(search_start, text.cend(), m, cand_re)) {
-        std::string cand = m.str();
+        std::string cand = m[2].str();
         std::string digits;
         for (char c : cand) if (isdigit((unsigned char)c)) digits += c;
         if (digits.empty()) { search_start = m.suffix().first; continue; }
