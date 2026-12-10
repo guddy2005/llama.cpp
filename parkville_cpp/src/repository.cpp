@@ -290,7 +290,7 @@ struct MySQLRepository::Impl {
         return true;
     }
 
-    static const char* SCHEMA[];
+    static const char* SCHEMA[4];
 
     void ensure_schema() {
         if (!connect()) return;
@@ -366,7 +366,7 @@ struct MySQLRepository::Impl {
     std::string q(const std::string& s) { return "'" + esc(s) + "'"; }
 };
 
-const char* MySQLRepository::Impl::SCHEMA[] = {
+const char* MySQLRepository::Impl::SCHEMA[4] = {
     "CREATE TABLE IF NOT EXISTS agent_sessions ("
     "session_id VARCHAR(64) PRIMARY KEY,"
     "stage VARCHAR(32) NOT NULL DEFAULT 'opening',"

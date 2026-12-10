@@ -800,9 +800,24 @@ std::pair<KnowledgeResponse, bool> ParkvilleAgent::retrieve(
     if (queries_j.is_array())
         for (const auto& q : queries_j)
             if (q.is_string()) queries.push_back(q.get<std::string>());
-    if (!queries.empty())
-        return {retrieve_many(queries, exclude), false};
+    if (!queries.empty()) {
+    if (queries.size() == 1) {
+        KnowledgeResponse kr = knowledge->retrieve(
+            queries.front(), "",
+            config.top_k + (int)exclude.size(), exclude
+        );
 
+        if (kr.results.empty() && !exclude.empty()) {
+            kr = knowledge->retrieve(
+                queries.front(), "", config.top_k, {}
+            );
+        }
+
+        return {kr, false};
+    }
+
+    return {retrieve_many(queries, exclude), false};
+}
     std::string context_terms;
     int words = 0;
     {
@@ -1611,6 +1626,8 @@ void ParkvilleAgent::pipeline(
     std::string engine = "llm";
     bool cancelled_turn = false;
     bool early_abort = false;
+    std::vector<std::string> stream_rejection_issues;
+
 
     // streaming generation with per-sentence validation
     bool stream_abort = false;
@@ -1642,9 +1659,11 @@ void ParkvilleAgent::pipeline(
                         EvalReport frag = evaluation->validate_fragment(
                             ready, facts, allowed_text, evidence);
                         if (frag.critical()) {
-                            early_abort = true;
-                            stream_abort = true;
-                        }
+    stream_rejection_issues = frag.critical_issues;
+    early_abort = true;
+    stream_abort = true;
+    return;
+}
                     }
                 }
                 return;
@@ -1728,8 +1747,13 @@ void ParkvilleAgent::pipeline(
     auto te = Clock::now();
     EvalReport report;
     if (early_abort) {
-        report.critical_issues.push_back("stream_fragment_rejected");
-    } else {
+    report.critical_issues.push_back("stream_fragment_rejected");
+    report.critical_issues.insert(
+        report.critical_issues.end(),
+        stream_rejection_issues.begin(),
+        stream_rejection_issues.end()
+    );
+}     else {
         report = evaluation->evaluate(
             answer, facts, allowed_text, perception.language, state.history,
             allow_similar, decision.intent, same_intent, evidence,

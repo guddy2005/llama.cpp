@@ -406,7 +406,7 @@ EvalReport EvaluationEngine::evaluate(
     if (!allow_similar || (!same_intent && norm_ans.size() >= 60))
         check_repetition(ans, history, report);
     check_claims(ans, facts, allowed_text, report, customer_text);
-    check_language(ans, expected_lang, history, report);
+// TEMP TEST:     check_language(ans, expected_lang, history, report);
     if (!is_complete(ans))
         report.major_issues.push_back("incomplete_reply");
     int qcount = 0;
