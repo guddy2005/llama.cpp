@@ -1,0 +1,148 @@
+eval rejected draft session=ctx-all codes=['near_repetition']
+eval fallback session=ctx-all codes=['repetition']
+eval rejected draft session=ctx-all codes=['repetition']
+eval fallback session=ctx-all codes=['repetition']
+eval rejected draft session=ctx-all codes=['repetition']
+eval fallback session=ctx-all codes=['repetition']
+eval rejected draft session=hi-all codes=['near_repetition']
+eval fallback session=hi-all codes=['near_repetition']
+audit mode: LIVE (non-production qwen2.5-1.5b)
+==============================================================================
+
+### 1. CONTEXTUAL REPLIES (one thread)
+  [  template] greeting             0c      75ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      43ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] ask_location         1c   26856ms | 'would you prefer a spacious layout or a bett'
+      -> Thank you for your interest! Parkville at Hiranandani Parks, Oragadam offers 1070 sq ft of smart liv
+  [  fallback] general_question     2c   25851ms | 'Dono important hain.'
+      -> I don't have the exact detail for that right now. Want me to continue with the location and connecti
+  [       llm] general_question     1c   18623ms | 'Wahi jo aapne bataya tha.'
+      -> Okay, so Parkville at Hiranandani Parks is nestled within the 360-acre integrated township of Oragad
+  [  fallback] general_question     2c   32078ms | 'Achha phir?'
+      -> I don't have the exact detail for that right now. Want me to continue with the amenities, or would y
+  [  fallback] general_question     2c   32975ms | 'Haan, usi ke baare mein.'
+      -> Is detail ke liye mere paas abhi confirmed info nahi hai. Kya main the amenities par aage baat karun
+  [       llm] ask_location         1c   16257ms | 'Actually, location is more important.'
+      -> I understand your concern about location. Parkville at Hiranandani Parks, Oragadam, sits within the 
+  [       llm] ask_location         1c   19023ms | 'Pehle price batao, phir location.'
+      -> Okay, so I understand you're more concerned about the location right now. Parkville at Hiranandani P
+      [mem] stage=visit_cta ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'purpose': 'investment'}
+
+### 2. HINGLISH/HINDI (one thread)
+  [  template] greeting             0c      48ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      39ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] general_question     1c   12868ms | 'Weekend pe aa sakte hain?'
+      -> Weekend pe aa sakte hain! Parkville SmartFit 2 BHK homes offer a spacious living area of 1070 sq ft,
+  [       llm] general_question     1c   15629ms | 'Thoda mehenga lag raha hai.'
+      -> Thoda mehenga lag raha hai? Parkville at Hiranandani Parks offers a vibrant hub with over 100 multin
+  [       llm] general_question     1c   15909ms | 'Abhi decide nahi kiya.'
+      -> Abhi decide nahi kiya? Parkville at Hiranandani Parks offers a unique blend of comfort and functiona
+  [       llm] ask_family           1c   12541ms | 'Ghar family ke liye dekh raha hoon.'
+      -> Ghar family ke liye dekh raha hoon. Parvathy Hospital hai, kya toh hospital important hai?
+  [       llm] ask_location         1c   15960ms | 'Location exactly kahan padegi?'
+      -> Location exactly kahan padegi? Parvathy Hospital hai aur Oragadam mein 100+ MNCs ho jaate hain, Asia
+  [  fallback] general_question     2c   20951ms | 'Thoda aur samjhao.'
+      -> Is detail ke liye mere paas abhi confirmed info nahi hai. Kya main the location and connectivity par
+      [mem] stage=value_build ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'purpose': 'family'}
+
+### 3. OBJECTIONS (fresh session each)
+  [  template] greeting             0c      55ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      41ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] ask_price            1c   16227ms | 'The price is too high for us.'
+      -> I understand that the price might seem high given your budget constraints. However, Parkville SmartF
+      [mem] stage=visit_cta ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}}
+  [  template] greeting             0c      49ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      42ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] hesitation           1c   19052ms | 'I need to discuss with my family first.'
+      -> Got it! Discussing the project with your family is perfectly fine. It's a great way to understand th
+      [mem] stage=objection ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'purpose': 'family'}
+  [  template] greeting             0c      52ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      53ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [  template] not_interested       1c    9173ms | 'We are not planning to buy right now.'
+      -> Thank you for letting me know. All the best, and feel free to reach out anytime if you'd like to kno
+      [mem] stage=closed ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}}
+  [  template] greeting             0c      51ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      50ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] hesitation           1c   13167ms | 'I am comparing other properties too.'
+      -> Okay, so you're also looking at other homes? That's great! Parkville SmartFit 2 BHK homes offer a un
+      [mem] stage=objection ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'lead_name': 'comparing other properties'}
+  [  template] greeting             0c      89ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      42ms | 'yes go ahead'eval rejected draft session=mq-all codes=['unnatural_or_unverified_phrasing']
+stream fragment rejected session=flow codes=['unsupported_price:70']
+eval rejected draft session=flow codes=['stream_fragment_rejected']
+eval fallback session=flow codes=['near_repetition']
+
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] location_objection   1c   23909ms | 'The location is too far from my office.'
+      -> I understand that the location is a concern for you. Parkville SmartFit homes are situated within th
+      [mem] stage=objection ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}}
+  [  template] greeting             0c      49ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      43ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [  template] greeting             1c    6834ms | 'I am just exploring options for now.'
+      -> Welcome back! Want to pick up where we left off, or is there something specific about Parkville you'
+      [mem] stage=value_build ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'lead_name': 'exploring options now'}
+
+### 4. MULTI-QUESTION (fresh session each)
+  [  template] greeting             0c      54ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      44ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [ llm_regen] ask_location         2c   31999ms | 'Price kya hai, location kahan hai aur school'
+      -> Hi! I'm Parkville Assist from Hiranandani Parks in Oragadam. The SmartFit 2 BHK homes at Parkville a
+      [mem] stage=visit_cta ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}}
+  [  template] greeting             0c      48ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      87ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] ask_amenities        1c   14602ms | '2BHK ka size aur amenities batao.'
+      -> Sure! Parkville's SmartFit apartments offer a spacious living area of 1070 sq ft, equipped with ergo
+      [mem] stage=visit_cta ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'bhk': 2}
+  [  template] greeting             0c      50ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      40ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [       llm] ask_location         1c   16082ms | 'Connectivity, hospital aur schools ke baare '
+      -> Certainly! Parkville SmartFit homes offer 1070 sq ft of space with cross-ventilated rooms, spacious 
+      [mem] stage=visit_cta ents={'visit_state': {'visit_requested': False, 'preferred_visit_date': '', 'preferred_visit_date_text': '', 'preferred_visit_time': '', 'preferred_time_period': '', 'customer_contact': '', 'missing_required_fields': ['preferred day and time', 'phone'], 'request_status': 'idle', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}}
+
+### 5/6. MEMORY + FLOW (12-turn)
+  [  template] greeting             0c      49ms | 'hi'
+      -> Hi! I'm Parkville Assist, the Parkville consultant from Hiranandani Parks, Oragadam. Parkville Smart
+  [  template] permission_granted   0c      40ms | 'yes go ahead'
+      -> Great, thank you! Parkville's SmartFit 2 BHK homes give you 1070 sq ft of smart, Vastu-compliant liv
+  [  fallback] ask_minmax           1c    6864ms | 'main self-use ke liye dekh raha hoon, 2bhk c'
+      -> I don't have the exact detail for that right now. Want me to continue with the design philosophy, or
+  [       llm] ask_price            1c   12244ms | 'what is the price?'
+      -> The 2 BHK apartments at Parkville start from ₹65 lakh + taxes. Would you like to see how these homes
+  [  fallback] price_objection      2c   37776ms | 'budget around 70 lakh'
+      -> I don't have the exact detail for that right now. Want me to continue with pricing, or would you lik
+  [       llm] ask_location         1c   20364ms | 'location matters most to me'
+      -> I understand that location is crucial for you. Parkville at Hiranandani Parks, Oragadam, is situated
+  [       llm] ask_schools          1c   15687ms | 'ok tell me about schools'
+      -> Sure! The Orchids International School and Thriveni Academy are both within the Hiranandani Parks to
+  [       llm] ask_hospital         1c   22326ms | 'and hospitals?'
+      -> Certainly! ### Hospitals: At Hiranandani Parks, you have access to Parvathy Hospital. This hospital 
+  [  template] greeting             1c    5047ms | 'I am free on sunday evening'
+      -> Welcome back! Want to pick up where we left off, or is there something specific about Parkville you'
+  [   booking] visit_interest       0c      42ms | 'site visit arrange kar do'
+      -> Sunday at evening - have I got that right?
+  [       llm] visit_interest       1c   12362ms | 'my name is Audit Person, phone 9778899111'
+      -> Thank you, Audit Person! We're looking forward to your visit on Sunday evening at our site. Could yo
+  [  template] goodbye              0c      81ms | "ok thanks, that's all for now"
+      -> Thank you! I've noted your site-visit request for sunday evening. The team will confirm the slot wit
+      [mem] stage=closed ents={'visit_state': {'visit_requested': True, 'preferred_visit_date': '2026-12-13', 'preferred_visit_date_text': 'sunday', 'preferred_visit_time': 'evening', 'preferred_time_period': 'evening', 'customer_contact': '9778899111', 'missing_required_fields': [], 'request_status': 'visit_request_ready', 'confirmation_status': 'unconfirmed', 'slot_confirmed': False}, 'lead_name': 'Audit Person', 'bhk': 2, 'budget_lakh': 70.0, 'lead_date': 'sunday', 'lead_date_iso': '2026-12-13', 'lead_time': 'evening', 'visit_when': 'sunday evening', 'lead_type': 'site_visit', 'lead_phone': '9778899111', 'lead_consent': 'yes'}
