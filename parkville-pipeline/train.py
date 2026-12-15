@@ -40,7 +40,7 @@ def make_example(r):
 
 ds = Dataset.from_list([make_example(r) for r in rows])
 
-model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float32)
+model = AutoModelForCausalLM.from_pretrained(MODEL)
 model.config.use_cache = False
 
 lora = LoraConfig(

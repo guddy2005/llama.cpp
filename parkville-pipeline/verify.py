@@ -39,7 +39,7 @@ if not ok:
 
 # 3. quick generation check (3 prompts, one per language mode)
 tok = AutoTokenizer.from_pretrained(str(FINAL))
-base = AutoModelForCausalLM.from_pretrained(BASE, dtype=torch.float32)
+base = AutoModelForCausalLM.from_pretrained(BASE)
 model = PeftModel.from_pretrained(base, str(FINAL))
 model.eval()
 
