@@ -1,12 +1,22 @@
-"""Run the full pipeline: scrape -> build dataset -> train -> verify.
+"""Run the full pipeline: scrape -> build dataset -> train -> verify -> export GGUF.
 
-Usage: python run_all.py [--skip-scrape] [--skip-train]
+Usage:
+    python run_all.py [--url https://site.com/page] [--skip-scrape] [--skip-train]
+                      [--skip-export] [--max-pages 40] [--name parkville-voice]
 """
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
+
+
+def arg_value(flag):
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return None
 
 
 def step(name, script, args=None):
@@ -22,13 +32,24 @@ def step(name, script, args=None):
 def main():
     skip_scrape = "--skip-scrape" in sys.argv
     skip_train = "--skip-train" in sys.argv
+    skip_export = "--skip-export" in sys.argv
+    url = arg_value("--url")
+    name = arg_value("--name") or "parkville-voice"
+    max_pages = arg_value("--max-pages") or "25"
+
+    scrape_args = []
+    if url:
+        scrape_args += ["--url", url]
+    scrape_args += ["--max-pages", max_pages]
 
     if not skip_scrape:
-        step("STEP 1/4 scrape", "scrape.py")
-    step("STEP 2/4 build dataset", "build_dataset.py")
+        step("STEP 1/5 scrape", "scrape.py", scrape_args)
+    step("STEP 2/5 build dataset", "build_dataset.py")
     if not skip_train:
-        step("STEP 3/4 train (fresh LoRA, ~1-1.5h on CPU)", "train.py")
-    step("STEP 4/4 verify", "verify.py")
+        step("STEP 3/5 train (fresh LoRA, ~1-2h on CPU)", "train.py")
+    step("STEP 4/5 verify", "verify.py")
+    if not skip_export:
+        step("STEP 5/5 export GGUF", "export_model.py", ["--name", name])
     print("\nPIPELINE COMPLETE")
 
 

@@ -1,8 +1,15 @@
-"""Scrape houseofhiranandani.com pages related to Parkville / Oragadam / Hiranandani Parks.
+"""Scrape a website and collect keyword-matched fact sentences.
 
-Saves raw page text to scraped_text/ and keyword-matched fact sentences to scraped_facts.json.
-Only text is saved - no facts are trusted until build_dataset.py whitelists them.
+Saves raw page text to scraped_text/ and candidate fact sentences to
+scraped_facts.json. Facts are NOT trusted until build_dataset.py whitelists
+them into the training dataset.
+
+Usage:
+    python scrape.py                          # default Parkville/Hiranandani seeds
+    python scrape.py --url https://example.com/page
+    python scrape.py --url URL --max-pages 40 --keywords "parkville|oragadam"
 """
+import argparse
 import json
 import re
 import sys
@@ -15,16 +22,20 @@ import lxml.html
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = "https://www.hiranandanicommunities.com"
-ALLOWED_HOSTS = ("hiranandanicommunities.com", "houseofhiranandani.com")
 OUT = Path(__file__).parent / "scraped_text"
 OUT.mkdir(exist_ok=True)
 
-KEYWORDS = re.compile(
+DEFAULT_BASE = "https://www.hiranandanicommunities.com"
+DEFAULT_SEEDS = [
+    "/projects/chennai-oragadam/hiranandani-parks/parkville-2-bhk-apartments",
+    "/projects/chennai-oragadam/hiranandani-parks",
+    "/projects/chennai-oragadam",
+]
+
+DEFAULT_KEYWORDS = (
     r"parkville|oragadam|hiranandani parks|smartfit|minmax|vastu|"
     r"orchids|thriveni|parvathy|golf|club de royale|amenit|possession|"
-    r"2\s?bhk|3\s?bhk|plot|school|hospital",
-    re.IGNORECASE,
+    r"2\s?bhk|3\s?bhk|plot|school|hospital"
 )
 
 SESSION = requests.Session()
@@ -34,7 +45,6 @@ SESSION.headers.update({
     "Accept-Language": "en-US,en;q=0.9",
 })
 TIMEOUT = 20
-MAX_PAGES = 25
 
 
 def fetch(url):
@@ -65,25 +75,36 @@ def page_text(html):
     return "\n".join(ln for ln in lines if ln)
 
 
-def same_site(url):
-    return any(urlparse(url).netloc.endswith(h) for h in ALLOWED_HOSTS)
-
-
 def main():
-    print("STEP 1/4: scrape houseofhiranandani.com")
-    seen, queue, pages = set(), [BASE + "/"], []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", help="seed URL to crawl (same-domain links followed)")
+    ap.add_argument("--max-pages", type=int, default=25)
+    ap.add_argument("--keywords", default=DEFAULT_KEYWORDS,
+                    help="regex for fact sentences and link priority")
+    args = ap.parse_args()
 
-    # Parkville / Hiranandani Parks / Oragadam seeds on hiranandanicommunities.com
-    for seed in [
-        "/projects/chennai-oragadam/hiranandani-parks/parkville-2-bhk-apartments",
-        "/projects/chennai-oragadam/hiranandani-parks",
-        "/projects/chennai-oragadam",
-    ]:
-        queue.append(BASE + seed)
+    kw = re.compile(args.keywords, re.IGNORECASE)
+    link_kw = re.compile(args.keywords, re.IGNORECASE)
 
-    # seed with homepage, then discover keyword-matching links breadth-first
-    while queue and len(pages) < MAX_PAGES:
-        url = queue.pop(0)
+    if args.url:
+        seed = args.url
+        host = urlparse(seed).netloc
+        base = f"{urlparse(seed).scheme}://{host}"
+        queue = [seed]
+    else:
+        host = "hiranandanicommunities.com"
+        base = DEFAULT_BASE
+        queue = [base + "/"] + [base + s for s in DEFAULT_SEEDS]
+
+    def same_site(url):
+        return urlparse(url).netloc == host or urlparse(url).netloc.endswith("." + host)
+
+    print(f"STEP 1/5: scrape {base}")
+    seen, pages = set(), []
+    extra_links = []
+
+    while (queue or extra_links) and len(pages) < args.max_pages:
+        url = queue.pop(0) if queue else extra_links.pop(0)
         if url in seen or not same_site(url):
             continue
         seen.add(url)
@@ -95,7 +116,6 @@ def main():
         (OUT / f"{name}.txt").write_text(page_text(html), encoding="utf-8")
         print(f"  fetched {url} -> {name}.txt")
 
-        # discover more Parkville/Parks/Oragadam links on every page
         try:
             doc = lxml.html.fromstring(html)
         except Exception:
@@ -103,9 +123,10 @@ def main():
         if doc is not None:
             for a in doc.xpath("//a[@href]"):
                 href = urljoin(url, a.get("href")).split("#")[0]
-                if (same_site(href) and href not in seen
-                        and re.search(r"parkville|oragadam|hiranandani-parks|parks", href, re.I)):
-                    queue.append(href)
+                if href in seen or not same_site(href):
+                    continue
+                # keyword-matching links go first, others are fallback
+                (queue if link_kw.search(href) else extra_links).append(href)
         time.sleep(0.4)
 
     # collect keyword-matched sentences as candidate facts
@@ -113,7 +134,7 @@ def main():
     for f in OUT.glob("*.txt"):
         for ln in f.read_text(encoding="utf-8").splitlines():
             ln = ln.strip()
-            if 20 < len(ln) < 400 and KEYWORDS.search(ln):
+            if 20 < len(ln) < 400 and kw.search(ln):
                 facts.append({"source": f.name, "text": ln})
 
     # dedupe identical sentences
