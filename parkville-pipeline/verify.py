@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = Path(__file__).parent
 DATA = HERE / "parkville_dataset.jsonl"
 FINAL = HERE / "parkville-voice-final"
-BASE = "Qwen/Qwen2.5-0.5B-Instruct"
+BASE = "Qwen/Qwen2.5-1.5B-Instruct"
 DEV = re.compile(r"[\u0900-\u097F]")
 
 print("STEP 4/4: verify outputs")

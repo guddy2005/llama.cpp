@@ -1,4 +1,4 @@
-"""Fresh LoRA training from base Qwen2.5-0.5B-Instruct on parkville_dataset.jsonl.
+"""Fresh LoRA training from base Qwen2.5-1.5B-Instruct on parkville_dataset.jsonl.
 
 Outputs to NEW directories (does not touch parkville-ft draft folders):
   parkville-voice-lora    - checkpoint dir
@@ -19,7 +19,7 @@ from transformers import (
 )
 
 HERE = Path(__file__).parent
-MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 DATA = HERE / "parkville_dataset.jsonl"
 CKPT = HERE / "parkville-voice-lora"
 FINAL = HERE / "parkville-voice-final"
@@ -58,7 +58,7 @@ args = TrainingArguments(
     output_dir=str(CKPT),
     per_device_train_batch_size=4,
     gradient_accumulation_steps=4,
-    num_train_epochs=20,
+    num_train_epochs=12,
     learning_rate=2e-4,
     lr_scheduler_type="cosine",
     warmup_steps=10,

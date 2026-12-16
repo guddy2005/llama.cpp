@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 REPO = HERE.parent
-MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -56,9 +56,14 @@ def main():
 
     print(f"STEP 5/5: export model -> {gguf}")
 
-    # 1) merge LoRA into base
-    if not (merged / "model.safetensors").exists():
-        import torch
+    # 1) merge LoRA into base (re-merge if adapter is newer than merged dir)
+    adapter_marker = adapter / "adapter_model.safetensors"
+    merged_marker = merged / "model.safetensors"
+    stale = (not merged_marker.exists()
+             or adapter_marker.stat().st_mtime > merged_marker.stat().st_mtime)
+    if not stale:
+        print(f"  merged model already exists: {merged}")
+    else:
         from peft import PeftModel
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -69,8 +74,6 @@ def main():
         model.save_pretrained(str(merged))
         AutoTokenizer.from_pretrained(str(adapter)).save_pretrained(str(merged))
         print(f"  merged -> {merged}")
-    else:
-        print(f"  merged model already exists: {merged}")
 
     # 2) convert to GGUF
     gguf.parent.mkdir(exist_ok=True)
