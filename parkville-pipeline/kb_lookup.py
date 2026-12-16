@@ -1,0 +1,92 @@
+"""In-memory knowledge base lookup for Parkville facts.
+
+Loads kb/facts.json once, scores each fact by keyword overlap with the
+question, and returns the best match above a threshold. No retraining
+needed - edit facts.json to update answers.
+
+Latency: microseconds per query (pure Python, in-memory).
+"""
+import json
+import re
+from pathlib import Path
+
+FACTS_PATH = Path(__file__).parent / "kb" / "facts.json"
+
+_DEV = re.compile(r"[\u0900-\u097F]")
+
+STOPWORDS = {
+    "a", "an", "the", "is", "are", "was", "were", "what", "which", "who",
+    "whom", "whose", "when", "where", "why", "how", "do", "does", "did",
+    "can", "could", "should", "would", "will", "shall", "may", "might",
+    "to", "of", "in", "on", "at", "for", "with", "by", "from", "and",
+    "or", "but", "if", "then", "than", "that", "this", "these", "those",
+    "it", "its", "i", "you", "he", "she", "we", "they", "me", "my",
+    "your", "our", "their", "us", "there", "here", "be", "been", "being",
+    "have", "has", "had", "not", "no", "yes", "so", "very", "just",
+    "kya", "hai", "hain", "ka", "ki", "ke", "ko", "se", "me", "mein",
+    "par", "pe", "per", "aur", "ya", "nahin", "nahi", "tha", "thi",
+    "the", "batao", "bataye", "bataiye", "tell", "about",
+}
+
+
+def _tokens(text):
+    return {t for t in re.findall(r"[a-z0-9]+", text.lower())
+            if t not in STOPWORDS}
+
+
+class KnowledgeBase:
+    def __init__(self, path=FACTS_PATH):
+        self.facts = json.loads(Path(path).read_text(encoding="utf-8"))
+        for f in self.facts:
+            f["_kw_tokens"] = set()
+            for kw in f["keywords"]:
+                f["_kw_tokens"] |= _tokens(kw)
+            f["_ans_tokens"] = set()
+            for ans in f["answers"].values():
+                f["_ans_tokens"] |= _tokens(ans)
+
+    @staticmethod
+    def detect_lang(text):
+        if _DEV.search(text):
+            return "de"
+        # crude roman-hindi hint: common hindi words
+        if re.search(r"\b(hai|hain|kya|ka|ki|ke|mein|se|par|kitna|kab|kaun)\b",
+                     text.lower()):
+            return "ro"
+        return "en"
+
+    def lookup(self, question, threshold=0.15):
+        """Return (fact, score) or (None, 0)."""
+        qt = _tokens(question)
+        if not qt:
+            return None, 0.0
+        best, best_score = None, 0.0
+        for f in self.facts:
+            kw_hit = len(qt & f["_kw_tokens"])
+            ans_hit = len(qt & f["_ans_tokens"])
+            # keyword matches weigh 3x - they are the intended triggers
+            score = (3 * kw_hit + ans_hit) / (3 * max(len(qt), 1))
+            if score > best_score:
+                best, best_score = f, score
+        if best_score < threshold:
+            return None, best_score
+        return best, best_score
+
+    def answer(self, question):
+        """Return {'id', 'lang', 'answer', 'score'} or None."""
+        fact, score = self.lookup(question)
+        if not fact:
+            return None
+        lang = self.detect_lang(question)
+        # fall back to english if the detected language answer is missing
+        ans = fact["answers"].get(lang) or fact["answers"]["en"]
+        return {"id": fact["id"], "lang": lang, "answer": ans, "score": score}
+
+
+if __name__ == "__main__":
+    import sys
+    kb = KnowledgeBase()
+    for q in sys.argv[1:]:
+        r = kb.answer(q)
+        print(f"Q: {q}\n  -> {r['answer'] if r else 'NO MATCH (use LLM)'}"
+              + (f"  [{r['id']} {r['lang']} {r['score']:.2f}]" if r else ""))
