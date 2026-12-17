@@ -43,13 +43,14 @@ def main():
     scrape_args += ["--max-pages", max_pages]
 
     if not skip_scrape:
-        step("STEP 1/5 scrape", "scrape.py", scrape_args)
-    step("STEP 2/5 build dataset", "build_dataset.py")
+        step("STEP 1/6 scrape", "scrape.py", scrape_args)
+    step("STEP 2/6 build KB", "build_kb.py")
+    step("STEP 3/6 build dataset", "build_dataset.py")
     if not skip_train:
-        step("STEP 3/5 train (fresh LoRA, ~1-2h on CPU)", "train.py")
-    step("STEP 4/5 verify", "verify.py")
+        step("STEP 4/6 train (fresh LoRA, ~1-2h on CPU)", "train.py")
+    step("STEP 5/6 verify", "verify.py")
     if not skip_export:
-        step("STEP 5/5 export GGUF", "export_model.py", ["--name", name])
+        step("STEP 6/6 export GGUF", "export_model.py", ["--name", name])
     print("\nPIPELINE COMPLETE")
 
 
