@@ -26,11 +26,16 @@ STOPWORDS = {
     "kya", "hai", "hain", "ka", "ki", "ke", "ko", "se", "me", "mein",
     "par", "pe", "per", "aur", "ya", "nahin", "nahi", "tha", "thi",
     "the", "batao", "bataye", "bataiye", "tell", "about",
+    # devanagari stopwords
+    "क्या", "क्य", "है", "हैं", "का", "की", "के", "को", "में", "मे",
+    "पर", "पे", "से", "और", "या", "नहीं", "नही", "था", "थी", "थे",
+    "बताइए", "बताओ", "बारे", "लिए", "तक", "भी", "ही", "मत",
+    "ये", "यह", "वो", "वह", "उस", "इस", "एक", "और",
 }
 
 
 def _tokens(text):
-    return {t for t in re.findall(r"[a-z0-9]+", text.lower())
+    return {t for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
             if t not in STOPWORDS}
 
 
@@ -49,9 +54,11 @@ class KnowledgeBase:
     def detect_lang(text):
         if _DEV.search(text):
             return "de"
-        # crude roman-hindi hint: common hindi words
-        if re.search(r"\b(hai|hain|kya|ka|ki|ke|mein|se|par|kitna|kab|kaun)\b",
-                     text.lower()):
+        # crude roman-hindi hint: common hindi words/verbs
+        if re.search(r"\b(hai|hain|kya|ka|ki|ke|mein|se|par|kitna|kitne|"
+                     r"kab|kaun|batao|bataiye|bataye|karo|karna|sakta|"
+                     r"sakti|chahiye|milega|milega|dena|liye|aur|nahi|nahin|"
+                     r"wala|wali|raha|rahe|tha|thi)\b", text.lower()):
             return "ro"
         return "en"
 

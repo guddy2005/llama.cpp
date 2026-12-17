@@ -273,12 +273,15 @@
    "budget",
    "कीमत",
    "दाम",
-   "cost"
+   "cost",
+   "lakh",
+   "65",
+   "starting"
   ],
   "answers": {
-   "en": "Pricing depends on the floor and configuration. Our Sales Manager will share the latest rates and offers.",
-   "ro": "Price floor aur configuration ke hisaab se hota hai. Latest rates aur offers ke liye Sales Manager se baat karein.",
-   "de": "कीमत फ्लोर और कॉन्फ़िगरेशन पर निर्भर करती है। नवीनतम दरों के लिए सेल्स मैनेजर से बात करें।"
+   "en": "Parkville 2 BHK homes of 1070 sq ft saleable start at ₹65 lakhs plus taxes. Exact floor-wise pricing is shared by our Sales Manager.",
+   "ro": "Parkville 2 BHK homes 1070 sq ft saleable ke hain, ₹65 lakh plus taxes se start. Exact floor-wise pricing Sales Manager se milegi.",
+   "de": "पार्कविल के 2 BHK फ्लैट 1070 वर्ग फुट सेलेबल एरिया के हैं, ₹65 लाख प्लस टैक्स से शुरू। सटीक फ्लोर के अनुसार कीमत सेल्स मैनेजर देंगे।"
   }
  },
  {
