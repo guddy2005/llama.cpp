@@ -242,7 +242,7 @@
   ],
   "answers": {
    "en": "Possession timelines vary by tower and unit, so our Sales Manager will confirm the exact schedule for you.",
-   "ro": "Possession tower aur unit ke hisaab se hota hai, exact schedule hamare",
+   "ro": "Possession tower aur unit ke hisaab se hota hai, exact schedule hamare Sales Manager share karenge.",
    "de": "कब तक कब्ज़ा मिलेगा, यह टावर और फ्लैट पर निर्भर करता है। सही तारीख हमारे सेल्स मैनेजर बताएंगे।"
   }
  },
@@ -276,7 +276,12 @@
    "cost",
    "lakh",
    "65",
-   "starting"
+   "starting",
+   "2 bhk price",
+   "bhk price",
+   "price of",
+   "price kitna",
+   "price kya"
   ],
   "answers": {
    "en": "Parkville 2 BHK homes of 1070 sq ft saleable start at ₹65 lakhs plus taxes. Exact floor-wise pricing is shared by our Sales Manager.",
@@ -293,10 +298,8 @@
    "chatsworth",
    "clarendon",
    "tierra",
-   "tower",
    "3 bhk",
-   "प्रोजेक्ट",
-   "टावर"
+   "प्रोजेक्ट"
   ],
   "answers": {
    "en": "The township also has Chartwell, Chatsworth and Clarendon 3 BHK towers, plus Tierra villa plots.",
@@ -408,6 +411,187 @@
    "en": "You can reach our sales team at +91 44 4627 3030 or book a site visit through the website.",
    "ro": "Hamari sales team se +91 44 4627 3030 par baat kar sakte hain ya website se site visit book kar sakte hain.",
    "de": "आप हमारी सेल्स टीम से +91 44 4627 3030 पर बात कर सकते हैं या वेबसाइट से साइट विज़िट बुक कर सकते हैं।"
+  }
+ },
+ {
+  "id": "towers_overview",
+  "keywords": [
+   "tower",
+   "towers",
+   "how many tower",
+   "blocks",
+   "टावर",
+   "कितने टावर",
+   "how many blocks"
+  ],
+  "answers": {
+   "en": "Parkville is one tower with stilt plus 13 floors and 180 homes. The wider township also has Chartwell, Chatsworth and Clarendon 3 BHK towers and Tierra villa plots.",
+   "ro": "Parkville ek tower hai - stilt plus 13 floors, 180 homes. Township mein Chartwell, Chatsworth aur Clarendon 3 BHK towers aur Tierra villa plots bhi hain.",
+   "de": "पार्कविल एक टावर है - स्टिल्ट सहित 13 मंज़िलें, 180 फ्लैट। टाउनशिप में चार्टवेल, चैट्सवर्थ और क्लेरेंडन 3 BHK टावर तथा टिएरा विला प्लॉट भी हैं।"
+  }
+ },
+ {
+  "id": "maintenance",
+  "keywords": [
+   "maintenance",
+   "maintenance charge",
+   "maintenance charges",
+   "upkeep",
+   "monthly",
+   "बिल",
+   "मेंटेनेंस",
+   "चार्ज",
+   "खर्च"
+  ],
+  "answers": {
+   "en": "Maintenance charges depend on the tower and unit, so the Sales Manager shares the exact monthly breakup for your home.",
+   "ro": "Maintenance charges tower aur unit ke hisaab se alag hote hain, isliye Sales Manager aapke home ka exact monthly breakup share karenge.",
+   "de": "मेंटेनेंस चार्ज टावर और यूनिट के अनुसार अलग होते हैं, इसलिए सेल्स मैनेजर आपके होम का सटीक मासिक विवरण देंगे।"
+  }
+ },
+ {
+  "id": "connectivity",
+  "keywords": [
+   "metro",
+   "railway",
+   "train",
+   "station",
+   "connectivity",
+   "transport",
+   "मेट्रो",
+   "रेल",
+   "स्टेशन",
+   "सड़क"
+  ],
+  "answers": {
+   "en": "Parkville is in the Oragadam industrial corridor. For the latest metro, rail and road connectivity details, the Sales Manager can confirm.",
+   "ro": "Parkville Oragadam industrial corridor mein hai. Latest metro, rail aur road connectivity details ke liye Sales Manager confirm kar sakte hain.",
+   "de": "पार्कविल ओरागांवम औद्योगिक गलियारे में है। नवीनतम मेट्रो, रेल और सड़क कनेक्टिविटी विवरण के लिए सेल्स मैनेजर कन्फर्म कर सकते हैं।"
+  }
+ },
+ {
+  "id": "weather",
+  "keywords": [
+   "weather",
+   "mausam",
+   "temperature",
+   "barish",
+   "मौसम",
+   "बारिश",
+   "तापमान"
+  ],
+  "answers": {
+   "en": "I help with Parkville queries - for weather, please check a weather app. What would you like to know about Parkville?",
+   "ro": "Main Parkville queries mein help karta hoon - mausam ke liye weather app check karein. Parkville ke baare mein kya jaanna hai?",
+   "de": "मैं पार्कविल से जुड़े सवालों में मदद करता हूँ - मौसम के लिए weather app देखें। पार्कविल के बारे में क्या जानना है?"
+  }
+ },
+ {
+  "id": "identity",
+  "keywords": [
+   "naam",
+   "name",
+   "who are you",
+   "aapka naam",
+   "aap kaun",
+   "who is this",
+   "नाम",
+   "कौन हो",
+   "who r u"
+  ],
+  "answers": {
+   "en": "I'm the Parkville assistant for Hiranandani Parks, Oragadam. How can I help you?",
+   "ro": "Main Parkville ka assistant hoon, Hiranandani Parks, Oragadam ke liye. Main aapki kya help kar sakta hoon?",
+   "de": "मैं पार्कविल असिस्टेंट हूँ, हिरानंदानी पार्क्स, ओरागांवम के लिए। मैं आपकी क्या मदद कर सकता हूँ?"
+  }
+ },
+ {
+  "id": "greeting",
+  "keywords": [
+   "hi",
+   "hello",
+   "hey",
+   "namaste",
+   "good morning",
+   "नमस्ते",
+   "हाय",
+   "हेलो"
+  ],
+  "answers": {
+   "en": "Hello! I'm the Parkville assistant. How can I help you today?",
+   "ro": "Hello! Main Parkville assistant hoon. Aaj main aapki kya help kar sakta hoon?",
+   "de": "नमस्ते! मैं पार्कविल असिस्टेंट हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?"
+  }
+ },
+ {
+  "id": "thanks",
+  "keywords": [
+   "thank",
+   "thanks",
+   "thank you",
+   "dhanyavad",
+   "shukriya",
+   "धन्यवाद",
+   "शुक्रिया"
+  ],
+  "answers": {
+   "en": "You're welcome! Feel free to ask anything else about Parkville.",
+   "ro": "You're welcome! Parkville ke baare mein aur kuch bhi pooch sakte hain.",
+   "de": "आपका स्वागत है! पार्कविल के बारे में और कुछ भी पूछ सकते हैं।"
+  }
+ },
+ {
+  "id": "population",
+  "keywords": [
+   "population",
+   "people",
+   "residents",
+   "log",
+   "rehte",
+   "लोग",
+   "निवासी",
+   "population kitna"
+  ],
+  "answers": {
+   "en": "Parkville is a new launch, so occupancy is still filling up. The Sales Manager can share the current residency status.",
+   "ro": "Parkville naya launch hai, isliye occupancy abhi bhar rahi hai. Current residency status Sales Manager share kar sakte hain.",
+   "de": "पार्कविल नया लॉन्च है, इसलिए ऑक्यूपेंसी अभी भर रही है। वर्तमान निवास स्थिति सेल्स मैनेजर बता सकते हैं।"
+  }
+ },
+ {
+  "id": "documents",
+  "keywords": [
+   "document",
+   "documents",
+   "papers",
+   "kagazat",
+   "दस्तावेज़",
+   "कागज़ात",
+   "papers chahiye"
+  ],
+  "answers": {
+   "en": "Booking needs standard KYC documents; the Sales Manager will share the exact list for your booking.",
+   "ro": "Booking ke liye standard KYC documents chahiye; Sales Manager aapki booking ke liye exact list share karenge.",
+   "de": "बुकिंग के लिए स्टैंडर्ड KYC दस्तावेज़ चाहिए; सेल्स मैनेजर आपकी बुकिंग के लिए सटीक सूची देंगे।"
+  }
+ },
+ {
+  "id": "offers",
+  "keywords": [
+   "offer",
+   "offers",
+   "discount",
+   "deal",
+   "proposal",
+   "ऑफर",
+   "छूट",
+   "डील",
+   "प्रस्ताव"
+  ],
+  "answers": {
+   "en": "We run offers from time to time based on availability. The Sales Manager shares the current best offer for your home.",
+   "ro": "Hum availability ke hisaab se time-to-time offers dete hain. Aapke home ka current best offer Sales Manager share karenge.",
+   "de": "हम उपलब्धता के अनुसार समय-समय पर ऑफर देते हैं। आपके होम का वर्तमान बेस्ट ऑफर सेल्स मैनेजर बताएंगे।"
   }
  }
 ]

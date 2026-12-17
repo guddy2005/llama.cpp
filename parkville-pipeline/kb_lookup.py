@@ -26,6 +26,7 @@ STOPWORDS = {
     "kya", "hai", "hain", "ka", "ki", "ke", "ko", "se", "me", "mein",
     "par", "pe", "per", "aur", "ya", "nahin", "nahi", "tha", "thi",
     "the", "batao", "bataye", "bataiye", "tell", "about",
+    "kitna", "kitne", "kitni", "kitna",
     # devanagari stopwords
     "क्या", "क्य", "है", "हैं", "का", "की", "के", "को", "में", "मे",
     "पर", "पे", "से", "और", "या", "नहीं", "नही", "था", "थी", "थे",
@@ -34,8 +35,15 @@ STOPWORDS = {
 }
 
 
+def _stem(t):
+    # crude english plural strip: flats->flat, towers->tower
+    if len(t) > 3 and t.endswith("s") and not t.endswith("ss"):
+        return t[:-1]
+    return t
+
+
 def _tokens(text):
-    return {t for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
+    return {_stem(t) for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
             if t not in STOPWORDS}
 
 
@@ -62,11 +70,20 @@ class KnowledgeBase:
             return "ro"
         return "en"
 
-    def lookup(self, question, threshold=0.15):
+    def lookup(self, question, threshold=0.25):
         """Return (fact, score) or (None, 0)."""
         qt = _tokens(question)
         if not qt:
-            return None, 0.0
+            # all-stopword questions like "who are you?" - phrase match
+            ql = question.lower()
+            best, best_hits = None, 0
+            for f in self.facts:
+                hits = sum(1 for kw in f["keywords"]
+                           if kw and re.search(r"\b" + re.escape(kw.lower())
+                                               + r"\b", ql))
+                if hits > best_hits:
+                    best, best_hits = f, hits
+            return (best, float(best_hits)) if best_hits else (None, 0.0)
         best, best_score = None, 0.0
         for f in self.facts:
             kw_hit = len(qt & f["_kw_tokens"])
