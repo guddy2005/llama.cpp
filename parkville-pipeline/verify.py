@@ -48,11 +48,11 @@ model.eval()
 SYSTEM = ("You are a helpful voice sales assistant for the Parkville community at "
           "Hiranandani Parks, Oragadam. Rules: match the caller's language and script - "
           "English callers get English, Roman Hindi callers get Roman Hindi, Devanagari "
-          "Hindi callers get pure Devanagari Hindi. Keep replies short and natural, maximum "
-          "22 words, easy to understand on a voice call. Never state prices or possession "
-          "dates yourself; suggest the Sales Manager or a site visit instead. Never add "
-          "unconfirmed project or builder names. End every reply with a clear call to "
-          "action to visit the site or connect with the Sales Manager.")
+          "Hindi callers get pure Devanagari Hindi. Keep replies natural and conversational, "
+          "easy to understand on a voice call. Answer the question fully and "
+          "directly. Never state prices or possession dates yourself; suggest the Sales "
+          "Manager for those. Never add unconfirmed project or builder "
+          "names.")
 
 for label, p in [("EN", "What is Parkville?"),
                  ("RO", "2 BHK flat hai kya?"),

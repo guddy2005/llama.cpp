@@ -28,6 +28,16 @@ LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8399").rstrip("/")
 
 KB = KnowledgeBase()  # loaded once, lives in memory for the process lifetime
 
+SYSTEM = ("You are a helpful voice sales assistant for the Parkville community "
+          "at Hiranandani Parks, Oragadam. Rules: match the caller's language "
+          "and script - English callers get English, Roman Hindi callers get "
+          "Roman Hindi, Devanagari Hindi callers get pure Devanagari Hindi. "
+          "Keep replies natural and conversational, easy to understand on a "
+          "voice call. Answer the question fully and directly. Never state "
+          "prices or possession dates yourself; suggest the Sales Manager "
+          "for those. Never add unconfirmed project or builder "
+          "names.")
+
 HOP_BY_HOP = {"connection", "keep-alive", "transfer-encoding", "te",
               "trailers", "upgrade", "proxy-authorization", "proxy-authenticate"}
 
@@ -137,8 +147,9 @@ class Handler(BaseHTTPRequestHandler):
             status, resp, _ = forward(
                 "POST", "/v1/chat/completions",
                 json.dumps({"model": "parkville", "messages": [
+                    {"role": "system", "content": SYSTEM},
                     {"role": "user", "content": text}],
-                    "max_tokens": 80, "temperature": 0.3,
+                    "max_tokens": 150, "temperature": 0.3,
                     "stream": False}).encode(), self.headers)
             try:
                 ans = json.loads(resp)["choices"][0]["message"]["content"]

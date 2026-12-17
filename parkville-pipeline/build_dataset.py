@@ -36,18 +36,15 @@ PRICE = re.compile(r"\b(lakh|lac|crore|rupees?|rs)\b|₹|%", re.IGNORECASE)
 GARBLED = re.compile(r"�|Ã.|â€")
 WORD = re.compile(r"[A-Za-zऀ-ॿ]+")
 
-# New persona: answer fully; CTA only when the caller shows buying intent
-# or asks about booking, pricing or possession.
+# Persona: answer fully, no forced CTA - the proxy adds CTAs deterministically.
 SYSTEM = ("You are a helpful voice sales assistant for the Parkville community at "
           "Hiranandani Parks, Oragadam. Rules: match the caller's language and script - "
           "English callers get English, Roman Hindi callers get Roman Hindi, Devanagari "
-          "Hindi callers get pure Devanagari Hindi. Keep replies short and natural, maximum "
-          "22 words, easy to understand on a voice call. Answer the question fully and "
+          "Hindi callers get pure Devanagari Hindi. Keep replies natural and conversational, "
+          "easy to understand on a voice call. Answer the question fully and "
           "directly. Never state prices or possession dates yourself; suggest the Sales "
-          "Manager or a site visit for those. Never add unconfirmed project or builder "
-          "names. End with a call to action to visit the site or connect with the Sales "
-          "Manager only when the caller shows buying intent or asks about booking, "
-          "pricing or possession - otherwise just answer.")
+          "Manager for those. Never add unconfirmed project or builder "
+          "names.")
 
 # Question templates used to auto-generate training questions from fact
 # keywords. Voice callers ask short keyword-style questions, so these
