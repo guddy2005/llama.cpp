@@ -75,6 +75,14 @@ STOP = {
 Q_STOP = {
     "book", "visit", "site", "tour", "schedule", "contact", "number",
     "phone", "call", "application", "registration", "reserve",
+    "other", "new", "available", "options", "detail", "details",
+}
+
+# Multi-word keywords that are question scaffolding, not topics.
+Q_PHRASE_STOP = {
+    "kya hai", "kya hain", "what is", "what are", "kitna hai",
+    "kitni hai", "kahan hai", "kab hai", "kaise hai", "kyun hai",
+    "क्या है", "क्या हैं", "कितना है", "कैसे है",
 }
 
 MAX_KEYWORDS_PER_FACT = int(os.environ.get("MAX_KEYWORDS", "2"))
@@ -99,8 +107,12 @@ def usable_keyword(kw, for_question=False):
         return False
     if kw.lower() in STOP:
         return False
-    if for_question and " " not in kw and kw.lower() in Q_STOP:
-        return False
+    if for_question:
+        kl = kw.lower()
+        if " " not in kw and kl in Q_STOP:
+            return False
+        if kl in Q_PHRASE_STOP:
+            return False
     # must contain letters (latin or devanagari), not pure punctuation/digits
     return bool(WORD.search(kw))
 

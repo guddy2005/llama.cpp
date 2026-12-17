@@ -21,7 +21,7 @@ from transformers import (
 
 HERE = Path(__file__).parent
 MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
-DATA = HERE / "parkville_dataset.jsonl"
+DATA = Path(os.environ.get("TRAIN_DATA", HERE / "parkville_dataset.jsonl"))
 NAME = os.environ.get("MODEL_NAME", "parkville-voice")
 CKPT = HERE / f"{NAME}-lora"
 FINAL = HERE / f"{NAME}-final"
