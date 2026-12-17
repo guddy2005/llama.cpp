@@ -30,6 +30,32 @@ FACTS = Path(os.environ.get("FACTS_JSON", HERE / "kb" / "facts.json"))
 OUT = HERE / "agent_dataset.jsonl"
 
 
+# Questions that legitimately need a CTA (booking/price/possession intent).
+INTENT_RE = re.compile(
+    r"visit|book|booking|price|pricing|cost|rate|budget|emi|possess|"
+    r"when|kab|कीमत|दाम|दर्ज|बुक|विज़िट|साइट|मैनेजर|sales|contact|"
+    r"phone|call|number|loan|installment|down payment|कब्ज़ा|तारीख",
+    re.IGNORECASE)
+
+# Trailing CTA phrases stripped from answers to non-intent questions.
+CTA_TAIL = re.compile(
+    r"sales manager|site visit|visit the site|sales team|book a |"
+    r"booking|schedule|come (on|verify|see)|shall we|"
+    r"सेल्स मैनेजर|साइट विज़िट|विज़िट|साइट|मैनेजर|बात करें|आइए|करे",
+    re.IGNORECASE)
+
+
+def strip_cta(answer, question):
+    """Drop trailing CTA sentence(s) unless the question shows intent."""
+    if INTENT_RE.search(question):
+        return answer
+    sents = re.split(r"(?<=[.!?।])\s+", answer.strip())
+    while len(sents) > 1 and CTA_TAIL.search(sents[-1]) \
+            and len(" ".join(sents[:-1]).split()) >= 4:
+        sents.pop()
+    return " ".join(sents)
+
+
 def row(u, a):
     return {"messages": [
         {"role": "system", "content": SYSTEM},
@@ -138,6 +164,7 @@ def main():
     seen = set()
 
     def add(u, a, source):
+        a = strip_cta(a, u)
         r = row(u, a)
         reason = check_row(r, seen)
         if reason:
@@ -152,6 +179,10 @@ def main():
     for l in open(SRC, encoding="utf-8"):
         if l.strip():
             r = json.loads(l)
+            u = r["messages"][-2]["content"]
+            a = strip_cta(r["messages"][-1]["content"], u)
+            r["messages"][0]["content"] = SYSTEM  # normalize stale prompts
+            r["messages"][-1]["content"] = a
             reason = check_row(r, seen)
             if reason:
                 dropped[f"voice_{reason}"] = dropped.get(f"voice_{reason}", 0) + 1
