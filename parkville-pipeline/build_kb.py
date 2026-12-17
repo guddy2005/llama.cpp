@@ -12,6 +12,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -43,11 +44,13 @@ def load_corpus():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", help="scrape this URL first")
+    ap.add_argument("--url", default=os.environ.get("SITE_URL"),
+                    help="scrape this URL first (defaults to $SITE_URL)")
     ap.add_argument("--report", action="store_true", help="do not write facts.json")
     args = ap.parse_args()
 
-    if args.url:
+    url_explicit = "--url" in sys.argv
+    if args.url and (url_explicit or not SCRAPED.exists()):
         r = subprocess.run([sys.executable, str(HERE / "scrape.py"),
                             "--url", args.url], cwd=HERE)
         if r.returncode != 0:

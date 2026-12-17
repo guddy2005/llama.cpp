@@ -1,5 +1,6 @@
 """Post-training verification: files exist + quick generation sanity check."""
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -12,11 +13,12 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = Path(__file__).parent
 DATA = HERE / "parkville_dataset.jsonl"
-FINAL = HERE / "parkville-voice-final"
-BASE = "Qwen/Qwen2.5-1.5B-Instruct"
+NAME = os.environ.get("MODEL_NAME", "parkville-voice")
+FINAL = HERE / f"{NAME}-final"
+BASE = os.environ.get("BASE_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
 DEV = re.compile(r"[\u0900-\u097F]")
 
-print("STEP 4/4: verify outputs")
+print("STEP 5/6: verify outputs")
 ok = True
 
 # 1. dataset file

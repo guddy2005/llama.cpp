@@ -11,6 +11,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -77,8 +78,11 @@ def page_text(html):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", help="seed URL to crawl (same-domain links followed)")
-    ap.add_argument("--max-pages", type=int, default=25)
+    ap.add_argument("--url", default=os.environ.get("SITE_URL"),
+                    help="seed URL to crawl (same-domain links followed); "
+                         "defaults to $SITE_URL")
+    ap.add_argument("--max-pages", type=int,
+                    default=int(os.environ.get("MAX_PAGES", "25")))
     ap.add_argument("--keywords", default=DEFAULT_KEYWORDS,
                     help="regex for fact sentences and link priority")
     args = ap.parse_args()

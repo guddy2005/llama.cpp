@@ -14,7 +14,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 REPO = HERE.parent
-MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -41,9 +41,10 @@ def ensure_sentencepiece_stub(env):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", default="parkville-voice",
+    ap.add_argument("--name", default=os.environ.get("MODEL_NAME", "parkville-voice"),
                     help="output name (adapter dir suffix and gguf filename)")
-    ap.add_argument("--quant", default="q8_0", help="GGUF quantization")
+    ap.add_argument("--quant", default=os.environ.get("QUANT", "q8_0"),
+                    help="GGUF quantization")
     args = ap.parse_args()
 
     adapter = HERE / f"{args.name}-final"

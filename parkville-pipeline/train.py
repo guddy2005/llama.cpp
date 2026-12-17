@@ -5,6 +5,7 @@ Outputs to NEW directories (does not touch parkville-ft draft folders):
   parkville-voice-final   - adapter + tokenizer
 """
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -19,11 +20,16 @@ from transformers import (
 )
 
 HERE = Path(__file__).parent
-MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen2.5-1.5B-Instruct")
 DATA = HERE / "parkville_dataset.jsonl"
-CKPT = HERE / "parkville-voice-lora"
-FINAL = HERE / "parkville-voice-final"
-MAX_LEN = 640
+NAME = os.environ.get("MODEL_NAME", "parkville-voice")
+CKPT = HERE / f"{NAME}-lora"
+FINAL = HERE / f"{NAME}-final"
+MAX_LEN = int(os.environ.get("MAX_LEN", "384"))
+EPOCHS = int(os.environ.get("EPOCHS", "6"))
+LR = float(os.environ.get("LR", "2e-4"))
+BATCH = int(os.environ.get("BATCH_SIZE", "2"))
+ACCUM = int(os.environ.get("GRAD_ACCUM", "8"))
 
 tok = AutoTokenizer.from_pretrained(MODEL)
 
@@ -56,10 +62,10 @@ model.print_trainable_parameters()
 
 args = TrainingArguments(
     output_dir=str(CKPT),
-    per_device_train_batch_size=4,
-    gradient_accumulation_steps=4,
-    num_train_epochs=12,
-    learning_rate=2e-4,
+    per_device_train_batch_size=BATCH,
+    gradient_accumulation_steps=ACCUM,
+    num_train_epochs=EPOCHS,
+    learning_rate=LR,
     lr_scheduler_type="cosine",
     warmup_steps=10,
     logging_steps=10,

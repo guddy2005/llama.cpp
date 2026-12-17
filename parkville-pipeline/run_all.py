@@ -4,6 +4,7 @@ Usage:
     python run_all.py [--url https://site.com/page] [--skip-scrape] [--skip-train]
                       [--skip-export] [--max-pages 40] [--name parkville-voice]
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -29,12 +30,26 @@ def step(name, script, args=None):
     print(f"OK: {name}")
 
 
+def load_config_env():
+    """Load config.env if present; existing env vars take precedence."""
+    cfg = HERE / "config.env"
+    if not cfg.exists():
+        return
+    for line in cfg.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def main():
+    load_config_env()
     skip_scrape = "--skip-scrape" in sys.argv
     skip_train = "--skip-train" in sys.argv
     skip_export = "--skip-export" in sys.argv
-    url = arg_value("--url")
-    name = arg_value("--name") or "parkville-voice"
+    url = arg_value("--url") or os.environ.get("SITE_URL")
+    name = arg_value("--name") or os.environ.get("MODEL_NAME") or "parkville-voice"
     max_pages = arg_value("--max-pages") or "25"
 
     scrape_args = []
