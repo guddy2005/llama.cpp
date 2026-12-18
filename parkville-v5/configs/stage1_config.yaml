@@ -1,0 +1,48 @@
+# Stage 1: Multilingual Sales Discovery - training config
+# Base: original Qwen2.5-1.5B-Instruct (NO V5/V5.1 parent adapter)
+stage: 1
+name: sales_discovery_v1
+
+base_model: "Qwen/Qwen2.5-1.5B-Instruct"
+parent_adapter: null          # fresh LoRA, not stacked on V5.x
+
+training:
+  data: "data/stage1/train.jsonl"
+  validation: "data/stage1/validation.jsonl"
+  test: "data/stage1/test.jsonl"
+  epochs: 2                    # conservative; monitor val loss
+  learning_rate: 1e-4
+  max_len: 768                 # dialogues need context; drop to 512 if OOM
+  batch_size: 1                # CPU-safe on 15GB RAM
+  grad_accum: 16               # effective batch 16
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  seed: 11
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj",
+                   "gate_proj", "up_proj", "down_proj"]
+
+resources:
+  device: cpu                  # server has no GPU
+  notes: >
+    fp32 weights ~6GB + activations. If OOM: MAX_LEN=512 or
+    DTYPE=fp16 (untested on CPU). Do NOT run merge while training.
+
+evaluation:
+  test_set: "data/stage1/test.jsonl"
+  checks:
+    - language_match           # response script/lang == customer lang
+    - sales_discovery_quality  # asks budget/family/location/purpose/timeline
+    - no_price_quotes          # must not state exact prices/dates
+    - no_sales_manager_spam    # escalation only when genuinely needed
+    - general_retention        # replay rows still answered correctly
+  promote_threshold: 0.8
+
+outputs:
+  adapter_dir: "models/adapters/candidates/stage1"
+  status_doc: "docs/STAGE1_STATUS.md"
+  report: "reports/stage1_evaluation.md"
