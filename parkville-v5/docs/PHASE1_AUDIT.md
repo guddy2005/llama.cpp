@@ -59,6 +59,14 @@ Nothing below has been deleted yet. Sizes are approximate.
 - `parkville-pipeline/_sel.json`, `_clean_dataset.py`, `_gen_rows*.py`, `_fix_ro.py`
 - `__pycache__/` dirs
 
+## Source coverage note (2026-10-18)
+
+Sitemap audit of houseofhiranandani.com (547 URLs): **no Parkville or
+Oragadam pages exist on the corporate site.** Parkville knowledge therefore
+rests on curated `kb_runtime/kb/facts.json` (34 facts) +
+`kb_runtime/scraped_facts.json`. Additional sources needed for deeper
+Parkville coverage (property portals, brochures, RERA filings).
+
 ## Known constraint
 
 Local disk C: has ~8.5 GB free after backup. Full-parameter or large-model

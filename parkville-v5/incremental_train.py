@@ -33,6 +33,7 @@ MAX_LEN = int(os.environ.get("MAX_LEN", CFG["training"]["max_len"]))
 BS = int(os.environ.get("BATCH_SIZE", CFG["training"]["batch_size"]))
 ACCUM = int(os.environ.get("GRAD_ACCUM", CFG["training"]["grad_accum"]))
 LORA_R = int(os.environ.get("LORA_R", CFG["lora"]["r"]))
+DTYPE = os.environ.get("DTYPE", "fp32")  # fp32 | fp16 | bf16
 OUT = Path(os.environ.get("OUTPUT_DIR",
                           f"models/adapters/candidates/{VERSION.lower()}"))
 CKPT = Path(os.environ.get("CKPT_DIR", f"models/checkpoints/{VERSION.lower()}"))
@@ -64,7 +65,13 @@ def main() -> int:
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
 
-    model_kwargs = {"torch_dtype": torch.bfloat16 if use_cuda else torch.float32}
+    dtype_map = {"fp32": torch.float32, "fp16": torch.float16,
+                 "bf16": torch.bfloat16}
+    dtype = dtype_map.get(DTYPE, torch.float32)
+    if not use_cuda and dtype != torch.float32:
+        print(f"[v5] WARNING: {DTYPE} on CPU - ops may be slow/unsupported",
+              flush=True)
+    model_kwargs = {"torch_dtype": dtype}
     if use_cuda and CFG["quantization"]["load_in_4bit"]:
         from transformers import BitsAndBytesConfig
         model_kwargs["quantization_config"] = BitsAndBytesConfig(
