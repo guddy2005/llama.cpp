@@ -51,7 +51,7 @@ class AdapterManager:
         self._save()
         return entry
 
-    def stable_version(self) -> dict | None:
+    def stable_version(self):
         st = [m for m in self.manifests if m["status"] == "stable"]
         return st[-1] if st else None
 

@@ -26,7 +26,7 @@ class ConversationState:
     def __init__(self, max_history: int = 10):
         self.history: deque = deque(maxlen=max_history * 2)
         self.entities: dict[str, str] = {}
-        self.language: str | None = None
+        self.language = None
         self.topics: list[str] = []
 
     def observe_user(self, text: str):
@@ -43,7 +43,7 @@ class ConversationState:
         self.history.append({"role": "assistant", "content": text})
 
     @staticmethod
-    def detect_lang(text: str) -> str | None:
+    def detect_lang(text: str):
         if LANG_WORDS["hi-dev"].search(text):
             return "hi-dev"
         if LANG_WORDS["hi-ro"].search(text):
