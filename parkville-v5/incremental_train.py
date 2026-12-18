@@ -110,9 +110,10 @@ def main() -> int:
         model = get_peft_model(model, lcfg)
 
     model.config.use_cache = False
-    if hasattr(model, "gradient_checkpointing_enable"):
+    if use_cuda and hasattr(model, "gradient_checkpointing_enable"):
         try:
             model.gradient_checkpointing_enable()
+            model.enable_input_require_grads()
         except Exception:
             pass
 
