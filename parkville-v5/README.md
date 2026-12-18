@@ -9,6 +9,8 @@ learning: LoRA adapters + experience replay + measured promotion.
 - `configs/config.yaml` — single config source
 - `ingestion/` — houseofhiranandani.com crawler (robots.txt-aware) -> raw JSONL
 - `knowledge/` — chunker, embeddings (multilingual-e5), FAISS retriever
+- `kb_runtime/` — migrated live KB-first voice agent runtime (kb_proxy,
+  facts.json, nightly KB refresh). Self-contained; paths unchanged.
 - `dataset/` — validator (schema/dedup/lang/category), balancer
 - `continual_learning/` — replay buffer, dataset mixer, adapter lineage,
   checkpoint manager
