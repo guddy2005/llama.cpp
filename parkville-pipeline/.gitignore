@@ -1,7 +1,3 @@
 scraped_text/
 __pycache__/
-parkville-voice-lora/
-parkville-voice-final/
-parkville_dataset.jsonl
-agent_dataset.jsonl
 *.log

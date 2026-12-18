@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+models/
+data/raw/hoh_pages*.jsonl
+knowledge/index/
+logs/
+reports/
+*.log
+.pytest_cache/
