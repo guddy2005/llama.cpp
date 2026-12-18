@@ -19,6 +19,22 @@ OTHER_PROJECT_RE = re.compile(
     r"glenwood|riverton|crestview|orchid|fern|willow|maple", re.I)
 PARKVILLE_RE = re.compile(r"park\s*ville|parkvilla|पार्कविल|पार्क विल", re.I)
 
+# domain gate: queries with no real-estate signal at all should not
+# retrieve (weather, cricket, phone number, recipes, jokes...)
+DOMAIN_RE = re.compile(
+    r"parkville|hiranandani|पार्कविल|पार्क विल|हीरानंदानी|"
+    r"\bbhk\b|flats?|apartments?|society|township|tower|"
+    r"मकान|अपार्टमेंट|फ्लैट|टाउनशिप|सोसायटी|टावर|"
+    r"price|cost|kitna|kitne|kitni|बिक्री|कीमत|दाम|"
+    r"booking|visit|possession|loan|emi|parking|gym|school|"
+    r"hospital|maintenance|offer|invest|tnrera|rera|vastu|"
+    r"बुकिंग|विज़िट|भेंट|कब|कितना|कितने|कितनी|क्या|kya|hai|"
+    r"batao|bataiye|chahiye|karna|samjhao|details|information|"
+    r"location|address|near|distance|size|area|carpet|floor|"
+    r"amenit|facility|facilities|project|builder|tower|wing|"
+    r"सुविधा|क्लब|गोल्फ|पूल|जिम|स्कूल|अस्पताल",
+    re.I)
+
 # confidence thresholds on fused RRF score (tuned by rag_eval)
 CONF_HIGH = 0.030
 CONF_MED = 0.015
@@ -93,6 +109,12 @@ class HybridRetriever:
             fused[cid] = fused.get(cid, 0.0) + 1.0 / (RRF_K + rank + 1)
         for cid, rank in bm_rank.items():
             fused[cid] = fused.get(cid, 0.0) + 1.0 / (RRF_K + rank + 1)
+
+        # off-domain gate: no real-estate signal + weak retrieval -> none
+        domain_q = bool(DOMAIN_RE.search(query)) or parkville
+        best_score = max(fused.values()) if fused else 0.0
+        if not domain_q and best_score < CONF_HIGH:
+            return []
 
         hits = []
         seen_content = set()
