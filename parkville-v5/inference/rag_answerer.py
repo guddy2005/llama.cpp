@@ -1,0 +1,163 @@
+"""RAG-first answering pipeline.
+
+Flow per user message:
+  1. ConversationState observes message (memory/entities/language).
+  2. decompose() splits multi-question messages.
+  3. Each sub-question -> HybridRetriever with Parkville filtering.
+  4. Confidence gate: high/medium -> grounded LLM answer; low ->
+     verified-info refusal (never hallucinate).
+  5. LLM only formats retrieved facts in the user's language.
+
+The LLM callable signature: llm(system_prompt, context, question,
+history_messages) -> str
+"""
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HERE))
+
+from inference.decompose import decompose, CoverageTracker  # noqa: E402
+from inference.conversation_manager import ConversationState  # noqa: E402
+
+REFUSAL = {
+    "en": "I don't have verified information about that yet.",
+    "hi-dev": "इस बारे में मेरे पास अभी verified जानकारी नहीं है।",
+    "hi-ro": "Iske baare mein mere paas abhi verified information nahi hai.",
+}
+PARTIAL_NOTE = {
+    "en": "(Note: part of this is not confirmed in our verified sources.)",
+    "hi-dev": "(नोट: इसका कुछ हिस्सा verified sources में confirm नहीं है।)",
+    "hi-ro": "(Note: iska kuch hissa verified sources mein confirm nahi hai.)",
+}
+
+BASE_SYSTEM = (
+    "You are a helpful real-estate assistant for House of Hiranandani "
+    "customers. Answer ONLY from the verified context provided. Never "
+    "invent prices, dates, sizes, amenities or project names. If the "
+    "context does not contain the answer, say you don't have verified "
+    "information. Match the customer's language and script exactly: "
+    "English->English, Devanagari->Devanagari, Roman Hindi->Roman Hindi. "
+    "Keep replies natural and conversational, suitable for a voice call."
+)
+
+
+class RagAnswerer:
+    def __init__(self, retriever, llm=None, kb_lookup=None,
+                 max_history: int = 8):
+        self.retriever = retriever
+        self.llm = llm
+        self.kb_lookup = kb_lookup
+        self.state = ConversationState(max_history=max_history)
+
+    def _lang(self, text):
+        return self.state.language or ConversationState.detect_lang(text) \
+            or "en"
+
+    def _retrieve(self, qtext, parkville=None):
+        """Return (context, confidence)."""
+        try:
+            return self.retriever.context_block(qtext, k=3,
+                                                parkville=parkville,
+                                                max_chars=1800)
+        except Exception:
+            return "", "low"
+
+    def answer_sub(self, qtext, lang, history):
+        """-> (answer_text, status, confidence)."""
+        # 1. curated KB lookup (exact facts) if wired
+        if self.kb_lookup:
+            try:
+                res = self.kb_lookup(qtext)
+                if res and res[0]:
+                    return res[0], "answered", "high"
+            except Exception:
+                pass
+        # 2. hybrid retrieval
+        ctx, conf = self._retrieve(qtext)
+        if conf == "low" or not ctx:
+            # retry once without project filter for general/company qs
+            ctx2, conf2 = self._retrieve(qtext, parkville=False)
+            if conf2 in ("high", "medium") and ctx2:
+                ctx, conf = ctx2, conf2
+        if conf == "low" or not ctx:
+            return REFUSAL.get(lang, REFUSAL["en"]), "unknown", "low"
+
+        # 3. LLM formats grounded answer; medium confidence -> partial
+        if self.llm:
+            try:
+                sys_prompt = BASE_SYSTEM
+                note = ""
+                if conf == "medium":
+                    note = ("Some parts of the question may not be covered "
+                            "by the context - answer only what is "
+                            "supported and say what is not confirmed.")
+                out = self.llm(sys_prompt, ctx, qtext, note, history)
+                if out:
+                    status = "answered" if conf == "high" else "partial"
+                    return out, status, conf
+            except Exception:
+                pass
+        # no LLM: return raw context trimmed
+        return ctx[:800], ("answered" if conf == "high" else "partial"), conf
+
+    def respond(self, user_text: str) -> dict:
+        self.state.observe_user(user_text)
+        lang = self._lang(user_text)
+        subs = decompose(user_text)
+        tracker = CoverageTracker()
+        tracker.add_questions(user_text)
+
+        history = self.state.messages_for_model("")[-self.state.history
+                                                       .maxlen or -8:]
+        answers = []
+        for i, q in enumerate(subs):
+            text, status, conf = self.answer_sub(q["text"], lang, history)
+            tracker.mark(i, status if status != "partial" else "answered")
+            answers.append((q, text, status, conf))
+
+        if len(answers) == 1:
+            body = answers[0][1]
+        else:
+            body = "\n".join(f"{j + 1}. {t}"
+                             for j, (_, t, _, _) in enumerate(answers))
+            if any(s == "partial" for _, _, s, _ in answers):
+                body += "\n" + PARTIAL_NOTE.get(lang, PARTIAL_NOTE["en"])
+
+        self.state.observe_assistant(body)
+        return {
+            "response": body,
+            "language": lang,
+            "subquestions": [
+                {"text": q["text"], "intent": q["intent"],
+                 "status": s, "confidence": c}
+                for q, _, s, c in answers],
+            "coverage": tracker.coverage(),
+            "entities": dict(self.state.entities),
+        }
+
+
+# ---- LLM adapter for llama-cli / llama-server -------------------------
+def make_cli_llm(model_path: str, n_predict: int = 160,
+                 ctx: int = 2048, extra_args: list | None = None):
+    """Returns llm(system, ctx, question, note, history)->str using
+    llama-cli one-shot. History is flattened into the prompt."""
+    import subprocess
+
+    def llm(system, context, question, note, history):
+        hist_txt = ""
+        for m in (history or [])[-6:]:
+            role = "Customer" if m["role"] == "user" else "Assistant"
+            hist_txt += f"{role}: {m['content']}\n"
+        prompt = (
+            f"{system}\n\n{note}\n\nVERIFIED CONTEXT:\n{context}\n\n"
+            f"CONVERSATION SO FAR:\n{hist_txt}\n"
+            f"Customer: {question}\nAssistant:")
+        args = ["llama-cli", "-m", model_path, "-c", str(ctx),
+                "-n", str(n_predict), "--no-display-prompt"]
+        if extra_args:
+            args += extra_args
+        out = subprocess.run(args, input=prompt, capture_output=True,
+                             text=True, timeout=600)
+        return out.stdout.strip()
+    return llm

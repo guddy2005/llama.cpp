@@ -1,0 +1,109 @@
+{"question": "What is Parkville?", "lang": "en", "expected_fact": "what_is_parkville", "category": "direct"}
+{"question": "Parkville kya hai?", "lang": "hi-ro", "expected_fact": "what_is_parkville", "category": "direct"}
+{"question": "पार्कविल क्या है?", "lang": "hi-dev", "expected_fact": "what_is_parkville", "category": "direct"}
+{"question": "What is the 2 BHK size?", "lang": "en", "expected_fact": "flat_size", "category": "direct"}
+{"question": "2 BHK ka size kitna hai?", "lang": "hi-ro", "expected_fact": "flat_size", "category": "direct"}
+{"question": "2 BHK का साइज कितना है?", "lang": "hi-dev", "expected_fact": "flat_size", "category": "direct"}
+{"question": "What is the carpet area?", "lang": "en", "expected_fact": "carpet_area", "category": "direct"}
+{"question": "Carpet area kitna hai?", "lang": "hi-ro", "expected_fact": "carpet_area", "category": "direct"}
+{"question": "कार्पेट एरिया कितना है?", "lang": "hi-dev", "expected_fact": "carpet_area", "category": "direct"}
+{"question": "How many floors and homes?", "lang": "en", "expected_fact": "floors_homes", "category": "direct"}
+{"question": "Kitne floors aur homes hain?", "lang": "hi-ro", "expected_fact": "floors_homes", "category": "direct"}
+{"question": "कितनी floors और homes हैं?", "lang": "hi-dev", "expected_fact": "floors_homes", "category": "direct"}
+{"question": "What is the TNRERA number?", "lang": "en", "expected_fact": "tnrera", "category": "direct"}
+{"question": "TNRERA registration kya hai?", "lang": "hi-ro", "expected_fact": "tnrera", "category": "direct"}
+{"question": "TNRERA रजिस्ट्रेशन क्या है?", "lang": "hi-dev", "expected_fact": "tnrera", "category": "direct"}
+{"question": "Where is Parkville located?", "lang": "en", "expected_fact": "location", "category": "direct"}
+{"question": "Parkville kahan hai?", "lang": "hi-ro", "expected_fact": "location", "category": "direct"}
+{"question": "पार्कविल कहाँ है?", "lang": "hi-dev", "expected_fact": "location", "category": "direct"}
+{"question": "Which schools are nearby?", "lang": "en", "expected_fact": "schools", "category": "direct"}
+{"question": "Nearby kaunse schools hain?", "lang": "hi-ro", "expected_fact": "schools", "category": "direct"}
+{"question": "पास कौन से schools हैं?", "lang": "hi-dev", "expected_fact": "schools", "category": "direct"}
+{"question": "Is there a hospital nearby?", "lang": "en", "expected_fact": "hospital", "category": "direct"}
+{"question": "Kya hospital hai paas?", "lang": "hi-ro", "expected_fact": "hospital", "category": "direct"}
+{"question": "क्या hospital है पास?", "lang": "hi-dev", "expected_fact": "hospital", "category": "direct"}
+{"question": "How big is the township?", "lang": "en", "expected_fact": "township_size", "category": "direct"}
+{"question": "Township kitni badi hai?", "lang": "hi-ro", "expected_fact": "township_size", "category": "direct"}
+{"question": "टाउनशिप कितनी बड़ी है?", "lang": "hi-dev", "expected_fact": "township_size", "category": "direct"}
+{"question": "What does MinMax mean?", "lang": "en", "expected_fact": "minmax", "category": "direct"}
+{"question": "MinMax ka matlab kya hai?", "lang": "hi-ro", "expected_fact": "minmax", "category": "direct"}
+{"question": "MinMax का मतलब क्या है?", "lang": "hi-dev", "expected_fact": "minmax", "category": "direct"}
+{"question": "Are homes Vastu compliant?", "lang": "en", "expected_fact": "vastu", "category": "direct"}
+{"question": "Kya homes vastu compliant hain?", "lang": "hi-ro", "expected_fact": "vastu", "category": "direct"}
+{"question": "क्या homes vastu compliant हैं?", "lang": "hi-dev", "expected_fact": "vastu", "category": "direct"}
+{"question": "What amenities are there?", "lang": "en", "expected_fact": "amenities", "category": "direct"}
+{"question": "Kaunse amenities hain?", "lang": "hi-ro", "expected_fact": "amenities", "category": "direct"}
+{"question": "कौन से amenities हैं?", "lang": "hi-dev", "expected_fact": "amenities", "category": "direct"}
+{"question": "What is SmartFit?", "lang": "en", "expected_fact": "smartfit", "category": "direct"}
+{"question": "SmartFit kya hai?", "lang": "hi-ro", "expected_fact": "smartfit", "category": "direct"}
+{"question": "SmartFit क्या है?", "lang": "hi-dev", "expected_fact": "smartfit", "category": "direct"}
+{"question": "How do I book a site visit?", "lang": "en", "expected_fact": "site_visit", "category": "direct"}
+{"question": "Site visit kaise book karein?", "lang": "hi-ro", "expected_fact": "site_visit", "category": "direct"}
+{"question": "Site visit कैसे book करें?", "lang": "hi-dev", "expected_fact": "site_visit", "category": "direct"}
+{"question": "When is possession?", "lang": "en", "expected_fact": "possession", "category": "direct"}
+{"question": "Possession kab milegi?", "lang": "hi-ro", "expected_fact": "possession", "category": "direct"}
+{"question": "Possession कब मिलेगी?", "lang": "hi-dev", "expected_fact": "possession", "category": "direct"}
+{"question": "How do I book a flat?", "lang": "en", "expected_fact": "booking", "category": "direct"}
+{"question": "Flat kaise book karun?", "lang": "hi-ro", "expected_fact": "booking", "category": "direct"}
+{"question": "फ्लैट कैसे book करूँ?", "lang": "hi-dev", "expected_fact": "booking", "category": "direct"}
+{"question": "What is the price?", "lang": "en", "expected_fact": "price", "category": "direct"}
+{"question": "Price kitna hai?", "lang": "hi-ro", "expected_fact": "price", "category": "direct"}
+{"question": "Price कितना है?", "lang": "hi-dev", "expected_fact": "price", "category": "direct"}
+{"question": "What other projects exist?", "lang": "en", "expected_fact": "other_projects", "category": "direct"}
+{"question": "Aur kaunse projects hain?", "lang": "hi-ro", "expected_fact": "other_projects", "category": "direct"}
+{"question": "और कौन से projects हैं?", "lang": "hi-dev", "expected_fact": "other_projects", "category": "direct"}
+{"question": "Are pets allowed?", "lang": "en", "expected_fact": "pets", "category": "direct"}
+{"question": "Kya pets allowed hain?", "lang": "hi-ro", "expected_fact": "pets", "category": "direct"}
+{"question": "क्या pets allowed हैं?", "lang": "hi-dev", "expected_fact": "pets", "category": "direct"}
+{"question": "Can I get a home loan?", "lang": "en", "expected_fact": "loans", "category": "direct"}
+{"question": "Kya home loan mil sakta hai?", "lang": "hi-ro", "expected_fact": "loans", "category": "direct"}
+{"question": "क्या home loan मिल सकता है?", "lang": "hi-dev", "expected_fact": "loans", "category": "direct"}
+{"question": "Is parking available?", "lang": "en", "expected_fact": "parking", "category": "direct"}
+{"question": "Kya parking available hai?", "lang": "hi-ro", "expected_fact": "parking", "category": "direct"}
+{"question": "क्या parking available है?", "lang": "hi-dev", "expected_fact": "parking", "category": "direct"}
+{"question": "Is it good for investment?", "lang": "en", "expected_fact": "investment", "category": "direct"}
+{"question": "Kya investment ke liye achha hai?", "lang": "hi-ro", "expected_fact": "investment", "category": "direct"}
+{"question": "क्या investment के लिए अच्छा है?", "lang": "hi-dev", "expected_fact": "investment", "category": "direct"}
+{"question": "Does it have 3 BHK?", "lang": "en", "expected_fact": "bhk_comparison", "category": "direct"}
+{"question": "Kya 3 BHK hai?", "lang": "hi-ro", "expected_fact": "bhk_comparison", "category": "direct"}
+{"question": "क्या 3 BHK है?", "lang": "hi-dev", "expected_fact": "bhk_comparison", "category": "direct"}
+{"question": "How do I contact sales?", "lang": "en", "expected_fact": "contact", "category": "direct"}
+{"question": "Sales se kaise contact karun?", "lang": "hi-ro", "expected_fact": "contact", "category": "direct"}
+{"question": "Sales से कैसे contact करूँ?", "lang": "hi-dev", "expected_fact": "contact", "category": "direct"}
+{"question": "How many towers are there?", "lang": "en", "expected_fact": "towers_overview", "category": "direct"}
+{"question": "Kitne towers hain?", "lang": "hi-ro", "expected_fact": "towers_overview", "category": "direct"}
+{"question": "कितने towers हैं?", "lang": "hi-dev", "expected_fact": "towers_overview", "category": "direct"}
+{"question": "What are maintenance charges?", "lang": "en", "expected_fact": "maintenance", "category": "direct"}
+{"question": "Maintenance charges kitne hain?", "lang": "hi-ro", "expected_fact": "maintenance", "category": "direct"}
+{"question": "Maintenance charges कितने हैं?", "lang": "hi-dev", "expected_fact": "maintenance", "category": "direct"}
+{"question": "How is connectivity?", "lang": "en", "expected_fact": "connectivity", "category": "direct"}
+{"question": "Connectivity kaisi hai?", "lang": "hi-ro", "expected_fact": "connectivity", "category": "direct"}
+{"question": "Connectivity कैसी है?", "lang": "hi-dev", "expected_fact": "connectivity", "category": "direct"}
+{"question": "How many residents?", "lang": "en", "expected_fact": "population", "category": "direct"}
+{"question": "Kitne residents hain?", "lang": "hi-ro", "expected_fact": "population", "category": "direct"}
+{"question": "कितने residents हैं?", "lang": "hi-dev", "expected_fact": "population", "category": "direct"}
+{"question": "What documents are needed?", "lang": "en", "expected_fact": "documents", "category": "direct"}
+{"question": "Kaunse documents chahiye?", "lang": "hi-ro", "expected_fact": "documents", "category": "direct"}
+{"question": "कौन से documents चाहिए?", "lang": "hi-dev", "expected_fact": "documents", "category": "direct"}
+{"question": "Are there offers?", "lang": "en", "expected_fact": "offers", "category": "direct"}
+{"question": "Kya offers hain?", "lang": "hi-ro", "expected_fact": "offers", "category": "direct"}
+{"question": "क्या offers हैं?", "lang": "hi-dev", "expected_fact": "offers", "category": "direct"}
+{"question": "Parkvill 2 bhk size kya hai", "lang": "hi-ro", "expected_fact": "flat_size", "category": "misspell"}
+{"question": "parkvil kahan hai", "lang": "hi-ro", "expected_fact": "location", "category": "misspell"}
+{"question": "parkvillee price batao", "lang": "hi-ro", "expected_fact": "price", "category": "misspell"}
+{"question": "parkvill gym hai kya", "lang": "hi-ro", "expected_fact": "amenities", "category": "misspell"}
+{"question": "Aur iska price?", "lang": "hi-ro", "expected_fact": "price", "category": "followup"}
+{"question": "uska carpet area kitna hai?", "lang": "hi-ro", "expected_fact": "carpet_area", "category": "followup"}
+{"question": "iska location batao", "lang": "hi-ro", "expected_fact": "location", "category": "followup"}
+{"question": "aaj mausam kaisa hai?", "lang": "en", "expected_fact": null, "category": "missing_info"}
+{"question": "tell me a joke", "lang": "en", "expected_fact": null, "category": "missing_info"}
+{"question": "what is my phone number?", "lang": "en", "expected_fact": null, "category": "missing_info"}
+{"question": "who won the cricket match?", "lang": "en", "expected_fact": null, "category": "missing_info"}
+{"question": "how do I make biryani?", "lang": "en", "expected_fact": null, "category": "missing_info"}
+{"question": "What is the price of Chartwell?", "lang": "en", "expected_fact": null, "category": "other_project", "parkville": false}
+{"question": "Chatsworth flats ka size?", "lang": "en", "expected_fact": null, "category": "other_project", "parkville": false}
+{"question": "Clarendon possession kab hai?", "lang": "en", "expected_fact": null, "category": "other_project", "parkville": false}
+{"question": "Savannah project kahan hai?", "lang": "en", "expected_fact": null, "category": "other_project", "parkville": false}
+{"question": "Parkville mein gym hai, hospital hai aur 2 BHK ka size kya hai?", "lang": "en", "expected_fact": ["amenities", "hospital", "flat_size"], "category": "multiq"}
+{"question": "Where is Parkville, what is the price and how do I book?", "lang": "en", "expected_fact": ["location", "price", "booking"], "category": "multiq"}
+{"question": "कहाँ है पार्कविल, price क्या है और gym है क्या?", "lang": "hi-dev", "expected_fact": ["location", "price", "amenities"], "category": "multiq"}
