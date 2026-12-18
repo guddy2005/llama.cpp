@@ -200,11 +200,18 @@ def run_eval(limit=None):
                 metrics["mrr"].append(0)
             metrics["precision"].append(sum(rel) / K)
         else:
-            # missing_info: good if top confidence low or no parkville hit
             conf = hits[0]["confidence"] if hits else "low"
-            metrics["refusal_total"] += 1
-            if conf == "low" or not hits:
-                metrics["refusals_ok"] += 1
+            if row.get("category") == "other_project":
+                # decoy: OK if top hits are NOT Parkville-tagged facts
+                metrics["refusal_total"] += 1
+                top_is_parkville = any(
+                    (h.get("project") or "") == "Parkville" for h in hits[:2])
+                if not top_is_parkville:
+                    metrics["refusals_ok"] += 1
+            else:
+                metrics["refusal_total"] += 1
+                if conf == "low" or not hits:
+                    metrics["refusals_ok"] += 1
 
         if row.get("category") == "multiq":
             subs = decompose(q)
