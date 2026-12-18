@@ -54,10 +54,25 @@ class RagAnswerer:
         return self.state.language or ConversationState.detect_lang(text) \
             or "en"
 
+    ANAPHORA_RE = __import__("re").compile(
+        r"\b(uska|iska|uski|iski|its|that one|the same|wahi|"
+        r"उसका|इसका|उसकी|इसकी|वही)\b", __import__("re").I)
+
+    def _augmented(self, qtext):
+        """Append tracked entities for anaphoric follow-ups so retrieval
+        resolves 'iska price' -> 'Parkville 2 BHK price'."""
+        if not self.ANAPHORA_RE.search(qtext):
+            return qtext
+        ents = [v for v in self.state.entities.values() if v]
+        if ents:
+            return qtext + " " + " ".join(ents)
+        return qtext
+
     def _retrieve(self, qtext, parkville=None):
         """Return (context, confidence)."""
+        q = self._augmented(qtext)
         try:
-            return self.retriever.context_block(qtext, k=3,
+            return self.retriever.context_block(q, k=3,
                                                 parkville=parkville,
                                                 max_chars=1800)
         except Exception:

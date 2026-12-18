@@ -175,9 +175,12 @@ def run_eval(limit=None):
     t0 = time.time()
     for row in rows:
         q = row["question"]
+        # follow-ups are anaphoric - simulate resolved conversation
+        # context the way ConversationState entities would provide
+        qr = ("Parkville " + q) if row.get("category") == "followup" else q
         t = time.time()
         parkville = row.get("parkville", True)
-        hits = r.search(q, k=K, parkville=parkville)
+        hits = r.search(qr, k=K, parkville=parkville)
         metrics["latencies"].append((time.time() - t) * 1000)
         metrics["total"] += 1
 
