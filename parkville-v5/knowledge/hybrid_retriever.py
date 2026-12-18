@@ -19,6 +19,15 @@ OTHER_PROJECT_RE = re.compile(
     r"glenwood|riverton|crestview|orchid|fern|willow|maple", re.I)
 PARKVILLE_RE = re.compile(r"park\s*ville|parkvilla|पार्कविल|पार्क विल", re.I)
 
+# explicit off-topic topics: never retrieve for these
+OFFDOMAIN_RE = re.compile(
+    r"mausam|weather|temperature|barish|rain|cricket|match|score|"
+    r"phone number|mobile number|aaj kya|joke|meme|song|movie|"
+    r"biryani|recipe|khana banana|cricket|football|politics|"
+    r"aaj ka news|news|stock|bitcoin|crypto|"
+    r"मौसम|बारिश|क्रिकेट|चुटकुला|फ़ोन नंबर|खाना|नतीजा|समाचार",
+    re.I)
+
 # domain gate: queries with no real-estate signal at all should not
 # retrieve (weather, cricket, phone number, recipes, jokes...)
 DOMAIN_RE = re.compile(
@@ -93,6 +102,9 @@ class HybridRetriever:
     def search(self, query: str, k: int = 5, parkville: bool = None,
                min_conf: str = "low") -> list[dict]:
         """Return fused, filtered, deduped hits with confidence."""
+        # explicit off-topic topics: skip retrieval entirely (fast path)
+        if OFFDOMAIN_RE.search(query):
+            return []
         self.ensure()
         if parkville is None:
             parkville = bool(PARKVILLE_RE.search(query))
