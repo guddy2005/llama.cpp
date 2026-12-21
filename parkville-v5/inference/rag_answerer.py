@@ -82,10 +82,23 @@ _CLAIM_GROUPS = [
      {"construction", "tnrera", "progress", "built"}),
     ({"gst", "stamp duty", "registration charge", "duty"},
      {"gst", "stamp", "duty", "registration", "tax"}),
-    ({"payment plan", "installment", "installment", "down payment",
-      "emi", "loan", "finance", "interest", "bank", "%"},
+    ({"payment plan", "installment", "down payment", "emi", "loan",
+      "finance", "interest", "bank", "%"},
      {"loan", "emi", "finance", "bank", "payment", "installment",
       "down payment", "%"}),
+    ({"offer", "discount", "deal", "scheme", "benefit", "free"},
+     {"offer", "discount", "scheme", "benefit", "festive"}),
+    ({"booking amount", "token amount", "booking fee", "advance"},
+     {"booking", "token", "advance", "registration"}),
+    ({"cancellation", "cancel", "refund", "cancellation policy"},
+     {"cancel", "refund", "policy"}),
+    ({"maintenance", "maintenance charge", "monthly maintenance"},
+     {"maintenance"}),
+    ({"furnish", "furnished", "fittings", "fitted", "modular"},
+     {"furnish", "fitting", "modular"}),
+    ({"sample flat", "sample apartment", "transport", "pickup",
+      "drop", "shuttle", "cab"},
+     {"sample", "transport", "pickup", "shuttle"}),
 ]
 
 
@@ -464,9 +477,16 @@ def make_http_llm(url: str, model_id: str = "local",
         timings = data.get("timings") or {}
         ptok = usage.get("prompt_tokens")
         ctok = usage.get("completion_tokens")
-        tps = timings.get("predicted_per_second")
-        log(f"[llm] {ms:.0f}ms prompt_tok={ptok} gen_tok={ctok} "
-            f"tok/s={tps and round(tps, 1)}")
+        prompt_tps = timings.get("prompt_per_second")
+        gen_tps = timings.get("predicted_per_second")
+        prompt_ms = timings.get("prompt_ms")
+        gen_ms = timings.get("predicted_ms")
+        log(f"[llm] {ms:.0f}ms prompt_tok={ptok} "
+            f"prompt_eval={prompt_ms and round(prompt_ms)}ms"
+            f"({prompt_tps and round(prompt_tps)}t/s) "
+            f"gen={gen_ms and round(gen_ms)}ms"
+            f"({gen_tps and round(gen_tps, 1)}t/s) "
+            f"gen_tok={ctok}")
         return data["choices"][0]["message"]["content"].strip()
     return llm
 

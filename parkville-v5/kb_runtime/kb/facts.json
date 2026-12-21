@@ -650,12 +650,18 @@
    "kagazat",
    "दस्तावेज़",
    "कागज़ात",
-   "papers chahiye"
+   "papers chahiye",
+   "whatsapp",
+   "brochure",
+   "pdf",
+   "folder",
+   "brochure chahiye",
+   "whatsapp pe"
   ],
   "answers": {
-   "en": "Booking requires standard KYC documents like ID proof, address proof and income documents. Our Sales Manager will share the exact document list for your booking and guide you through the process.",
-   "ro": "Booking ke liye ID proof, address proof aur income documents jaise standard KYC documents chahiye. Hamare Sales Manager aapki booking ke liye exact document list share karenge aur process mein guide karenge.",
-   "de": "बुकिंग के लिए ID प्रूफ, एड्रेस प्रूफ और इनकम दस्तावेज़ जैसे स्टैंडर्ड KYC दस्तावेज़ चाहिए। हमारे सेल्स मैनेजर आपकी बुकिंग के लिए सटीक दस्तावेज़ सूची देंगे और प्रक्रिया में मार्गदर्शन करेंगे।"
+   "en": "I cannot send documents or brochures automatically on WhatsApp. Our Sales Manager can share the brochure, price list and floor plans - just share your WhatsApp number or book a site visit and the team will send them over.",
+   "ro": "Main WhatsApp pe documents ya brochure automatically send nahi kar sakta. Hamare Sales Manager brochure, price list aur floor plans share kar sakte hain - apna WhatsApp number share karein ya site visit book karein, team bhej degi.",
+   "de": "मैं WhatsApp पर दस्तावेज़ या ब्रोशर अपने आप नहीं भेज सकता। हमारे सेल्स मैनेजर ब्रोशर, प्राइस लिस्ट और फ्लोर प्लान भेज सकते हैं - अपना WhatsApp नंबर share करें या साइट विज़िट बुक करें, टीम भेज देगी।"
   }
  },
  {
