@@ -50,6 +50,15 @@ def lang_ok(resp, expect):
     return True
 
 
+def get_model_id(url):
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/v1/models", timeout=10) as r:
+            data = json.loads(r.read())
+        return data["data"][0]["id"]
+    except Exception:
+        return "local"
+
+
 def chat(url, messages, model="local", max_tokens=220, temperature=0.3, timeout=300):
     body = json.dumps({
         "model": model,
@@ -77,6 +86,8 @@ def main():
     args = ap.parse_args()
 
     rows = [json.loads(l) for l in open(PROMPTS, encoding="utf-8")]
+    model_id = get_model_id(args.url)
+    print("model id:", model_id)
     results = []
     lat = []
     for row in rows:
@@ -84,7 +95,7 @@ def main():
                     + row.get("context", [])
                     + [{"role": "user", "content": row["prompt"]}])
         try:
-            resp, dt = chat(args.url, messages, max_tokens=args.max_tokens)
+            resp, dt = chat(args.url, messages, model=model_id, max_tokens=args.max_tokens)
         except Exception as e:
             resp, dt = f"__ERROR__ {e}", 0.0
         lat.append(dt)
