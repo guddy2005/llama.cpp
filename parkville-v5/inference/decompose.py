@@ -14,6 +14,14 @@ QWORD = re.compile(
     r"kyun|kaise|kitna|kitne|kitni|hai|hain|batao|bataiye|tell|show|"
     r"mujhe|please|batao na)", re.I)
 
+# strong question markers - bare 'hai/hain/is/are' don't count, so a
+# trailing fragment like 'project hai' can't become its own sub-question
+QSTRONG = re.compile(
+    r"(what|where|when|why|how|which|who|whose|can|could|should|would|"
+    r"will|क्या|क्य|कहाँ|कब|क्यों|कैसे|कितना|कितने|कितनी|kya|kahan|kab|"
+    r"kyun|kaise|kitna|kitne|kitni|batao|bataiye|bataye|tell|show|"
+    r"mujhe|please)", re.I)
+
 INTENT_KEYWORDS = [
     ("price", ["price", "cost", "kitna", "keemat", "कीमत", "दाम", "lakh",
                "budget"]),
@@ -54,7 +62,16 @@ def split_questions(text: str) -> list[str]:
                          r"also|bhi|uske|isko|uska|iska)\s+", text, flags=re.I)
         parts = [p.strip(" .,") for p in parts if p.strip(" .,")]
         if len(parts) > 1 and sum(1 for p in parts if QWORD.search(p)) >= 2:
-            return parts
+            # merge back weak trailing fragments ("... aur project hai"
+            # must not split into "project hai")
+            merged = []
+            for p in parts:
+                if (merged and len(p.split()) < 3
+                        and not QSTRONG.search(p)):
+                    merged[-1] += " " + p
+                else:
+                    merged.append(p)
+            return merged
         return [text]
     # '?' split: merge trailing non-question fragments into previous
     out = []

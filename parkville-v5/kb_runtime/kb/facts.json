@@ -223,9 +223,9 @@
    "park ville"
   ],
   "answers": {
-   "en": "The Hiranandani Parks township offers Club de Royale with a swimming pool and aqua gym, a 9-hole golf course, a clubhouse with gymnasium, aerobics and badminton courts, sports facilities, themed gardens and a temple complex. Residents also enjoy green open spaces and the community club.",
-   "ro": "Hiranandani Parks township mein Club de Royale (swimming pool aur aqua gym ke saath), 9-hole golf course, clubhouse (gymnasium, aerobics aur badminton courts), sports facilities, themed gardens aur temple complex hai. Residents ko green open spaces aur community club ka bhi fayda milta hai.",
-   "de": "Hiranandani Parks टाउनशिप में Club de Royale (स्विमिंग पूल और एक्वा जिम सहित), 9-होल गोल्फ कोर्स, क्लबहाउस (जिम्नेजियम, एरोबिक्स और बैडमिंटन कोर्ट), खेल सुविधाएं, थीम वाले बगीचे और मंदिर परिसर है। निवासियों को हरित खुले स्थानों और कम्युनिटी क्लब का भी लाभ मिलता है।"
+   "en": "The Hiranandani Parks township offers Club de Royale with a swimming pool and aqua gym, a 9-hole golf course, a clubhouse with gymnasium, aerobics and badminton courts, sports facilities, themed gardens and a temple complex. Residents also enjoy green open spaces and the community club. For Parkville-specific amenities, our sales team can share the tower-level facility list.",
+   "ro": "Hiranandani Parks township mein Club de Royale (swimming pool aur aqua gym ke saath), 9-hole golf course, clubhouse (gymnasium, aerobics aur badminton courts), sports facilities, themed gardens aur temple complex hai. Residents ko green open spaces aur community club ka bhi fayda milta hai. Parkville-specific suvidhaon ki list ke liye hamari sales team share karegi.",
+   "de": "Hiranandani Parks टाउनशिप में Club de Royale (स्विमिंग पूल और एक्वा जिम सहित), 9-होल गोल्फ कोर्स, क्लबहाउस (जिम्नेजियम, एरोबिक्स और बैडमिंटन कोर्ट), खेल सुविधाएं, थीम वाले बगीचे और मंदिर परिसर है। निवासियों को हरित खुले स्थानों और कम्युनिटी क्लब का भी लाभ मिलता है। पार्कविल-विशिष्ट सुविधाओं की सूची के लिए हमारी सेल्स टीम जानकारी देगी।"
   }
  },
  {
@@ -362,7 +362,16 @@
    "pan india",
    "pan-india",
    "har project",
-   "har jagah"
+   "har jagah",
+   "ke alawa",
+   "alwa",
+   "project",
+   "koi aur",
+   "any other",
+   "besides",
+   "other than",
+   "saare",
+   "aur project"
   ],
   "answers": {
    "en": "Within the same Hiranandani Parks township, there are also Chartwell, Chatsworth and Clarendon towers offering 3 BHK homes, plus Tierra villa plots for larger families. Parkville itself focuses on the SmartFit 2 BHK format.",

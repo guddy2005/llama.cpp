@@ -128,7 +128,9 @@ class KnowledgeBase:
         # other-project queries only match proj_* facts; Parkville facts
         # never answer questions about Chartwell/Clarendon/etc.
         if OTHER_PROJECT_RE.search(question):
-            pool = [f for f in self.facts if f["id"].startswith("proj_")]
+            pool = [f for f in self.facts
+                    if f["id"].startswith("proj_")
+                    or f["id"] == "other_projects"]
             fact, score = self.lookup(question, facts=pool)
         else:
             pool = [f for f in self.facts if not f["id"].startswith("proj_")]

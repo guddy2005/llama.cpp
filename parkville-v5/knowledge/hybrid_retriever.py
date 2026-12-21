@@ -88,6 +88,13 @@ class HybridRetriever:
     def _project_of(chunk: dict) -> str:
         return (chunk.get("project") or "").strip()
 
+    @staticmethod
+    def _is_kb_record(chunk: dict) -> bool:
+        # facts_records.jsonl chunks are curated KB answers served by the
+        # kb_lookup fast-path; they contain trilingual keyword dumps and
+        # must never reach the LLM as retrieval context
+        return (chunk.get("source_url") or "").startswith("kb://")
+
     def _allowed(self, chunk: dict, want_parkville: bool) -> bool:
         proj = self._project_of(chunk)
         if want_parkville:
@@ -134,6 +141,8 @@ class HybridRetriever:
         seen_content = set()
         for cid, score in sorted(fused.items(), key=lambda x: -x[1]):
             c = self.index.chunks[cid]
+            if self._is_kb_record(c):
+                continue
             if not self._allowed(c, parkville):
                 continue
             key = re.sub(r"\W+", "", c.get("content", "").lower())[:80]

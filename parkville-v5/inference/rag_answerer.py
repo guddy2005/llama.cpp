@@ -33,6 +33,25 @@ PARTIAL_NOTE = {
     "hi-ro": "(Note: iska kuch hissa verified sources mein confirm nahi hai.)",
 }
 
+# internal markers that must never reach the customer
+_SANITIZE_RES = [
+    __import__("re").compile(r"\[Parkville fact:[^\]]*\]", __import__("re").I),
+    __import__("re").compile(r"Parkville fact:", __import__("re").I),
+    __import__("re").compile(r"^\s*\[[^\]\n]{0,120}\]\s*$", __import__("re").M),
+    __import__("re").compile(r"^\s*\(Note:[^\n]*\)\s*$", __import__("re").M
+                             | __import__("re").I),
+]
+
+
+def sanitize(text: str) -> str:
+    """Strip internal retrieval/fact markers from customer-facing text."""
+    if not text:
+        return text
+    for rx in _SANITIZE_RES:
+        text = rx.sub("", text)
+    # collapse leftover blank lines
+    return __import__("re").sub(r"\n{3,}", "\n\n", text).strip()
+
 BASE_SYSTEM = (
     "You are a helpful real-estate assistant for House of Hiranandani "
     "customers. Answer ONLY from the verified context provided. Never "
@@ -133,8 +152,8 @@ class RagAnswerer:
                     return out, status, conf
             except Exception:
                 pass
-        # no LLM: return raw context trimmed
-        return ctx[:800], ("answered" if conf == "high" else "partial"), conf
+        # no usable LLM output: never leak raw retrieval context
+        return REFUSAL.get(lang, REFUSAL["en"]), "unknown", "low"
 
     def respond(self, user_text: str) -> dict:
         self.state.observe_user(user_text)
@@ -172,8 +191,7 @@ class RagAnswerer:
         else:
             body = "\n".join(f"{j + 1}. {t}"
                              for j, (_, t, _, _) in enumerate(answers))
-            if any(s == "partial" for _, _, s, _ in answers):
-                body += "\n" + PARTIAL_NOTE.get(lang, PARTIAL_NOTE["en"])
+        body = sanitize(body)
 
         self.state.observe_assistant(body)
         return {
