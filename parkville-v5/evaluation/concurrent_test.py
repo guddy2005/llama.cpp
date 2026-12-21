@@ -28,9 +28,15 @@ QUERIES = [
     "thank you",
     "hi",
     "kya parkville investment ke liye accha hai?",
-    # rag/llm path (slow)
-    "I want a 2 BHK near school, budget 1.5 crore",
-    "Mujhe family ke liye best option batao",
+    # rag/llm path - open-ended, NOT in facts.json (slow, ~10s each)
+    "I want a 2 BHK near school for my daughter, budget 1.5 crore",
+    "Mujhe family of 5 ke liye best option batao",
+    "compare 2 BHK vs 3 BHK for a young couple",
+    "kya main price negotiate kar sakta hoon?",
+    "is there a waiting list for possession?",
+    "how is the neighbourhood at night, is it safe?",
+    "tell me about Club de Royale membership rules",
+    "agar main 5th floor choose karun to koi difference padega?",
 ]
 
 LEAK_MARKERS = ("[Parkville fact", "Parkville fact:", "VERIFIED CONTEXT",
