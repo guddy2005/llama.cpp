@@ -620,5 +620,56 @@
    "ro": "Hum unit availability aur launch phase ke hisaab se time-to-time offers dete hain. Hamare Sales Manager aapke chosen home ke liye current best offer, payment plan options aur festive ya pre-launch benefits share karte hain.",
    "de": "हम यूनिट उपलब्धता और लॉन्च चरण के अनुसार समय-समय पर ऑफर देते हैं। हमारे सेल्स मैनेजर आपके चुने होम के लिए वर्तमान बेस्ट ऑफर, भुगतान योजना विकल्प और त्योहार या प्री-लॉन्च लाभ बताते हैं।"
   }
+ },
+ {
+  "id": "proj_chartwell",
+  "keywords": [
+   "chartwell",
+   "चार्टवेल",
+   "chart well"
+  ],
+  "answers": {
+   "en": "Chartwell is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
+   "ro": "Chartwell Hiranandani Parks township, Oragadam ke andar ek 3 BHK residential tower hai - wahi community jahan Parkville hai. Sizes, pricing aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Chartwell Hiranandani Parks टाउनशिप, ओरागांवम के अंदर एक 3 BHK आवासीय टावर है - वही समुदाय जहाँ पार्कविल है। आकार, कीमत और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_chatsworth",
+  "keywords": [
+   "chatsworth",
+   "चैट्सवर्थ",
+   "chatworth"
+  ],
+  "answers": {
+   "en": "Chatsworth is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
+   "ro": "Chatsworth Hiranandani Parks township, Oragadam ke andar ek 3 BHK residential tower hai - wahi community jahan Parkville hai. Sizes, pricing aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Chatsworth Hiranandani Parks टाउनशिप, ओरागांवम के अंदर एक 3 BHK आवासीय टावर है - वही समुदाय जहाँ पार्कविल है। आकार, कीमत और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_clarendon",
+  "keywords": [
+   "clarendon",
+   "क्लेरेंडन"
+  ],
+  "answers": {
+   "en": "Clarendon is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
+   "ro": "Clarendon Hiranandani Parks township, Oragadam ke andar ek 3 BHK residential tower hai - wahi community jahan Parkville hai. Sizes, pricing aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Clarendon Hiranandani Parks टाउनशिप, ओरागांवम के अंदर एक 3 BHK आवासीय टावर है - वही समुदाय जहाँ पार्कविल है। आकार, कीमत और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_tierra",
+  "keywords": [
+   "tierra",
+   "टिएरा",
+   "tierro"
+  ],
+  "answers": {
+   "en": "Tierra offers villa plots within the Hiranandani Parks township, Oragadam - the same community as Parkville, suited for larger families wanting more space. For verified details on sizes, pricing and availability, our sales team can share the information.",
+   "ro": "Tierra Hiranandani Parks township, Oragadam ke andar villa plots offer karta hai - wahi community jahan Parkville hai, bade families ke liye zyada space ke saath. Sizes, pricing aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Tierra Hiranandani Parks टाउनशिप, ओरागांवम में विला प्लॉट देता है - वही समुदाय जहाँ पार्कविल है, बड़े परिवारों के लिए अधिक जगह के साथ। आकार, कीमत और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
  }
 ]

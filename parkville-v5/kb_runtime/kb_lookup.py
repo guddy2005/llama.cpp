@@ -51,7 +51,7 @@ def _stem(t):
 # project-name tokens appear in nearly every answer; scoring on them
 # drowns out the actual intent token
 GENERIC_TOKENS = {
-     "hiranandani", "smartfit", "park", "ville",
+    "parkville", "hiranandani", "smartfit", "park", "ville",
     "homes", "home", "property", "properties", "project", "projects",
     "flats", "flat", "apartment", "apartments", "township", "society",
     "cluster", "residential", "real", "estate", "real estate",
@@ -87,14 +87,15 @@ class KnowledgeBase:
             return "ro"
         return "en"
 
-    def lookup(self, question, threshold=0.25):
+    def lookup(self, question, threshold=0.25, facts=None):
         """Return (fact, score) or (None, 0)."""
+        pool = facts if facts is not None else self.facts
         qt = _tokens(question)
         if not qt:
             # all-stopword questions like "who are you?" - phrase match
             ql = question.lower()
             best, best_hits = None, 0
-            for f in self.facts:
+            for f in pool:
                 hits = sum(1 for kw in f["keywords"]
                            if kw and re.search(r"\b" + re.escape(kw.lower())
                                                + r"\b", ql))
@@ -102,7 +103,7 @@ class KnowledgeBase:
                     best, best_hits = f, hits
             return (best, float(best_hits)) if best_hits else (None, 0.0)
         best, best_key, best_score = None, None, 0.0
-        for f in self.facts:
+        for f in pool:
             kw_hit = len(qt & f["_kw_tokens"])
             ans_hit = len(qt & f["_ans_tokens"])
             # keyword matches weigh 3x - they are the intended triggers
@@ -117,9 +118,14 @@ class KnowledgeBase:
 
     def answer(self, question):
         """Return {'id', 'lang', 'answer', 'score'} or None."""
+        # other-project queries only match proj_* facts; Parkville facts
+        # never answer questions about Chartwell/Clarendon/etc.
         if OTHER_PROJECT_RE.search(question):
-            return None
-        fact, score = self.lookup(question)
+            pool = [f for f in self.facts if f["id"].startswith("proj_")]
+            fact, score = self.lookup(question, facts=pool)
+        else:
+            pool = [f for f in self.facts if not f["id"].startswith("proj_")]
+            fact, score = self.lookup(question, facts=pool)
         if not fact:
             return None
         lang = self.detect_lang(question)
