@@ -60,15 +60,31 @@ class RagAnswerer:
         r"\b(uska|iska|uski|iski|its|that one|the same|wahi|"
         r"उसका|इसका|उसकी|इसकी|वही)\b", __import__("re").I)
 
+    # short continuation messages that only make sense with context:
+    # "is there more?", "aur batao", "what else", "aage bataiye"
+    FOLLOWUP_RE = __import__("re").compile(
+        r"^\s*(is (there|their)\s+)?(more|else|anything else|what else|"
+        r"go on|tell me more|more details|aur|aur kya|kya aur|aur batao|"
+        r"aage|aage batao|bataiye aur|baaki|baki|sab batao|pura batao|"
+        r"iska aur|uska aur|uski aur|iski aur|detailed|in detail|"
+        r"और|आगे|बाकी|सब)\b", __import__("re").I)
+
+    def _is_followup(self, qtext):
+        return bool(self.FOLLOWUP_RE.match(qtext)) and \
+            len(qtext.split()) <= 8
+
     def _augmented(self, qtext):
         """Append tracked entities for anaphoric follow-ups so retrieval
-        resolves 'iska price' -> 'Parkville 2 BHK price'."""
-        if not self.ANAPHORA_RE.search(qtext):
-            return qtext
-        ents = [v for v in self.state.entities.values() if v]
-        if ents:
-            return qtext + " " + " ".join(ents)
-        return qtext
+        resolves 'iska price' -> 'Parkville 2 BHK price'. Follow-up
+        continuations ('is there more?') inherit the last user topic."""
+        extra = ""
+        if self._is_followup(qtext) and getattr(self, "_prev_user", None):
+            extra = " " + self._prev_user
+        if self.ANAPHORA_RE.search(qtext):
+            ents = [v for v in self.state.entities.values() if v]
+            if ents:
+                extra += " " + " ".join(ents)
+        return qtext + extra if extra else qtext
 
     def _retrieve(self, qtext, parkville=None):
         """Return (context, confidence)."""
@@ -82,8 +98,10 @@ class RagAnswerer:
 
     def answer_sub(self, qtext, lang, history):
         """-> (answer_text, status, confidence)."""
-        # 1. curated KB lookup (exact facts) if wired
-        if self.kb_lookup:
+        # 1. curated KB lookup (exact facts) if wired; follow-ups skip it
+        # so 'is there more?' reaches RAG for richer detail instead of
+        # repeating the same canned line
+        if self.kb_lookup and not self._is_followup(qtext):
             try:
                 res = self.kb_lookup(qtext)
                 if res and res.get("answer"):
@@ -120,6 +138,8 @@ class RagAnswerer:
 
     def respond(self, user_text: str) -> dict:
         self.state.observe_user(user_text)
+        self._prev_user = getattr(self, "_last_user", None)
+        self._last_user = user_text
         lang = self._lang(user_text)
         subs = decompose(user_text)
         tracker = CoverageTracker()
@@ -132,7 +152,7 @@ class RagAnswerer:
         for i, q in enumerate(subs):
             # cheap pre-check to label the serving tier accurately
             tier = "llm"
-            if self.kb_lookup:
+            if self.kb_lookup and not self._is_followup(q["text"]):
                 try:
                     if self.kb_lookup(q["text"]):
                         tier = "kb"
