@@ -1,605 +1,616 @@
 [
-  {
-    "id": "what_is_parkville",
-    "keywords": [
-      "parkville",
-      "what is",
-      "kya hai",
-      "batao",
-      "about",
-      "exactly"
-    ],
-    "answers": {
-      "en": "Parkville is a residential cluster in Hiranandani Parks, Oragadam, with SmartFit homes.",
-      "ro": "Parkville Hiranandani Parks, Oragadam mein ek residential cluster hai with SmartFit homes.",
-      "de": "पार्कविल हिरानंदानी पार्क्स, ओरागांवम में एक आवासीय समूह है, जिसमें स्मार्टफिट घर हैं।"
-    }
-  },
-  {
-    "id": "flat_size",
-    "keywords": [
-      "size",
-      "area",
-      "sq ft",
-      "square",
-      "kitna",
-      "sqft",
-      "1070"
-    ],
-    "answers": {
-      "en": "The 2 BHK homes are 1070 sq ft saleable, designed for smart space use.",
-      "ro": "2 BHK homes 1070 sq ft saleable area ke hain, smart space use ke saath.",
-      "de": "दो बेडरूम के फ्लैट 1070 वर्ग फीट के हैं, जिसमें स्मार्ट स्पेस प्लानिंग है।"
-    }
-  },
-  {
-    "id": "carpet_area",
-    "keywords": [
-      "carpet",
-      "684",
-      "carpet area"
-    ],
-    "answers": {
-      "en": "Parkville 2 BHK SMARTFIT apartments have carpet areas from 684 sq ft.",
-      "ro": "Parkville ke 2 BHK SMARTFIT flats ka carpet area 684 sq ft se shuru hota hai.",
-      "de": "पार्कविल के दो बेडरूम स्मार्टफिट फ्लैट का कार्पेट एरिया 684 वर्ग फीट से शुरू होता है।"
-    }
-  },
-  {
-    "id": "floors_homes",
-    "keywords": [
-      "floors",
-      "homes",
-      "flats",
-      "180",
-      "13",
-      "kitne flat",
-      "kitne homes",
-      "kitne floor",
-      "मंजिल",
-      "फ्लैट"
-    ],
-    "answers": {
-      "en": "Parkville is a single tower of stilt plus 13 floors with 180 homes.",
-      "ro": "Parkville ek tower hai - stilt plus 13 floors, jisme 180 homes hain.",
-      "de": "पार्कविल एक टावर है - स्टिल्ट सहित 13 मंज़िलें, जिसमें 180 फ्लैट हैं।"
-    }
-  },
-  {
-    "id": "tnrera",
-    "keywords": [
-      "tnrera",
-      "rera",
-      "registration",
-      "टीएनआरईआरए",
-      "number"
-    ],
-    "answers": {
-      "en": "Parkville's TNRERA registration is TNRERA/1/BLG/0397/2025, approved under DTCP.",
-      "ro": "Parkville ka TNRERA registration TNRERA/1/BLG/0397/2025 hai, DTCP approval ke saath.",
-      "de": "पार्कविल का टीएनआरईआरए पंजीकरण TNRERA/1/BLG/0397/2025 है, DTCP स्वीकृति सहित।"
-    }
-  },
-  {
-    "id": "location",
-    "keywords": [
-      "where",
-      "located",
-      "location",
-      "kahan",
-      "address",
-      "oragadam",
-      "thriveni nagar",
-      "daimler",
-      "कहाँ",
-      "स्थिति"
-    ],
-    "answers": {
-      "en": "Parkville is inside Hiranandani Parks at Thriveni Nagar, near Daimler, Oragadam, Tamil Nadu 603204.",
-      "ro": "Parkville Thriveni Nagar, Daimler ke paas, Oragadam, Tamil Nadu 603204 mein Hiranandani Parks township ke andar hai.",
-      "de": "पार्कविल थ्रिवेणी नगर, डाइमलर के पास, ओरागांवम, तमिलनाडु 603204 में हिरानंदानी पार्क्स टाउनशिप के अंदर है।"
-    }
-  },
-  {
-    "id": "schools",
-    "keywords": [
-      "school",
-      "schools",
-      "orchids",
-      "thriveni academy",
-      "स्कूल",
-      "school"
-    ],
-    "answers": {
-      "en": "Two schools: Orchids International School with CBSE plus Cambridge, and Thriveni Academy with CBSE.",
-      "ro": "Do schools hain: Orchids International School (CBSE + Cambridge) aur Thriveni Academy (CBSE).",
-      "de": "दो स्कूल हैं - ऑर्किड्स इंटरनेशनल स्कूल (सीबीएसई और कैम्ब्रिज) तथा थ्रिवेणी अकादमी (सीबीएसई)।"
-    }
-  },
-  {
-    "id": "hospital",
-    "keywords": [
-      "hospital",
-      "parvathy",
-      "हॉस्पिटल",
-      "अस्पताल",
-      "doctor"
-    ],
-    "answers": {
-      "en": "Parvathy Hospital serves Hiranandani Parks residents with consultancy and care.",
-      "ro": "Parvathy Hospital Hiranandani Parks residents ki consultancy aur care karta hai.",
-      "de": "पार्वती अस्पताल हिरानंदानी पार्क्स के निवासियों को परामर्श और देखभाल प्रदान करता है।"
-    }
-  },
-  {
-    "id": "township_size",
-    "keywords": [
-      "acre",
-      "360",
-      "township",
-      "big",
-      "size",
-      "कितना बड़ा",
-      "acre"
-    ],
-    "answers": {
-      "en": "Parkville is a new launch inside the 360-acre Hiranandani Parks township, built in phases.",
-      "ro": "Parkville 360-acre Hiranandani Parks township ka naya launch hai jo phases mein ban raha hai.",
-      "de": "पार्कविल 360 एकड़ की हिरानंदानी पार्क्स टाउनशिप का नया लॉन्च है जो चरणों में बन रही है।"
-    }
-  },
-  {
-    "id": "minmax",
-    "keywords": [
-      "minmax",
-      "min max",
-      "मिनमैक्स",
-      "philosophy"
-    ],
-    "answers": {
-      "en": "MinMax means maximum township benefits with minimal waste in space, time and resources.",
-      "ro": "MinMax ka matlab hai maximum township benefits aur minimum waste, smart design ke saath.",
-      "de": "मिनमैक्स का मतलब है अधिकतम लाभ और न्यूनतम बर्बादी, स्मार्ट डिज़ाइन के साथ।"
-    }
-  },
-  {
-    "id": "vastu",
-    "keywords": [
-      "vastu",
-      "वास्तु",
-      "compliant",
-      "compliance"
-    ],
-    "answers": {
-      "en": "Yes, all Parkville homes are designed per Vastu principles for harmony and positive energy.",
-      "ro": "Haan, saare homes Vastu principles ke hisaab se design kiye gaye hain.",
-      "de": "हां, सभी घर वास्तु सिद्धांतों के अनुसार डिज़ाइन किए गए हैं।"
-    }
-  },
-  {
-    "id": "amenities",
-    "keywords": [
-      "amenit",
-      "club",
-      "golf",
-      "pool",
-      "gym",
-      "facility",
-      "facilities",
-      "clubhouse",
-      "club de royale",
-      "सुविधा",
-      "क्लब",
-      "जिम",
-      "jim",
-      "जिम है",
-      "gym hai",
-      "fitness",
-      "फिटनेस",
-      "sports",
-      "खेल"
-    ],
-    "answers": {
-      "en": "The township offers Club de Royale pool, a 9-hole golf course, sports facilities, themed gardens and a temple complex.",
-      "ro": "Township mein Club de Royale ka pool, 9-hole golf course, sports facilities, themed gardens aur temple complex hai.",
-      "de": "टाउनशिप में क्लब डी रॉयल का पूल, नौ-होल गोल्फ कोर्स, खेल सुविधाएं, थीम वाले बगीचे और मंदिर परिसर है।"
-    }
-  },
-  {
-    "id": "smartfit",
-    "keywords": [
-      "smartfit",
-      "smart fit",
-      "स्मार्टफिट",
-      "efficient",
-      "layout"
-    ],
-    "answers": {
-      "en": "SmartFit homes use space efficiently with ergonomic layouts, balconies, cross-ventilation and Vastu plans.",
-      "ro": "SmartFit homes mein ergonomic layouts, bade balconies, cross-ventilation aur Vastu-compliant plans hain.",
-      "de": "स्मार्टफिट होम में एर्गोनोमिक लेआउट, बैल्कनी, क्रॉस-वेंटिलेशन और वास्तु प्लान हैं।"
-    }
-  },
-  {
-    "id": "site_visit",
-    "keywords": [
-      "visit",
-      "site visit",
-      "book",
-      "schedule",
-      "tour",
-      "visit karna",
-      "विज़िट",
-      "बुक"
-    ],
-    "answers": {
-      "en": "Register interest on the website, or contact our sales team to book a site visit.",
-      "ro": "Website par interest register karein, ya site visit book karne ke liye hamari sales team se baat karein.",
-      "de": "वेबसाइट पर रुचि दर्ज कराएं, या साइट विज़िट बुक करने के लिए हमारी सेल्स टीम से बात करें।"
-    }
-  },
-  {
-    "id": "possession",
-    "keywords": [
-      "possession",
-      "when",
-      "kab",
-      "handover",
-      "तारीख",
-      "कब तक"
-    ],
-    "answers": {
-      "en": "Possession timelines vary by tower and unit, so our Sales Manager will confirm the exact schedule for you.",
-      "ro": "Possession tower aur unit ke hisaab se hota hai, exact schedule hamare Sales Manager share karenge.",
-      "de": "कब तक कब्ज़ा मिलेगा, यह टावर और फ्लैट पर निर्भर करता है। सही तारीख हमारे सेल्स मैनेजर बताएंगे।"
-    }
-  },
-  {
-    "id": "booking",
-    "keywords": [
-      "book",
-      "booking",
-      "reserve",
-      "application",
-      "registration",
-      "बुकिंग",
-      "बुक"
-    ],
-    "answers": {
-      "en": "You can register your interest on the website or talk to our Sales Manager for booking assistance.",
-      "ro": "Aap website par interest register kar sakte hain ya booking ke liye Sales Manager se baat kar sakte hain.",
-      "de": "आप वेबसाइट पर रुचि दर्ज कर सकते हैं या बुकिंग के लिए सेल्स मैनेजर से बात कर सकते हैं।"
-    }
-  },
-  {
-    "id": "price",
-    "keywords": [
-      "price",
-      "cost",
-      "kitna",
-      "rate",
-      "budget",
-      "कीमत",
-      "दाम",
-      "cost",
-      "lakh",
-      "65",
-      "starting",
-      "2 bhk price",
-      "bhk price",
-      "price of",
-      "price kitna",
-      "price kya"
-    ],
-    "answers": {
-      "en": "Parkville 2 BHK homes of 1070 sq ft saleable start at ₹65 lakhs plus taxes. Exact floor-wise pricing is shared by our Sales Manager.",
-      "ro": "Parkville 2 BHK homes 1070 sq ft saleable ke hain, ₹65 lakh plus taxes se start. Exact floor-wise pricing Sales Manager se milegi.",
-      "de": "पार्कविल के 2 BHK फ्लैट 1070 वर्ग फुट सेलेबल एरिया के हैं, ₹65 लाख प्लस टैक्स से शुरू। सटीक फ्लोर के अनुसार कीमत सेल्स मैनेजर देंगे।"
-    }
-  },
-  {
-    "id": "other_projects",
-    "keywords": [
-      "other",
-      "projects",
-      "chartwell",
-      "chatsworth",
-      "clarendon",
-      "tierra",
-      "3 bhk",
-      "प्रोजेक्ट"
-    ],
-    "answers": {
-      "en": "The township also has Chartwell, Chatsworth and Clarendon 3 BHK towers, plus Tierra villa plots.",
-      "ro": "Township mein Chartwell, Chatsworth aur Clarendon 3 BHK towers aur Tierra villa plots bhi hain.",
-      "de": "टाउनशिप में चार्टवेल, चैट्सवर्थ और क्लेरेंडन तीन बेडरूम टावर तथा टिएरा विला प्लॉट भी हैं।"
-    }
-  },
-  {
-    "id": "pets",
-    "keywords": [
-      "pet",
-      "pets",
-      "dog",
-      "cat",
-      "पेट",
-      "कुत्ता",
-      "बिल्ली"
-    ],
-    "answers": {
-      "en": "Pet policies vary by tower and floor, so the Sales Manager confirms the policy for your chosen home.",
-      "ro": "Pet policy tower aur floor ke hisaab se alag hoti hai, isliye Sales Manager aapke chosen home ki policy confirm karte hain.",
-      "de": "पेट पॉलिसी टावर और फ्लोर के अनुसार अलग होती है, इसलिए सेल्स मैनेजर आपकी चुनी हुई प्रॉपर्टी की पॉलिसी कन्फर्म करते हैं।"
-    }
-  },
-  {
-    "id": "loans",
-    "keywords": [
-      "loan",
-      "loans",
-      "emi",
-      "finance",
-      "mortgage",
-      "home loan",
-      "loan facility",
-      "facility",
-      "लोन",
-      "कर्ज़"
-    ],
-    "answers": {
-      "en": "Yes, home loans are available through partner banks with up to 85% financing.",
-      "ro": "Haan, partner banks ke through 85% tak financing ke saath home loans available hain.",
-      "de": "हां, पार्टनर बैंकों के माध्यम से 85% तक फाइनेंसिंग के साथ होम लोन उपलब्ध हैं।"
-    }
-  },
-  {
-    "id": "parking",
-    "keywords": [
-      "parking",
-      "car",
-      "garage",
-      "पार्किंग",
-      "गाड़ी"
-    ],
-    "answers": {
-      "en": "Parking is available as per tower allocation for each unit.",
-      "ro": "Har unit ke liye tower allocation ke hisaab se parking available hai.",
-      "de": "प्रत्येक यूनिट के लिए टावर आवंटन के अनुसार पार्किंग उपलब्ध है।"
-    }
-  },
-  {
-    "id": "investment",
-    "keywords": [
-      "invest",
-      "investment",
-      "returns",
-      "appreciation",
-      "rental",
-      "yield",
-      "निवेश",
-      "रिटर्न"
-    ],
-    "answers": {
-      "en": "Oragadam is a growing business corridor near major industrial hubs, which supports long-term value.",
-      "ro": "Oragadam bade industrial hubs ke paas ek growing business corridor hai, jo long-term value ko support karta hai.",
-      "de": "ओरागांवम बड़े औद्योगिक हब के पास एक बढ़ता हुआ बिज़नेस कॉरिडोर है, जो दीर्घकालिक मूल्य का समर्थन करता है।"
-    }
-  },
-  {
-    "id": "bhk_comparison",
-    "keywords": [
-      "2 bhk",
-      "3 bhk",
-      "bhk",
-      "bedroom",
-      "bedrooms",
-      "बेडरूम",
-      "bhk"
-    ],
-    "answers": {
-      "en": "Parkville offers 2 BHK SMARTFIT homes. For larger 3 BHK options, other towers in the township are available.",
-      "ro": "Parkville mein 2 BHK SMARTFIT homes hain. Bade 3 BHK options ke liye township ke doosre towers available hain.",
-      "de": "पार्कविल में 2 BHK स्मार्टफिट होम हैं। बड़े 3 BHK विकल्पों के लिए टाउनशिप के अन्य टावर उपलब्ध हैं।"
-    }
-  },
-  {
-    "id": "contact",
-    "keywords": [
-      "contact",
-      "phone",
-      "number",
-      "call",
-      "sales team",
-      "sales manager",
-      "संपर्क",
-      "फोन",
-      "नंबर"
-    ],
-    "answers": {
-      "en": "You can reach our sales team through the Parkville website, or book a site visit online.",
-      "ro": "Hamari sales team se Parkville website ke through baat kar sakte hain, ya site visit online book kar sakte hain.",
-      "de": "आप हमारी सेल्स टीम से पार्कविल वेबसाइट के माध्यम से बात कर सकते हैं, या साइट विज़िट ऑनलाइन बुक कर सकते हैं।"
-    }
-  },
-  {
-    "id": "towers_overview",
-    "keywords": [
-      "tower",
-      "towers",
-      "how many tower",
-      "blocks",
-      "टावर",
-      "कितने टावर",
-      "how many blocks"
-    ],
-    "answers": {
-      "en": "Parkville is one tower with stilt plus 13 floors and 180 homes. The wider township also has Chartwell, Chatsworth and Clarendon 3 BHK towers and Tierra villa plots.",
-      "ro": "Parkville ek tower hai - stilt plus 13 floors, 180 homes. Township mein Chartwell, Chatsworth aur Clarendon 3 BHK towers aur Tierra villa plots bhi hain.",
-      "de": "पार्कविल एक टावर है - स्टिल्ट सहित 13 मंज़िलें, 180 फ्लैट। टाउनशिप में चार्टवेल, चैट्सवर्थ और क्लेरेंडन 3 BHK टावर तथा टिएरा विला प्लॉट भी हैं।"
-    }
-  },
-  {
-    "id": "maintenance",
-    "keywords": [
-      "maintenance",
-      "maintenance charge",
-      "maintenance charges",
-      "upkeep",
-      "monthly",
-      "बिल",
-      "मेंटेनेंस",
-      "चार्ज",
-      "खर्च"
-    ],
-    "answers": {
-      "en": "Maintenance charges depend on the tower and unit, so the Sales Manager shares the exact monthly breakup for your home.",
-      "ro": "Maintenance charges tower aur unit ke hisaab se alag hote hain, isliye Sales Manager aapke home ka exact monthly breakup share karenge.",
-      "de": "मेंटेनेंस चार्ज टावर और यूनिट के अनुसार अलग होते हैं, इसलिए सेल्स मैनेजर आपके होम का सटीक मासिक विवरण देंगे।"
-    }
-  },
-  {
-    "id": "connectivity",
-    "keywords": [
-      "metro",
-      "railway",
-      "train",
-      "station",
-      "connectivity",
-      "transport",
-      "मेट्रो",
-      "रेल",
-      "स्टेशन",
-      "सड़क"
-    ],
-    "answers": {
-      "en": "Parkville is in the Oragadam industrial corridor. For the latest metro, rail and road connectivity details, the Sales Manager can confirm.",
-      "ro": "Parkville Oragadam industrial corridor mein hai. Latest metro, rail aur road connectivity details ke liye Sales Manager confirm kar sakte hain.",
-      "de": "पार्कविल ओरागांवम औद्योगिक गलियारे में है। नवीनतम मेट्रो, रेल और सड़क कनेक्टिविटी विवरण के लिए सेल्स मैनेजर कन्फर्म कर सकते हैं।"
-    }
-  },
-  {
-    "id": "weather",
-    "keywords": [
-      "weather",
-      "mausam",
-      "temperature",
-      "barish",
-      "मौसम",
-      "बारिश",
-      "तापमान"
-    ],
-    "answers": {
-      "en": "I help with Parkville queries - for weather, please check a weather app. What would you like to know about Parkville?",
-      "ro": "Main Parkville queries mein help karta hoon - mausam ke liye weather app check karein. Parkville ke baare mein kya jaanna hai?",
-      "de": "मैं पार्कविल से जुड़े सवालों में मदद करता हूँ - मौसम के लिए weather app देखें। पार्कविल के बारे में क्या जानना है?"
-    }
-  },
-  {
-    "id": "identity",
-    "keywords": [
-      "naam",
-      "name",
-      "who are you",
-      "aapka naam",
-      "aap kaun",
-      "who is this",
-      "नाम",
-      "कौन हो",
-      "who r u"
-    ],
-    "answers": {
-      "en": "I'm the Parkville assistant for Hiranandani Parks, Oragadam. How can I help you?",
-      "ro": "Main Parkville ka assistant hoon, Hiranandani Parks, Oragadam ke liye. Main aapki kya help kar sakta hoon?",
-      "de": "मैं पार्कविल असिस्टेंट हूँ, हिरानंदानी पार्क्स, ओरागांवम के लिए। मैं आपकी क्या मदद कर सकता हूँ?"
-    }
-  },
-  {
-    "id": "greeting",
-    "keywords": [
-      "hi",
-      "hello",
-      "hey",
-      "namaste",
-      "good morning",
-      "नमस्ते",
-      "हाय",
-      "हेलो"
-    ],
-    "answers": {
-      "en": "Hello! I'm the Parkville assistant. How can I help you today?",
-      "ro": "Hello! Main Parkville assistant hoon. Aaj main aapki kya help kar sakta hoon?",
-      "de": "नमस्ते! मैं पार्कविल असिस्टेंट हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?"
-    }
-  },
-  {
-    "id": "thanks",
-    "keywords": [
-      "thank",
-      "thanks",
-      "thank you",
-      "dhanyavad",
-      "shukriya",
-      "धन्यवाद",
-      "शुक्रिया"
-    ],
-    "answers": {
-      "en": "You're welcome! Feel free to ask anything else about Parkville.",
-      "ro": "You're welcome! Parkville ke baare mein aur kuch bhi pooch sakte hain.",
-      "de": "आपका स्वागत है! पार्कविल के बारे में और कुछ भी पूछ सकते हैं।"
-    }
-  },
-  {
-    "id": "population",
-    "keywords": [
-      "population",
-      "people",
-      "residents",
-      "log",
-      "rehte",
-      "लोग",
-      "निवासी",
-      "population kitna"
-    ],
-    "answers": {
-      "en": "Parkville is a new launch, so occupancy is still filling up. The Sales Manager can share the current residency status.",
-      "ro": "Parkville naya launch hai, isliye occupancy abhi bhar rahi hai. Current residency status Sales Manager share kar sakte hain.",
-      "de": "पार्कविल नया लॉन्च है, इसलिए ऑक्यूपेंसी अभी भर रही है। वर्तमान निवास स्थिति सेल्स मैनेजर बता सकते हैं।"
-    }
-  },
-  {
-    "id": "documents",
-    "keywords": [
-      "document",
-      "documents",
-      "papers",
-      "kagazat",
-      "दस्तावेज़",
-      "कागज़ात",
-      "papers chahiye"
-    ],
-    "answers": {
-      "en": "Booking needs standard KYC documents; the Sales Manager will share the exact list for your booking.",
-      "ro": "Booking ke liye standard KYC documents chahiye; Sales Manager aapki booking ke liye exact list share karenge.",
-      "de": "बुकिंग के लिए स्टैंडर्ड KYC दस्तावेज़ चाहिए; सेल्स मैनेजर आपकी बुकिंग के लिए सटीक सूची देंगे।"
-    }
-  },
-  {
-    "id": "offers",
-    "keywords": [
-      "offer",
-      "offers",
-      "discount",
-      "deal",
-      "proposal",
-      "ऑफर",
-      "छूट",
-      "डील",
-      "प्रस्ताव"
-    ],
-    "answers": {
-      "en": "We run offers from time to time based on availability. The Sales Manager shares the current best offer for your home.",
-      "ro": "Hum availability ke hisaab se time-to-time offers dete hain. Aapke home ka current best offer Sales Manager share karenge.",
-      "de": "हम उपलब्धता के अनुसार समय-समय पर ऑफर देते हैं। आपके होम का वर्तमान बेस्ट ऑफर सेल्स मैनेजर बताएंगे।"
-    }
+ {
+  "id": "what_is_parkville",
+  "keywords": [
+   "parkville",
+   "what is",
+   "kya hai",
+   "batao",
+   "about",
+   "exactly"
+  ],
+  "answers": {
+   "en": "Parkville is a residential cluster in Hiranandani Parks, Oragadam, with SmartFit homes.",
+   "ro": "Parkville Hiranandani Parks, Oragadam mein ek residential cluster hai with SmartFit homes.",
+   "de": "पार्कविल हिरानंदानी पार्क्स, ओरागांवम में एक आवासीय समूह है, जिसमें स्मार्टफिट घर हैं।"
   }
+ },
+ {
+  "id": "flat_size",
+  "keywords": [
+   "size",
+   "area",
+   "sq ft",
+   "square",
+   "kitna",
+   "sqft",
+   "1070",
+   "2 bhk",
+   "2bhk",
+   "kitna area",
+   "area kitna",
+   "कितना",
+   "कितना क्षेत्रफल"
+  ],
+  "answers": {
+   "en": "The 2 BHK homes are 1070 sq ft saleable, designed for smart space use.",
+   "ro": "2 BHK homes 1070 sq ft saleable area ke hain, smart space use ke saath.",
+   "de": "दो बेडरूम के फ्लैट 1070 वर्ग फीट के हैं, जिसमें स्मार्ट स्पेस प्लानिंग है।"
+  }
+ },
+ {
+  "id": "carpet_area",
+  "keywords": [
+   "carpet",
+   "684",
+   "carpet area"
+  ],
+  "answers": {
+   "en": "Parkville 2 BHK SMARTFIT apartments have carpet areas from 684 sq ft.",
+   "ro": "Parkville ke 2 BHK SMARTFIT flats ka carpet area 684 sq ft se shuru hota hai.",
+   "de": "पार्कविल के दो बेडरूम स्मार्टफिट फ्लैट का कार्पेट एरिया 684 वर्ग फीट से शुरू होता है।"
+  }
+ },
+ {
+  "id": "floors_homes",
+  "keywords": [
+   "floors",
+   "homes",
+   "flats",
+   "180",
+   "13",
+   "kitne flat",
+   "kitne homes",
+   "kitne floor",
+   "मंजिल",
+   "फ्लैट"
+  ],
+  "answers": {
+   "en": "Parkville is a single tower of stilt plus 13 floors with 180 homes.",
+   "ro": "Parkville ek tower hai - stilt plus 13 floors, jisme 180 homes hain.",
+   "de": "पार्कविल एक टावर है - स्टिल्ट सहित 13 मंज़िलें, जिसमें 180 फ्लैट हैं।"
+  }
+ },
+ {
+  "id": "tnrera",
+  "keywords": [
+   "tnrera",
+   "rera",
+   "registration",
+   "टीएनआरईआरए",
+   "number"
+  ],
+  "answers": {
+   "en": "Parkville's TNRERA registration is TNRERA/1/BLG/0397/2025, approved under DTCP.",
+   "ro": "Parkville ka TNRERA registration TNRERA/1/BLG/0397/2025 hai, DTCP approval ke saath.",
+   "de": "पार्कविल का टीएनआरईआरए पंजीकरण TNRERA/1/BLG/0397/2025 है, DTCP स्वीकृति सहित।"
+  }
+ },
+ {
+  "id": "location",
+  "keywords": [
+   "where",
+   "located",
+   "location",
+   "kahan",
+   "address",
+   "oragadam",
+   "thriveni nagar",
+   "daimler",
+   "कहाँ",
+   "स्थिति"
+  ],
+  "answers": {
+   "en": "Parkville is inside Hiranandani Parks at Thriveni Nagar, near Daimler, Oragadam, Tamil Nadu 603204.",
+   "ro": "Parkville Thriveni Nagar, Daimler ke paas, Oragadam, Tamil Nadu 603204 mein Hiranandani Parks township ke andar hai.",
+   "de": "पार्कविल थ्रिवेणी नगर, डाइमलर के पास, ओरागांवम, तमिलनाडु 603204 में हिरानंदानी पार्क्स टाउनशिप के अंदर है।"
+  }
+ },
+ {
+  "id": "schools",
+  "keywords": [
+   "school",
+   "schools",
+   "orchids",
+   "thriveni academy",
+   "स्कूल",
+   "school"
+  ],
+  "answers": {
+   "en": "Two schools: Orchids International School with CBSE plus Cambridge, and Thriveni Academy with CBSE.",
+   "ro": "Do schools hain: Orchids International School (CBSE + Cambridge) aur Thriveni Academy (CBSE).",
+   "de": "दो स्कूल हैं - ऑर्किड्स इंटरनेशनल स्कूल (सीबीएसई और कैम्ब्रिज) तथा थ्रिवेणी अकादमी (सीबीएसई)।"
+  }
+ },
+ {
+  "id": "hospital",
+  "keywords": [
+   "hospital",
+   "parvathy",
+   "हॉस्पिटल",
+   "अस्पताल",
+   "doctor"
+  ],
+  "answers": {
+   "en": "Parvathy Hospital serves Hiranandani Parks residents with consultancy and care.",
+   "ro": "Parvathy Hospital Hiranandani Parks residents ki consultancy aur care karta hai.",
+   "de": "पार्वती अस्पताल हिरानंदानी पार्क्स के निवासियों को परामर्श और देखभाल प्रदान करता है।"
+  }
+ },
+ {
+  "id": "township_size",
+  "keywords": [
+   "acre",
+   "360",
+   "township",
+   "big",
+   "size",
+   "कितना बड़ा",
+   "acre"
+  ],
+  "answers": {
+   "en": "Parkville is a new launch inside the 360-acre Hiranandani Parks township, built in phases.",
+   "ro": "Parkville 360-acre Hiranandani Parks township ka naya launch hai jo phases mein ban raha hai.",
+   "de": "पार्कविल 360 एकड़ की हिरानंदानी पार्क्स टाउनशिप का नया लॉन्च है जो चरणों में बन रही है।"
+  }
+ },
+ {
+  "id": "minmax",
+  "keywords": [
+   "minmax",
+   "min max",
+   "मिनमैक्स",
+   "philosophy"
+  ],
+  "answers": {
+   "en": "MinMax means maximum township benefits with minimal waste in space, time and resources.",
+   "ro": "MinMax ka matlab hai maximum township benefits aur minimum waste, smart design ke saath.",
+   "de": "मिनमैक्स का मतलब है अधिकतम लाभ और न्यूनतम बर्बादी, स्मार्ट डिज़ाइन के साथ।"
+  }
+ },
+ {
+  "id": "vastu",
+  "keywords": [
+   "vastu",
+   "वास्तु",
+   "compliant",
+   "compliance"
+  ],
+  "answers": {
+   "en": "Yes, all Parkville homes are designed per Vastu principles for harmony and positive energy.",
+   "ro": "Haan, saare homes Vastu principles ke hisaab se design kiye gaye hain.",
+   "de": "हां, सभी घर वास्तु सिद्धांतों के अनुसार डिज़ाइन किए गए हैं।"
+  }
+ },
+ {
+  "id": "amenities",
+  "keywords": [
+   "amenit",
+   "club",
+   "golf",
+   "pool",
+   "gym",
+   "facility",
+   "facilities",
+   "clubhouse",
+   "club de royale",
+   "सुविधा",
+   "क्लब",
+   "जिम",
+   "jim",
+   "जिम है",
+   "gym hai",
+   "fitness",
+   "फिटनेस",
+   "sports",
+   "खेल",
+   "amenities",
+   "amenity",
+   "suvidhayein",
+   "features",
+   "what all"
+  ],
+  "answers": {
+   "en": "The township offers Club de Royale pool, a 9-hole golf course, sports facilities, themed gardens and a temple complex.",
+   "ro": "Township mein Club de Royale ka pool, 9-hole golf course, sports facilities, themed gardens aur temple complex hai.",
+   "de": "टाउनशिप में क्लब डी रॉयल का पूल, नौ-होल गोल्फ कोर्स, खेल सुविधाएं, थीम वाले बगीचे और मंदिर परिसर है।"
+  }
+ },
+ {
+  "id": "smartfit",
+  "keywords": [
+   "smartfit",
+   "smart fit",
+   "स्मार्टफिट",
+   "efficient",
+   "layout"
+  ],
+  "answers": {
+   "en": "SmartFit homes use space efficiently with ergonomic layouts, balconies, cross-ventilation and Vastu plans.",
+   "ro": "SmartFit homes mein ergonomic layouts, bade balconies, cross-ventilation aur Vastu-compliant plans hain.",
+   "de": "स्मार्टफिट होम में एर्गोनोमिक लेआउट, बैल्कनी, क्रॉस-वेंटिलेशन और वास्तु प्लान हैं।"
+  }
+ },
+ {
+  "id": "site_visit",
+  "keywords": [
+   "visit",
+   "site visit",
+   "book",
+   "schedule",
+   "tour",
+   "visit karna",
+   "विज़िट",
+   "बुक"
+  ],
+  "answers": {
+   "en": "Register interest on the website, or contact our sales team to book a site visit.",
+   "ro": "Website par interest register karein, ya site visit book karne ke liye hamari sales team se baat karein.",
+   "de": "वेबसाइट पर रुचि दर्ज कराएं, या साइट विज़िट बुक करने के लिए हमारी सेल्स टीम से बात करें।"
+  }
+ },
+ {
+  "id": "possession",
+  "keywords": [
+   "possession",
+   "when",
+   "kab",
+   "handover",
+   "तारीख",
+   "कब तक"
+  ],
+  "answers": {
+   "en": "Possession timelines vary by tower and unit, so our Sales Manager will confirm the exact schedule for you.",
+   "ro": "Possession tower aur unit ke hisaab se hota hai, exact schedule hamare Sales Manager share karenge.",
+   "de": "कब तक कब्ज़ा मिलेगा, यह टावर और फ्लैट पर निर्भर करता है। सही तारीख हमारे सेल्स मैनेजर बताएंगे।"
+  }
+ },
+ {
+  "id": "booking",
+  "keywords": [
+   "book",
+   "booking",
+   "reserve",
+   "application",
+   "registration",
+   "बुकिंग",
+   "बुक"
+  ],
+  "answers": {
+   "en": "You can register your interest on the website or talk to our Sales Manager for booking assistance.",
+   "ro": "Aap website par interest register kar sakte hain ya booking ke liye Sales Manager se baat kar sakte hain.",
+   "de": "आप वेबसाइट पर रुचि दर्ज कर सकते हैं या बुकिंग के लिए सेल्स मैनेजर से बात कर सकते हैं।"
+  }
+ },
+ {
+  "id": "price",
+  "keywords": [
+   "price",
+   "cost",
+   "kitna",
+   "rate",
+   "budget",
+   "कीमत",
+   "दाम",
+   "cost",
+   "lakh",
+   "65",
+   "starting",
+   "2 bhk price",
+   "bhk price",
+   "price of",
+   "price kitna",
+   "price kya"
+  ],
+  "answers": {
+   "en": "Parkville 2 BHK homes of 1070 sq ft saleable start at ₹65 lakhs plus taxes. Exact floor-wise pricing is shared by our Sales Manager.",
+   "ro": "Parkville 2 BHK homes 1070 sq ft saleable ke hain, ₹65 lakh plus taxes se start. Exact floor-wise pricing Sales Manager se milegi.",
+   "de": "पार्कविल के 2 BHK फ्लैट 1070 वर्ग फुट सेलेबल एरिया के हैं, ₹65 लाख प्लस टैक्स से शुरू। सटीक फ्लोर के अनुसार कीमत सेल्स मैनेजर देंगे।"
+  }
+ },
+ {
+  "id": "other_projects",
+  "keywords": [
+   "other",
+   "projects",
+   "chartwell",
+   "chatsworth",
+   "clarendon",
+   "tierra",
+   "3 bhk",
+   "प्रोजेक्ट"
+  ],
+  "answers": {
+   "en": "The township also has Chartwell, Chatsworth and Clarendon 3 BHK towers, plus Tierra villa plots.",
+   "ro": "Township mein Chartwell, Chatsworth aur Clarendon 3 BHK towers aur Tierra villa plots bhi hain.",
+   "de": "टाउनशिप में चार्टवेल, चैट्सवर्थ और क्लेरेंडन तीन बेडरूम टावर तथा टिएरा विला प्लॉट भी हैं।"
+  }
+ },
+ {
+  "id": "pets",
+  "keywords": [
+   "pet",
+   "pets",
+   "dog",
+   "cat",
+   "पेट",
+   "कुत्ता",
+   "बिल्ली"
+  ],
+  "answers": {
+   "en": "Pet policies vary by tower and floor, so the Sales Manager confirms the policy for your chosen home.",
+   "ro": "Pet policy tower aur floor ke hisaab se alag hoti hai, isliye Sales Manager aapke chosen home ki policy confirm karte hain.",
+   "de": "पेट पॉलिसी टावर और फ्लोर के अनुसार अलग होती है, इसलिए सेल्स मैनेजर आपकी चुनी हुई प्रॉपर्टी की पॉलिसी कन्फर्म करते हैं।"
+  }
+ },
+ {
+  "id": "loans",
+  "keywords": [
+   "loan",
+   "loans",
+   "emi",
+   "finance",
+   "mortgage",
+   "home loan",
+   "loan facility",
+   "facility",
+   "लोन",
+   "कर्ज़"
+  ],
+  "answers": {
+   "en": "Yes, home loans are available through partner banks with up to 85% financing.",
+   "ro": "Haan, partner banks ke through 85% tak financing ke saath home loans available hain.",
+   "de": "हां, पार्टनर बैंकों के माध्यम से 85% तक फाइनेंसिंग के साथ होम लोन उपलब्ध हैं।"
+  }
+ },
+ {
+  "id": "parking",
+  "keywords": [
+   "parking",
+   "car",
+   "garage",
+   "पार्किंग",
+   "गाड़ी"
+  ],
+  "answers": {
+   "en": "Parking is available as per tower allocation for each unit.",
+   "ro": "Har unit ke liye tower allocation ke hisaab se parking available hai.",
+   "de": "प्रत्येक यूनिट के लिए टावर आवंटन के अनुसार पार्किंग उपलब्ध है।"
+  }
+ },
+ {
+  "id": "investment",
+  "keywords": [
+   "invest",
+   "investment",
+   "returns",
+   "appreciation",
+   "rental",
+   "yield",
+   "निवेश",
+   "रिटर्न"
+  ],
+  "answers": {
+   "en": "Oragadam is a growing business corridor near major industrial hubs, which supports long-term value.",
+   "ro": "Oragadam bade industrial hubs ke paas ek growing business corridor hai, jo long-term value ko support karta hai.",
+   "de": "ओरागांवम बड़े औद्योगिक हब के पास एक बढ़ता हुआ बिज़नेस कॉरिडोर है, जो दीर्घकालिक मूल्य का समर्थन करता है।"
+  }
+ },
+ {
+  "id": "bhk_comparison",
+  "keywords": [
+   "2 bhk",
+   "3 bhk",
+   "bhk",
+   "bedroom",
+   "bedrooms",
+   "बेडरूम",
+   "bhk"
+  ],
+  "answers": {
+   "en": "Parkville offers 2 BHK SMARTFIT homes. For larger 3 BHK options, other towers in the township are available.",
+   "ro": "Parkville mein 2 BHK SMARTFIT homes hain. Bade 3 BHK options ke liye township ke doosre towers available hain.",
+   "de": "पार्कविल में 2 BHK स्मार्टफिट होम हैं। बड़े 3 BHK विकल्पों के लिए टाउनशिप के अन्य टावर उपलब्ध हैं।"
+  }
+ },
+ {
+  "id": "contact",
+  "keywords": [
+   "contact",
+   "phone",
+   "number",
+   "call",
+   "sales team",
+   "sales manager",
+   "संपर्क",
+   "फोन",
+   "नंबर"
+  ],
+  "answers": {
+   "en": "You can reach our sales team through the Parkville website, or book a site visit online.",
+   "ro": "Hamari sales team se Parkville website ke through baat kar sakte hain, ya site visit online book kar sakte hain.",
+   "de": "आप हमारी सेल्स टीम से पार्कविल वेबसाइट के माध्यम से बात कर सकते हैं, या साइट विज़िट ऑनलाइन बुक कर सकते हैं।"
+  }
+ },
+ {
+  "id": "towers_overview",
+  "keywords": [
+   "tower",
+   "towers",
+   "how many tower",
+   "blocks",
+   "टावर",
+   "कितने टावर",
+   "how many blocks"
+  ],
+  "answers": {
+   "en": "Parkville is one tower with stilt plus 13 floors and 180 homes. The wider township also has Chartwell, Chatsworth and Clarendon 3 BHK towers and Tierra villa plots.",
+   "ro": "Parkville ek tower hai - stilt plus 13 floors, 180 homes. Township mein Chartwell, Chatsworth aur Clarendon 3 BHK towers aur Tierra villa plots bhi hain.",
+   "de": "पार्कविल एक टावर है - स्टिल्ट सहित 13 मंज़िलें, 180 फ्लैट। टाउनशिप में चार्टवेल, चैट्सवर्थ और क्लेरेंडन 3 BHK टावर तथा टिएरा विला प्लॉट भी हैं।"
+  }
+ },
+ {
+  "id": "maintenance",
+  "keywords": [
+   "maintenance",
+   "maintenance charge",
+   "maintenance charges",
+   "upkeep",
+   "monthly",
+   "बिल",
+   "मेंटेनेंस",
+   "चार्ज",
+   "खर्च"
+  ],
+  "answers": {
+   "en": "Maintenance charges depend on the tower and unit, so the Sales Manager shares the exact monthly breakup for your home.",
+   "ro": "Maintenance charges tower aur unit ke hisaab se alag hote hain, isliye Sales Manager aapke home ka exact monthly breakup share karenge.",
+   "de": "मेंटेनेंस चार्ज टावर और यूनिट के अनुसार अलग होते हैं, इसलिए सेल्स मैनेजर आपके होम का सटीक मासिक विवरण देंगे।"
+  }
+ },
+ {
+  "id": "connectivity",
+  "keywords": [
+   "metro",
+   "railway",
+   "train",
+   "station",
+   "connectivity",
+   "transport",
+   "मेट्रो",
+   "रेल",
+   "स्टेशन",
+   "सड़क"
+  ],
+  "answers": {
+   "en": "Parkville is in the Oragadam industrial corridor. For the latest metro, rail and road connectivity details, the Sales Manager can confirm.",
+   "ro": "Parkville Oragadam industrial corridor mein hai. Latest metro, rail aur road connectivity details ke liye Sales Manager confirm kar sakte hain.",
+   "de": "पार्कविल ओरागांवम औद्योगिक गलियारे में है। नवीनतम मेट्रो, रेल और सड़क कनेक्टिविटी विवरण के लिए सेल्स मैनेजर कन्फर्म कर सकते हैं।"
+  }
+ },
+ {
+  "id": "weather",
+  "keywords": [
+   "weather",
+   "mausam",
+   "temperature",
+   "barish",
+   "मौसम",
+   "बारिश",
+   "तापमान"
+  ],
+  "answers": {
+   "en": "I help with Parkville queries - for weather, please check a weather app. What would you like to know about Parkville?",
+   "ro": "Main Parkville queries mein help karta hoon - mausam ke liye weather app check karein. Parkville ke baare mein kya jaanna hai?",
+   "de": "मैं पार्कविल से जुड़े सवालों में मदद करता हूँ - मौसम के लिए weather app देखें। पार्कविल के बारे में क्या जानना है?"
+  }
+ },
+ {
+  "id": "identity",
+  "keywords": [
+   "naam",
+   "name",
+   "who are you",
+   "aapka naam",
+   "aap kaun",
+   "who is this",
+   "नाम",
+   "कौन हो",
+   "who r u"
+  ],
+  "answers": {
+   "en": "I'm the Parkville assistant for Hiranandani Parks, Oragadam. How can I help you?",
+   "ro": "Main Parkville ka assistant hoon, Hiranandani Parks, Oragadam ke liye. Main aapki kya help kar sakta hoon?",
+   "de": "मैं पार्कविल असिस्टेंट हूँ, हिरानंदानी पार्क्स, ओरागांवम के लिए। मैं आपकी क्या मदद कर सकता हूँ?"
+  }
+ },
+ {
+  "id": "greeting",
+  "keywords": [
+   "hi",
+   "hello",
+   "hey",
+   "namaste",
+   "good morning",
+   "नमस्ते",
+   "हाय",
+   "हेलो"
+  ],
+  "answers": {
+   "en": "Hello! I'm the Parkville assistant. How can I help you today?",
+   "ro": "Hello! Main Parkville assistant hoon. Aaj main aapki kya help kar sakta hoon?",
+   "de": "नमस्ते! मैं पार्कविल असिस्टेंट हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?"
+  }
+ },
+ {
+  "id": "thanks",
+  "keywords": [
+   "thank",
+   "thanks",
+   "thank you",
+   "dhanyavad",
+   "shukriya",
+   "धन्यवाद",
+   "शुक्रिया"
+  ],
+  "answers": {
+   "en": "You're welcome! Feel free to ask anything else about Parkville.",
+   "ro": "You're welcome! Parkville ke baare mein aur kuch bhi pooch sakte hain.",
+   "de": "आपका स्वागत है! पार्कविल के बारे में और कुछ भी पूछ सकते हैं।"
+  }
+ },
+ {
+  "id": "population",
+  "keywords": [
+   "population",
+   "people",
+   "residents",
+   "log",
+   "rehte",
+   "लोग",
+   "निवासी",
+   "population kitna"
+  ],
+  "answers": {
+   "en": "Parkville is a new launch, so occupancy is still filling up. The Sales Manager can share the current residency status.",
+   "ro": "Parkville naya launch hai, isliye occupancy abhi bhar rahi hai. Current residency status Sales Manager share kar sakte hain.",
+   "de": "पार्कविल नया लॉन्च है, इसलिए ऑक्यूपेंसी अभी भर रही है। वर्तमान निवास स्थिति सेल्स मैनेजर बता सकते हैं।"
+  }
+ },
+ {
+  "id": "documents",
+  "keywords": [
+   "document",
+   "documents",
+   "papers",
+   "kagazat",
+   "दस्तावेज़",
+   "कागज़ात",
+   "papers chahiye"
+  ],
+  "answers": {
+   "en": "Booking needs standard KYC documents; the Sales Manager will share the exact list for your booking.",
+   "ro": "Booking ke liye standard KYC documents chahiye; Sales Manager aapki booking ke liye exact list share karenge.",
+   "de": "बुकिंग के लिए स्टैंडर्ड KYC दस्तावेज़ चाहिए; सेल्स मैनेजर आपकी बुकिंग के लिए सटीक सूची देंगे।"
+  }
+ },
+ {
+  "id": "offers",
+  "keywords": [
+   "offer",
+   "offers",
+   "discount",
+   "deal",
+   "proposal",
+   "ऑफर",
+   "छूट",
+   "डील",
+   "प्रस्ताव"
+  ],
+  "answers": {
+   "en": "We run offers from time to time based on availability. The Sales Manager shares the current best offer for your home.",
+   "ro": "Hum availability ke hisaab se time-to-time offers dete hain. Aapke home ka current best offer Sales Manager share karenge.",
+   "de": "हम उपलब्धता के अनुसार समय-समय पर ऑफर देते हैं। आपके होम का वर्तमान बेस्ट ऑफर सेल्स मैनेजर बताएंगे।"
+  }
+ }
 ]

@@ -1,0 +1,152 @@
+"""Parkville AI Sales Agent - unified text server.
+
+Endpoints:
+  POST /chat  {"message": "...", "session_id": "optional"}
+      -> {"response", "session_id", "tier": "kb"|"llm"|"refusal",
+          "latency_ms", "language", "subquestions"}
+  GET  /ask?q=...   quick test (no session)
+  GET  /health
+
+Tier routing:
+  T1 kb_lookup  -> verified facts.json answer, ~1ms, no LLM.
+  T2 hybrid RAG -> retrieval + confidence gate + llama-server LLM.
+  T3 refusal    -> low confidence, no hallucination.
+
+Run:
+  python3.9 -m agent.server --llm-url http://127.0.0.1:8472 \
+      --port 8090
+"""
+import argparse
+import json
+import sys
+import time
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "kb_runtime"))
+
+SESSIONS = {}          # session_id -> RagAnswerer
+MAX_SESSIONS = 500
+
+
+_SHARED = {}  # retriever/llm/kb built once, shared across sessions
+
+
+def _shared():
+    if not _SHARED:
+        from knowledge.hybrid_retriever import HybridRetriever
+        from inference.rag_answerer import make_http_llm
+        from kb_lookup import KnowledgeBase
+        retriever = HybridRetriever()
+        retriever.ensure()
+        _SHARED["retriever"] = retriever
+        _SHARED["kb"] = KnowledgeBase()
+        _SHARED["llm"] = (make_http_llm(LLM_URL, model_id=MODEL_ID)
+                          if LLM_URL else None)
+    return _SHARED
+
+
+def get_answerer(session_id):
+    """-> (answerer, session_id). Creates session if needed."""
+    from inference.rag_answerer import RagAnswerer
+    if session_id and session_id in SESSIONS:
+        return SESSIONS[session_id], session_id
+    if len(SESSIONS) >= MAX_SESSIONS:
+        SESSIONS.pop(next(iter(SESSIONS)))
+    sh = _shared()
+    sid = session_id or uuid.uuid4().hex[:12]
+    SESSIONS[sid] = RagAnswerer(
+        retriever=sh["retriever"], llm=sh["llm"],
+        kb_lookup=lambda q: sh["kb"].answer(q))
+    return SESSIONS[sid], sid
+
+
+LLM_URL = None
+MODEL_ID = "local"
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path == "/health":
+            return self._json(200, {"status": "ok", "sessions": len(SESSIONS)})
+        if u.path == "/ask":
+            q = parse_qs(u.query).get("q", [""])[0]
+            return self._json(200, self._answer(q, None))
+        return self._json(404, {"error": "not found"})
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        if u.path != "/chat":
+            return self._json(404, {"error": "not found"})
+        try:
+            n = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(n) or b"{}")
+        except Exception:
+            return self._json(400, {"error": "bad json"})
+        msg = (body.get("message") or "").strip()
+        if not msg:
+            return self._json(400, {"error": "empty message"})
+        sid = body.get("session_id")
+        return self._json(200, self._answer(msg, sid))
+
+    def _answer(self, msg, sid):
+        t0 = time.time()
+        try:
+            ans, sid = get_answerer(sid)
+        except Exception as e:
+            return {"error": f"init failed: {e}"}
+        try:
+            out = ans.respond(msg)
+        except Exception as e:
+            return {"error": f"answer failed: {e}"}
+        ms = round((time.time() - t0) * 1000)
+        tiers = out.get("tiers") or []
+        if tiers and all(t == "kb" for t in tiers):
+            tier = "kb"
+        elif tiers and all(t == "refusal" for t in tiers):
+            tier = "refusal"
+        elif "kb" in tiers:
+            tier = "mixed"
+        else:
+            tier = "llm"
+        return {
+            "response": out["response"],
+            "session_id": sid,
+            "tier": tier,
+            "latency_ms": ms,
+            "language": out.get("language"),
+            "subquestions": out.get("subquestions"),
+        }
+
+    def log_message(self, fmt, *args):
+        sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
+
+
+def main():
+    global LLM_URL, MODEL_ID
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--llm-url", default="http://127.0.0.1:8472")
+    ap.add_argument("--model-id", default="local")
+    ap.add_argument("--port", type=int, default=8090)
+    args = ap.parse_args()
+    LLM_URL = args.llm_url
+    MODEL_ID = args.model_id
+    print(f"Parkville agent on :{args.port}  llm={LLM_URL} model={MODEL_ID}")
+    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

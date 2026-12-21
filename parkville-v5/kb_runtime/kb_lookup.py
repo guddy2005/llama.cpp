@@ -12,6 +12,12 @@ from pathlib import Path
 
 FACTS_PATH = Path(__file__).parent / "kb" / "facts.json"
 
+# queries about OTHER Hiranandani projects must not hit Parkville facts;
+# they fall through to the RAG pipeline which has per-project knowledge
+OTHER_PROJECT_RE = re.compile(
+    r"\b(chartwell|chatsworth|clarendon|tierra|savannah|emerald"
+    r"|orchid|magnolia|wilson|arya|eden)\b", re.I)
+
 _DEV = re.compile(r"[\u0900-\u097F]")
 
 STOPWORDS = {
@@ -42,9 +48,20 @@ def _stem(t):
     return t
 
 
+# project-name tokens appear in nearly every answer; scoring on them
+# drowns out the actual intent token
+GENERIC_TOKENS = {
+     "hiranandani", "smartfit", "park", "ville",
+    "homes", "home", "property", "properties", "project", "projects",
+    "flats", "flat", "apartment", "apartments", "township", "society",
+    "cluster", "residential", "real", "estate", "real estate",
+    "bigha", "acre", "acres",
+}
+
+
 def _tokens(text):
     return {_stem(t) for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
-            if t not in STOPWORDS}
+            if t not in STOPWORDS} - GENERIC_TOKENS
 
 
 class KnowledgeBase:
@@ -84,20 +101,24 @@ class KnowledgeBase:
                 if hits > best_hits:
                     best, best_hits = f, hits
             return (best, float(best_hits)) if best_hits else (None, 0.0)
-        best, best_score = None, 0.0
+        best, best_key, best_score = None, None, 0.0
         for f in self.facts:
             kw_hit = len(qt & f["_kw_tokens"])
             ans_hit = len(qt & f["_ans_tokens"])
             # keyword matches weigh 3x - they are the intended triggers
             score = (3 * kw_hit + ans_hit) / (3 * max(len(qt), 1))
-            if score > best_score:
-                best, best_score = f, score
+            # tie-break: more keyword hits, then more answer-token hits
+            key = (score, kw_hit, ans_hit)
+            if best_key is None or key > best_key:
+                best, best_key, best_score = f, key, score
         if best_score < threshold:
             return None, best_score
         return best, best_score
 
     def answer(self, question):
         """Return {'id', 'lang', 'answer', 'score'} or None."""
+        if OTHER_PROJECT_RE.search(question):
+            return None
         fact, score = self.lookup(question)
         if not fact:
             return None

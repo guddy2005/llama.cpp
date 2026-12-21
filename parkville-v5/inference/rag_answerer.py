@@ -84,8 +84,8 @@ class RagAnswerer:
         if self.kb_lookup:
             try:
                 res = self.kb_lookup(qtext)
-                if res and res[0]:
-                    return res[0], "answered", "high"
+                if res and res.get("answer"):
+                    return res["answer"], "answered", "high"
             except Exception:
                 pass
         # 2. hybrid retrieval
@@ -126,8 +126,22 @@ class RagAnswerer:
         history = self.state.messages_for_model("")[-self.state.history
                                                        .maxlen or -8:]
         answers = []
+        tiers = []
         for i, q in enumerate(subs):
+            # cheap pre-check to label the serving tier accurately
+            tier = "llm"
+            if self.kb_lookup:
+                try:
+                    if self.kb_lookup(q["text"]):
+                        tier = "kb"
+                except Exception:
+                    pass
             text, status, conf = self.answer_sub(q["text"], lang, history)
+            if status == "unknown":
+                tier = "refusal"
+            elif tier != "kb" and conf in ("high", "medium"):
+                tier = "rag" if self.llm else "rag-nollm"
+            tiers.append(tier)
             tracker.mark(i, status if status != "partial" else "answered")
             answers.append((q, text, status, conf))
 
@@ -145,8 +159,9 @@ class RagAnswerer:
             "language": lang,
             "subquestions": [
                 {"text": q["text"], "intent": q["intent"],
-                 "status": s, "confidence": c}
-                for q, _, s, c in answers],
+                 "status": s, "confidence": c, "tier": t}
+                for (q, _, s, c), t in zip(answers, tiers)],
+            "tiers": tiers,
             "coverage": tracker.coverage(),
             "entities": dict(self.state.entities),
         }
@@ -175,4 +190,35 @@ def make_cli_llm(model_path: str, n_predict: int = 160,
         out = subprocess.run(args, input=prompt, capture_output=True,
                              text=True, timeout=600)
         return out.stdout.strip()
+    return llm
+
+
+def make_http_llm(url: str, model_id: str = "local",
+                  max_tokens: int = 140, temperature: float = 0.3,
+                  timeout: int = 300):
+    """llm(system, ctx, question, note, history)->str via llama-server
+    /v1/chat/completions. Model stays loaded - no per-call startup."""
+    import json
+    import urllib.request
+
+    def llm(system, context, question, note, history):
+        messages = [{"role": "system", "content": system}]
+        hist_txt = ""
+        for m in (history or [])[-6:]:
+            role = "Customer" if m["role"] == "user" else "Assistant"
+            hist_txt += f"{role}: {m['content']}\n"
+        user = (f"{note}\n\nVERIFIED CONTEXT:\n{context}\n\n"
+                f"CONVERSATION SO FAR:\n{hist_txt}\n"
+                f"Customer: {question}\nAssistant:")
+        messages.append({"role": "user", "content": user})
+        body = json.dumps({
+            "model": model_id, "messages": messages,
+            "max_tokens": max_tokens, "temperature": temperature,
+            "stream": False}).encode()
+        req = urllib.request.Request(
+            url.rstrip("/") + "/v1/chat/completions", data=body,
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read())
+        return data["choices"][0]["message"]["content"].strip()
     return llm
