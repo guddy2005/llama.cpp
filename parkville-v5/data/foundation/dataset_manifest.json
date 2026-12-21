@@ -1,0 +1,69 @@
+{
+  "dataset": "house_of_hiranandani_foundation_v1",
+  "created": "2026-12-21",
+  "purpose": "Phase-1 master foundation: broad HoH knowledge, all discoverable projects. Parkville deep specialization is reserved for incremental phase.",
+  "sources": [
+    "https://www.houseofhiranandani.com/residential-projects",
+    "https://www.houseofhiranandani.com/completed-projects",
+    "parkville-v5/data/project_inventory.json",
+    "parkville-v5/kb_runtime/kb/facts.json",
+    "parkville-v5/kb_runtime/scraped_facts.json"
+  ],
+  "splits": {
+    "train": 472,
+    "validation": 59,
+    "test": 59,
+    "total": 590
+  },
+  "language_distribution": {
+    "train": {
+      "en": 144,
+      "hi": 167,
+      "ro": 161
+    },
+    "validation": {
+      "en": 23,
+      "hi": 16,
+      "ro": 20
+    },
+    "test": {
+      "en": 30,
+      "hi": 17,
+      "ro": 12
+    }
+  },
+  "project_coverage": {
+    "tierra3": 27,
+    "estate": 590,
+    "tierra": 42,
+    "clarendon": 21,
+    "belicia": 24,
+    "wellspring": 21,
+    "castalia": 21,
+    "wilton": 22,
+    "meadows": 22,
+    "devanahalli": 20,
+    "thaiyur": 21,
+    "willows": 20,
+    "windsor": 21,
+    "fortune": 22,
+    "westgate": 28,
+    "chatsworth": 23,
+    "chartwell": 20,
+    "omr": 29,
+    "bridgewood": 23,
+    "heritage": 22,
+    "hebbal": 22,
+    "warwick": 21,
+    "bluecrest": 21,
+    "one_park": 21,
+    "shankarpally": 20,
+    "maitripark": 21,
+    "gardens": 28,
+    "bannerghatta": 21
+  },
+  "projects_in_dataset": 28,
+  "commercial_covered": true,
+  "company_covered": true,
+  "notes": "Attribute answers generated from verified inventory fields only. Unknown-detail queries deflect to sales advisor - no invented facts."
+}

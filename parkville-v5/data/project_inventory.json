@@ -1,0 +1,72 @@
+{
+  "generated": "2026-12-21",
+  "sources": [
+    "https://www.houseofhiranandani.com/residential-projects",
+    "https://www.houseofhiranandani.com/completed-projects",
+    "kb_runtime/scraped_facts.json (Oragadam township pages)",
+    "kb_runtime/kb/facts.json"
+  ],
+  "note": "Oragadam township towers (Parkville, Warwick, Chartwell, Chatsworth, Clarendon, Wilton, Windsor, Willows, Tierra, Tierra III) are listed on the project-specific Chennai site, not the main HoH residential page.",
+  "residential_ongoing": [
+    {"name": "Hiranandani Bluecrest", "city": "Borivali, Mumbai", "type": "apartments", "config": "2 and 3 BHK", "status": "under construction", "source": "houseofhiranandani.com", "kb_status": "exists_needs_update"},
+    {"name": "Hiranandani Maitri Park", "city": "Chembur, Mumbai", "type": "apartments", "config": "2, 3 and 4 BHK", "status": "under construction", "usp": "golf course views", "source": "houseofhiranandani.com", "kb_status": "exists_needs_status"},
+    {"name": "Hiranandani Westgate", "city": "Ghodbunder Road, Thane", "type": "gated community high-rises", "config": "2, 3 and 4 BHK", "area": "25 acres", "status": "under construction", "source": "houseofhiranandani.com", "kb_status": "missing"},
+    {"name": "Hiranandani Estate", "city": "Ghodbunder Road, Thane", "type": "township", "config": "1, 2 and 3 BHK", "area": "375 acres", "status": "township/delivered", "source": "houseofhiranandani.com", "kb_status": "exists"},
+    {"name": "Belicia", "city": "Nitin Company Compound (Panchpakhadi), Thane", "type": "high-rise landmark", "config": "2, 3 and 4 BHK", "area": "1 acre, 53 storeys", "usp": "Yeoor Hill and city views", "status": "under construction", "source": "houseofhiranandani.com", "kb_status": "missing"},
+    {"name": "Hiranandani Woodspring", "city": "Kalyan", "type": "low-density township", "config": "1 and 2 BHK", "status": "under construction", "usp": "upcoming metro access", "source": "houseofhiranandani.com", "kb_status": "exists"},
+    {"name": "Hiranandani Castalia", "city": "Link Road, Kandivali, Mumbai", "type": "tower enclave", "config": "2 and 3 BHK", "area": "46 storeys, 1.5-acre enclave", "status": "under construction", "source": "houseofhiranandani.com", "kb_status": "exists_needs_update"},
+    {"name": "Hiranandani OMR", "city": "Egattur, OMR, Chennai", "type": "township", "config": "2 and 3 BHK", "area": "120 acres", "usp": "Bay views", "status": "township/delivered", "source": "houseofhiranandani.com", "kb_status": "exists_as_upsickle_verify_naming"},
+    {"name": "Hiranandani Thaiyur", "city": "Thaiyur, Chennai", "type": "plotted development", "config": "plots", "status": "ready to move", "towers": "Octavius and Verona", "source": "houseofhiranandani.com", "kb_status": "exists_as_omr_chennai"},
+    {"name": "Hiranandani Devanahalli", "city": "Devanahalli, Bengaluru", "type": "township", "config": "plots and homes", "area": "76 acres", "status": "ready to move/delivered", "usp": "airport and tech district connectivity", "source": "houseofhiranandani.com", "kb_status": "missing"},
+    {"name": "Hiranandani Shankarpally", "city": "Shankarpally, Hyderabad", "type": "villa plots", "config": "plots", "status": "ready to move", "source": "houseofhiranandani.com", "kb_status": "exists_needs_update"}
+  ],
+  "residential_completed": [
+    {"name": "Hiranandani Estate", "city": "Thane", "config": "1, 2 and 3 BHK", "status": "delivered"},
+    {"name": "Hiranandani Gardens", "city": "Powai, Mumbai", "type": "township", "area": "250 acres", "status": "delivered", "kb_status": "exists"},
+    {"name": "Hiranandani Meadows", "city": "Ghodbunder Road, Thane", "type": "township", "area": "53 acres", "status": "delivered", "connectivity": "Ghodbunder Road, Eastern Express Highway", "kb_status": "WRONG_LOCATION_IN_KB_says_bannerghatta"},
+    {"name": "One Hiranandani Park", "city": "Ghodbunder Road, Thane", "config": "2, 3 and 4 BHK", "area": "21 acres", "usp": "grand clubhouse, curated retail", "status": "delivered", "kb_status": "missing"},
+    {"name": "Hiranandani Heritage", "city": "Kandivali, Mumbai", "config": "1, 3 and 4 BHK", "type": "township", "status": "delivered", "kb_status": "missing"},
+    {"name": "Hiranandani OMR", "city": "Egattur, Chennai", "config": "2 and 3 BHK", "area": "120 acres", "status": "delivered"},
+    {"name": "Hiranandani Bannerghatta", "city": "Bannerghatta, Bengaluru", "type": "gated community", "config": "1, 2 and 3 BHK", "status": "delivered", "kb_status": "missing"},
+    {"name": "Hiranandani Hebbal", "city": "Hebbal, North Bengaluru", "config": "1, 2 and 3 BHK", "status": "delivered", "connectivity": "Outer Ring Road", "kb_status": "missing"},
+    {"name": "Hiranandani Devanahalli", "city": "Bengaluru", "config": "2, 3 and 4 BHK", "area": "76 acres", "status": "delivered"}
+  ],
+  "oragadam_township": [
+    {"name": "Parkville", "config": "2 BHK SmartFit", "status": "new launch", "kb_status": "primary_specialization"},
+    {"name": "Warwick", "config": "2 BHK", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Chartwell", "config": "3 BHK Premium/Luxury", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Chatsworth", "config": "3 BHK Luxury", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Clarendon", "config": "3 BHK Premium/Luxury", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Wilton", "config": "3 BHK Luxury", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Windsor", "config": "3 BHK Luxury", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Willows", "config": "villas", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Tierra", "config": "villa plots", "status": "ready to move", "kb_status": "exists"},
+    {"name": "Tierra III", "config": "managed villa plots", "area": "21 acres, 600-4000 sq ft", "status": "ready to move", "kb_status": "exists"}
+  ],
+  "commercial": [
+    {"name": "Centaurus", "location": "Hiranandani Estate, Thane"},
+    {"name": "Trafford", "location": "Hiranandani Estate, Thane"},
+    {"name": "Quantum", "location": "Hiranandani Estate, Thane"},
+    {"name": "Solus", "location": "Hiranandani Estate, Thane"},
+    {"name": "Olympus A & B", "location": "Hiranandani Estate, Thane"},
+    {"name": "Bellona", "location": "Hiranandani Estate, Thane"},
+    {"name": "Lexington", "location": "Hiranandani Estate, Thane"},
+    {"name": "Zenia", "location": "Hiranandani Estate, Thane"},
+    {"name": "Tiffany", "location": "Hiranandani Estate, Thane"},
+    {"name": "Artemis", "location": "Andheri, Mumbai"},
+    {"name": "Lighthall", "location": "Andheri, Mumbai"},
+    {"name": "Lightbridge", "location": "Andheri, Mumbai"},
+    {"name": "Fulcrum", "location": "Andheri, Mumbai"},
+    {"name": "Scorpio House", "location": "Powai, Mumbai"},
+    {"name": "Hiranandani Business Park (Edinburgh/Newcastle)", "location": "Fortune City, Panvel", "kb_status": "exists"},
+    {"name": "Hiranandani Fortune City", "location": "Panvel", "type": "integrated township", "kb_status": "exists"}
+  ],
+  "kb_corrections_needed": [
+    "proj_meadows: KB says Bannerghatta Bengaluru - WRONG, Meadows is Thane (53-acre delivered). Bannerghatta is a separate Bengaluru gated community.",
+    "proj_bluecrest: KB says 3 BHK - official says 2 and 3 BHK, under construction.",
+    "proj_castalia: KB says 3 BHK - official says 2 and 3 BHK, 46-storey tower.",
+    "proj_shankarpally: KB says 'plotted development' - official says villa plots, ready to move.",
+    "proj_upsickle: verify naming - official site lists 'OMR' township at Egattur; 'Upscale' may be same or different project.",
+    "Missing KB facts: Westgate, Belicia, One Hiranandani Park, Heritage, Devanahalli, Bannerghatta, Hebbal, Artemis/Lightbridge/Scorpio House."
+  ]
+}
