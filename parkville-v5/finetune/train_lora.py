@@ -44,6 +44,9 @@ def parse_args():
     p.add_argument("--smoke", type=int, default=0,
                    help="only use N train rows (speed test)")
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--dtype", default="bf16",
+                   choices=["bf16", "fp32"],
+                   help="bf16 halves RAM on CPU; fp32 needs ~2x")
     return p.parse_args()
 
 
@@ -131,8 +134,9 @@ def main():
     tok = AutoTokenizer.from_pretrained(args.model)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
+    dtype = torch.bfloat16 if args.dtype == "bf16" else torch.float32
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, torch_dtype=torch.float32)
+        args.model, torch_dtype=dtype)
     model.config.use_cache = False
     model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
@@ -165,7 +169,7 @@ def main():
         logging_steps=10,
         save_steps=args.save_steps,
         save_total_limit=2,
-        bf16=False, fp16=False,
+        bf16=(args.dtype == "bf16"), fp16=False,
         report_to=[],
         dataloader_num_workers=0,
         remove_unused_columns=False,

@@ -25,6 +25,9 @@ def main():
     ap.add_argument("--steps", type=int, default=20)
     ap.add_argument("--seq-len", type=int, default=512)
     ap.add_argument("--out", default="/tmp/lora_bench")
+    ap.add_argument("--dtype", default="bf16",
+                    choices=["bf16", "fp32"],
+                    help="bf16 = half memory, works on CPU; fp32 = 2x RAM")
     args = ap.parse_args()
 
     print(f"model={args.model} steps={args.steps} seq={args.seq_len}")
@@ -50,8 +53,9 @@ def main():
     ds = Dataset.from_list(rows)
 
     t0 = time.time()
+    dtype = torch.bfloat16 if args.dtype == "bf16" else torch.float32
     model = AutoModelForCausalLM.from_pretrained(
-        args.model, torch_dtype=torch.float16,
+        args.model, torch_dtype=dtype,
         attn_implementation="eager")
     model.config.use_cache = False
     print(f"load_time={time.time()-t0:.1f}s")
