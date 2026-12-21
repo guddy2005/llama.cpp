@@ -355,7 +355,14 @@
    "other bhk",
    "bade flats",
    "villa",
-   "villas"
+   "villas",
+   "mumbai",
+   "mumbai projects",
+   "flats in mumbai",
+   "pan india",
+   "pan-india",
+   "har project",
+   "har jagah"
   ],
   "answers": {
    "en": "Within the same Hiranandani Parks township, there are also Chartwell, Chatsworth and Clarendon towers offering 3 BHK homes, plus Tierra villa plots for larger families. Parkville itself focuses on the SmartFit 2 BHK format.",
@@ -739,6 +746,181 @@
    "en": "House of Hiranandani is a real estate developer known for integrated townships across Mumbai, Bengaluru, Chennai and Hyderabad, with over 51.67 million sq ft developed. Hiranandani Parks in Oragadam is one of its communities, and Parkville is its SmartFit 2 BHK launch.",
    "ro": "House of Hiranandani ek real estate developer hai jo Mumbai, Bengaluru, Chennai aur Hyderabad mein integrated townships banata hai, 51.67 million sq ft se zyada developed area ke saath. Oragadam ka Hiranandani Parks iska ek community hai, aur Parkville iska SmartFit 2 BHK launch hai.",
    "de": "House of Hiranandani एक रियल एस्टेट डेवलपर है जो Mumbai, Bengaluru, Chennai और Hyderabad में इंटीग्रेटेड टाउनशिप बनाता है, 51.67 मिलियन वर्ग फुट से अधिक विकसित क्षेत्र के साथ। Oragadam का Hiranandani Parks इसका एक समुदाय है, और पार्कविल इसका स्मार्टफिट 2 BHK लॉन्च है।"
+  }
+ },
+ {
+  "id": "proj_maitripark",
+  "keywords": [
+   "maitri",
+   "maitri park",
+   "maitripark",
+   "chembur",
+   "चेम्बुर",
+   "mumbai"
+  ],
+  "answers": {
+   "en": "Hiranandani Maitri Park is a luxury residential project in Chembur East, Mumbai (V N Purav Marg), offering 2, 3 and 4 BHK homes with golf course views and premium amenities. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Maitri Park Chembur East, Mumbai (V N Purav Marg) mein ek luxury residential project hai, jisme golf course views ke saath 2, 3 aur 4 BHK homes aur premium amenities hain. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Maitri Park Chembur East, Mumbai (V N Purav Marg) में एक लक्ज़री आवासीय प्रोजेक्ट है, जिसमें गोल्फ कोर्स के दृश्य और प्रीमियम सुविधाओं के साथ 2, 3 और 4 BHK होम हैं। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_bluecrest",
+  "keywords": [
+   "bluecrest",
+   "blue crest",
+   "borivali",
+   "बोरीवली",
+   "borivli"
+  ],
+  "answers": {
+   "en": "Hiranandani Bluecrest is a residential project in Borivali West, Mumbai, offering 3 BHK homes. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Bluecrest Borivali West, Mumbai mein ek residential project hai, jisme 3 BHK homes hain. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Bluecrest Borivali West, Mumbai में एक आवासीय प्रोजेक्ट है, जिसमें 3 BHK होम हैं। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_castalia",
+  "keywords": [
+   "castalia",
+   "castalia",
+   "kandivali",
+   "कांडिवली",
+   "kandivali west"
+  ],
+  "answers": {
+   "en": "Hiranandani Castalia is a residential project in Kandivali West, Mumbai, offering 3 BHK homes. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Castalia Kandivali West, Mumbai mein ek residential project hai, jisme 3 BHK homes hain. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Castalia Kandivali West, Mumbai में एक आवासीय प्रोजेक्ट है, जिसमें 3 BHK होम हैं। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_estate",
+  "keywords": [
+   "hiranandani estate",
+   "estate thane",
+   "thane west",
+   "थाने"
+  ],
+  "answers": {
+   "en": "Hiranandani Estate is a 375-acre integrated township in Thane West with residential towers and commercial spaces, one of the largest Hiranandani communities. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Estate Thane West mein ek 375-acre integrated township hai jisme residential towers aur commercial spaces hain - Hiranandani ke sabse bade communities mein se ek. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Estate Thane West में एक 375-एकड़ इंटीग्रेटेड टाउनशिप है जिसमें आवासीय टावर और कमर्शियल स्पेस हैं - Hiranandani के सबसे बड़े समुदायों में से एक। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_wellspring",
+  "keywords": [
+   "wellspring",
+   "wellspring kalyan",
+   "kalyan west",
+   "कल्याण"
+  ],
+  "answers": {
+   "en": "Hiranandani Woodspring is a new residential project in Kalyan West near Shilphata Road, offering 1 and 2 BHK homes. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Woodspring Kalyan West mein Shilphata Road ke paas ek naya residential project hai, jisme 1 aur 2 BHK homes hain. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Woodspring Kalyan West में Shilphata Road के पास एक नया आवासीय प्रोजेक्ट है, जिसमें 1 और 2 BHK होम हैं। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_bridgewood",
+  "keywords": [
+   "bridgewood",
+   "bridge wood"
+  ],
+  "answers": {
+   "en": "Bridgewood by Hiranandani is a residential project in Kalyan West offering 2 BHK apartments within the Woodspring community. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Bridgewood by Hiranandani Kalyan West mein ek residential project hai jo Woodspring community ke andar 2 BHK apartments offer karta hai. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Bridgewood by Hiranandani Kalyan West में एक आवासीय प्रोजेक्ट है जो Woodspring समुदाय के अंदर 2 BHK अपार्टमेंट देता है। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_meadows",
+  "keywords": [
+   "meadows",
+   "bannerghatta",
+   "bengaluru",
+   "bangalore",
+   "बेंगलुरु"
+  ],
+  "answers": {
+   "en": "Hiranandani Meadows is a luxury residential project in Bannerghatta Road, Bengaluru. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Meadows Bannerghatta Road, Bengaluru mein ek luxury residential project hai. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Meadows Bannerghatta Road, Bengaluru में एक लक्ज़री आवासीय प्रोजेक्ट है। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_gardens_powai",
+  "keywords": [
+   "gardens powai",
+   "powai",
+   "पवई"
+  ],
+  "answers": {
+   "en": "Hiranandani Gardens Powai is a premium residential township in Powai, Mumbai. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Gardens Powai Mumbai ke Powai mein ek premium residential township hai. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Gardens Powai Mumbai के Powai में एक प्रीमियम आवासीय टाउनशिप है। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_omr_chennai",
+  "keywords": [
+   "omr",
+   "chennai",
+   "thaiyur",
+   "octavius",
+   "verona",
+   "che_nnai",
+   "ch_nnai"
+  ],
+  "answers": {
+   "en": "Hiranandani Octavius and Verona are luxury residential towers in Thaiyur, OMR Chennai, offering 2 and 3 BHK homes near the Bay of Bengal. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Octavius aur Verona Thaiyur, OMR Chennai mein luxury residential towers hain jo Bay of Bengal ke kareeb 2 aur 3 BHK homes offer karte hain. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Octavius और Verona Thaiyur, OMR Chennai में लक्ज़री आवासीय टावर हैं जो Bay of Bengal के करीब 2 और 3 BHK होम देते हैं। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_shankarpally",
+  "keywords": [
+   "shankarpally",
+   "shankarpalli",
+   "hyderabad",
+   "हैदराबाद",
+   "plots"
+  ],
+  "answers": {
+   "en": "Hiranandani Shankarpally in Hyderabad offers premium residential plotted developments with ready infrastructure. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "Hiranandani Shankarpally Hyderabad mein premium residential plotted development offer karta hai, ready infrastructure ke saath. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "Hiranandani Shankarpally Hyderabad में प्रीमियम आवासीय प्लॉटेड डेवलपमेंट देता है, तैयार इंफ्रास्ट्रक्चर के साथ। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "proj_commercial",
+  "keywords": [
+   "commercial",
+   "office space",
+   "offices",
+   "it park",
+   "centaurus",
+   "quantum",
+   "fulcrum",
+   "solus",
+   "olympus",
+   "bellona",
+   "lexington",
+   "zenia",
+   "zenia",
+   "tiffany",
+   "lighthall",
+   "trafford",
+   "commercial property",
+   "workspace",
+   "gcc"
+  ],
+  "answers": {
+   "en": "House of Hiranandani also develops commercial and office spaces including Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall and Trafford - mainly in Thane and Mumbai for IT and GCC businesses. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
+   "ro": "House of Hiranandani commercial aur office spaces bhi develop karta hai jaise Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall aur Trafford - mainly Thane aur Mumbai mein IT aur GCC businesses ke liye. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
+   "de": "House of Hiranandani कमर्शियल और ऑफिस स्पेस भी विकसित करता है जैसे Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall और Trafford - मुख्य रूप से Thane और Mumbai में IT और GCC व्यवसायों के लिए। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
   }
  }
 ]

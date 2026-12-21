@@ -15,8 +15,14 @@ FACTS_PATH = Path(__file__).parent / "kb" / "facts.json"
 # queries about OTHER Hiranandani projects must not hit Parkville facts;
 # they fall through to the RAG pipeline which has per-project knowledge
 OTHER_PROJECT_RE = re.compile(
-    r"\b(chartwell|chartwel|charwell|chatsworth|chatworth|clarendon|clarendor|clarendone|clarendo|tierra|tierro|savannah|emerald"
-    r"|orchid|magnolia|wilson|arya|eden)\b", re.I)
+    r"\b(chartwell|chartwel|charwell|chatsworth|chatworth|clarendon|"
+    r"clarendor|clarendone|clarendo|tierra|tierro|savannah|emerald|"
+    r"maitri|bluecrest|castalia|wellspring|bridgewood|meadows|powai|"
+    r"thaiyur|octavius|verona|omr|chennai|shankarpally|thane|kalyan|chembur|"
+    r"borivali|kandivali|bannerghatta|bengaluru|bangalore|hyderabad|"
+    r"orchid|magnolia|wilson|arya|eden|centaurus|quantum|fulcrum|"
+    r"solus|olympus|bellona|lexington|zenia|tiffany|lighthall|"
+    r"trafford|commercial|office|workspace|gcc|plots?)\b", re.I)
 
 _DEV = re.compile(r"[\u0900-\u097F]")
 
