@@ -15,7 +15,7 @@ FACTS_PATH = Path(__file__).parent / "kb" / "facts.json"
 # queries about OTHER Hiranandani projects must not hit Parkville facts;
 # they fall through to the RAG pipeline which has per-project knowledge
 OTHER_PROJECT_RE = re.compile(
-    r"\b(chartwell|chatsworth|clarendon|tierra|savannah|emerald"
+    r"\b(chartwell|chartwel|charwell|chatsworth|chatworth|clarendon|clarendor|clarendone|clarendo|tierra|tierro|savannah|emerald"
     r"|orchid|magnolia|wilson|arya|eden)\b", re.I)
 
 _DEV = re.compile(r"[\u0900-\u097F]")

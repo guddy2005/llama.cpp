@@ -7,7 +7,10 @@
    "kya hai",
    "batao",
    "about",
-   "exactly"
+   "exactly",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "Parkville is a residential cluster inside Hiranandani Parks, Oragadam - a 360-acre township being built in phases. It offers SmartFit 2 BHK homes in a single tower of stilt plus 13 floors with 180 homes, designed on MinMax and Vastu principles.",
@@ -30,7 +33,10 @@
    "kitna area",
    "area kitna",
    "कितना",
-   "कितना क्षेत्रफल"
+   "कितना क्षेत्रफल",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "Parkville 2 BHK SMARTFIT homes have 1070 sq ft saleable area with 684 sq ft carpet area. The SmartFit design uses space efficiently with ergonomic layouts and large balconies.",
@@ -98,7 +104,10 @@
    "thriveni nagar",
    "daimler",
    "कहाँ",
-   "स्थिति"
+   "स्थिति",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "Parkville is located inside Hiranandani Parks township at Thriveni Nagar, near Daimler, Oragadam, Tamil Nadu 603204. It sits in the growing Oragadam industrial corridor close to major industrial hubs.",
@@ -208,7 +217,10 @@
    "amenity",
    "suvidhayein",
    "features",
-   "what all"
+   "what all",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "The Hiranandani Parks township offers Club de Royale with a swimming pool and aqua gym, a 9-hole golf course, a clubhouse with gymnasium, aerobics and badminton courts, sports facilities, themed gardens and a temple complex. Residents also enjoy green open spaces and the community club.",
@@ -241,7 +253,10 @@
    "tour",
    "visit karna",
    "विज़िट",
-   "बुक"
+   "बुक",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "You can book a site visit by registering your interest on the Parkville website, or by talking to our sales team. The team will share available slots and help you plan your visit to see the SmartFit 2 BHK homes in person.",
@@ -300,7 +315,10 @@
    "bhk price",
    "price of",
    "price kitna",
-   "price kya"
+   "price kya",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "Parkville 2 BHK SMARTFIT homes of 1070 sq ft saleable area start at ₹65 lakhs plus taxes. Exact floor-wise pricing depends on the unit you choose, and our Sales Manager shares the detailed pricing for your preferred home.",
@@ -561,7 +579,10 @@
    "yo",
    "hola",
    "helo",
-   "नमस्कार"
+   "नमस्कार",
+   "parkvilla",
+   "parkvil",
+   "park ville"
   ],
   "answers": {
    "en": "Hello! I'm the Parkville assistant for Hiranandani Parks, Oragadam. I can help you with SmartFit 2 BHK homes - pricing, amenities, site visits or booking. What would you like to know?",
@@ -645,7 +666,9 @@
   "keywords": [
    "chartwell",
    "चार्टवेल",
-   "chart well"
+   "chart well",
+   "chartwel",
+   "charwell"
   ],
   "answers": {
    "en": "Chartwell is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
@@ -658,7 +681,8 @@
   "keywords": [
    "chatsworth",
    "चैट्सवर्थ",
-   "chatworth"
+   "chatworth",
+   "chat sworth"
   ],
   "answers": {
    "en": "Chatsworth is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
@@ -670,7 +694,11 @@
   "id": "proj_clarendon",
   "keywords": [
    "clarendon",
-   "क्लेरेंडन"
+   "क्लेरेंडन",
+   "clarendor",
+   "clarendone",
+   "clarendo",
+   "clarrendon"
   ],
   "answers": {
    "en": "Clarendon is a 3 BHK residential tower within the Hiranandani Parks township, Oragadam - the same community as Parkville. For verified details on sizes, pricing and availability, our sales team can share the information.",
@@ -683,7 +711,8 @@
   "keywords": [
    "tierra",
    "टिएरा",
-   "tierro"
+   "tierro",
+   "tierra plots"
   ],
   "answers": {
    "en": "Tierra offers villa plots within the Hiranandani Parks township, Oragadam - the same community as Parkville, suited for larger families wanting more space. For verified details on sizes, pricing and availability, our sales team can share the information.",
