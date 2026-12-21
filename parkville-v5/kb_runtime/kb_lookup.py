@@ -20,9 +20,20 @@ OTHER_PROJECT_RE = re.compile(
     r"maitri|bluecrest|castalia|wellspring|bridgewood|meadows|powai|"
     r"thaiyur|octavius|verona|omr|chennai|shankarpally|thane|kalyan|chembur|"
     r"borivali|kandivali|bannerghatta|bengaluru|bangalore|hyderabad|"
-    r"orchid|magnolia|wilson|arya|eden|centaurus|quantum|fulcrum|"
+    r"warwick|wilton|windsor|willows|willow|upscale|fortune|panvel|"
+    r"business park|orchid|magnolia|wilson|arya|eden|centaurus|quantum|fulcrum|"
     r"solus|olympus|bellona|lexington|zenia|tiffany|lighthall|"
-    r"trafford|commercial|office|workspace|gcc|plots?)\b", re.I)
+    r"trafford|commercial|office|workspace|gcc|plots?|"
+    # localities and indian cities for "i am from X / project near me"
+    r"mumbai|navi mumbai|new mumbai|vasai|virar|vashi|nerul|belapur|"
+    r"airoli|dombivli|badlapur|ambernath|taloja|kalamboli|shilphata|"
+    r"bhayandar|delhi|noida|gurgaon|gurugram|faridabad|pune|nagpur|"
+    r"nashik|goa|jaipur|indore|lucknow|kolkata|chandigarh|ahmedabad|"
+    r"surat|coimbatore|kochi|vizag|vijayawada|trivandrum|"
+    r"thiruvananthapuram|bhopal|dehradun|ranchi|guwahati|patna|"
+    r"ludhiana|amritsar|agartala|shimla|srinagar|mysuru|mysore|"
+    r"mangalore|thiruvallur|chengalpattu|panruti|cuddalore|tindivanam)\b",
+    re.I)
 
 _DEV = re.compile(r"[\u0900-\u097F]")
 
@@ -44,6 +55,11 @@ STOPWORDS = {
     "पर", "पे", "से", "और", "या", "नहीं", "नही", "था", "थी", "थे",
     "बताइए", "बताओ", "बारे", "लिए", "तक", "भी", "ही", "मत",
     "ये", "यह", "वो", "वह", "उस", "इस", "एक", "और",
+    # common devanagari verbs/aux that dilute scoring
+    "मिलता", "मिलती", "मिलेगा", "मिलेंगे", "दिया", "दी", "जाता",
+    "जाती", "होता", "होती", "होते", "करता", "करती", "करते", "रहता",
+    "रहती", "रहे", "रही", "बनता", "बनती", "लिया", "लिए", "दूसरे",
+    "पास", "तक", "लिए", "साथ",
 }
 
 
@@ -62,6 +78,11 @@ GENERIC_TOKENS = {
     "apartment", "apartments", "township", "society",
     "cluster", "residential", "real", "estate", "real estate",
     "bigha", "acre", "acres",
+    # devanagari equivalents of the same generic tokens
+    "पार्कविल", "पार्कविले", "हीरानंदानी", "हिरानंदानी",
+    "पार्क्स", "स्मार्टफिट", "टाउनशिप", "समाज", "प्रोजेक्ट",
+    "रेजिडेंशियल", "प्रॉपर्टी", "फ्लैट", "फ्लैट्स", "अपार्टमेंट",
+    "क्लस्टर", "एस्टेट",
 }
 
 
@@ -137,6 +158,14 @@ class KnowledgeBase:
             pool = [f for f in self.facts
                     if f["id"].startswith("proj_")
                     or f["id"] == "other_projects"]
+            # a named project beats the generic overview fact
+            ql = question.lower()
+            named = any(
+                f["id"] != "other_projects" and
+                any(len(kw) > 3 and kw.lower() in ql for kw in f["keywords"])
+                for f in pool)
+            if named:
+                pool = [f for f in pool if f["id"] != "other_projects"]
             fact, score = self.lookup(question, facts=pool)
         else:
             pool = [f for f in self.facts if not f["id"].startswith("proj_")]
