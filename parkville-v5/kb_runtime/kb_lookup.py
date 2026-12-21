@@ -52,8 +52,8 @@ def _stem(t):
 # drowns out the actual intent token
 GENERIC_TOKENS = {
     "parkville", "hiranandani", "smartfit", "park", "ville",
-    "homes", "home", "property", "properties", "project", "projects",
-    "flats", "flat", "apartment", "apartments", "township", "society",
+    "homes", "home", "property", "properties", "flats", "flat",
+    "apartment", "apartments", "township", "society",
     "cluster", "residential", "real", "estate", "real estate",
     "bigha", "acre", "acres",
 }
@@ -96,7 +96,8 @@ class KnowledgeBase:
             ql = question.lower()
             best, best_hits = None, 0
             for f in pool:
-                hits = sum(1 for kw in f["keywords"]
+                # weight by keyword length: 'hiranandani' beats 'what is'
+                hits = sum(len(kw) for kw in f["keywords"]
                            if kw and re.search(r"\b" + re.escape(kw.lower())
                                                + r"\b", ql))
                 if hits > best_hits:

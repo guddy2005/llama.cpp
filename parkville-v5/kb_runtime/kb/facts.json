@@ -318,7 +318,26 @@
    "clarendon",
    "tierra",
    "3 bhk",
-   "प्रोजेक्ट"
+   "प्रोजेक्ट",
+   "offer",
+   "offers",
+   "options",
+   "available",
+   "kaunse",
+   "कौन",
+   "कौन से",
+   "which projects",
+   "what projects",
+   "all projects",
+   "project options",
+   "flats options",
+   "other options",
+   "flats available",
+   "bhk options",
+   "other bhk",
+   "bade flats",
+   "villa",
+   "villas"
   ],
   "answers": {
    "en": "Within the same Hiranandani Parks township, there are also Chartwell, Chatsworth and Clarendon towers offering 3 BHK homes, plus Tierra villa plots for larger families. Parkville itself focuses on the SmartFit 2 BHK format.",
@@ -670,6 +689,27 @@
    "en": "Tierra offers villa plots within the Hiranandani Parks township, Oragadam - the same community as Parkville, suited for larger families wanting more space. For verified details on sizes, pricing and availability, our sales team can share the information.",
    "ro": "Tierra Hiranandani Parks township, Oragadam ke andar villa plots offer karta hai - wahi community jahan Parkville hai, bade families ke liye zyada space ke saath. Sizes, pricing aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
    "de": "Tierra Hiranandani Parks टाउनशिप, ओरागांवम में विला प्लॉट देता है - वही समुदाय जहाँ पार्कविल है, बड़े परिवारों के लिए अधिक जगह के साथ। आकार, कीमत और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "company",
+  "keywords": [
+   "hiranandani",
+   "who is hiranandani",
+   "about hiranandani",
+   "hirana group",
+   "developer",
+   "builders",
+   "बिल्डर",
+   "कंपनी",
+   "company",
+   "about us",
+   "who are they"
+  ],
+  "answers": {
+   "en": "House of Hiranandani is a real estate developer known for integrated townships across Mumbai, Bengaluru, Chennai and Hyderabad, with over 51.67 million sq ft developed. Hiranandani Parks in Oragadam is one of its communities, and Parkville is its SmartFit 2 BHK launch.",
+   "ro": "House of Hiranandani ek real estate developer hai jo Mumbai, Bengaluru, Chennai aur Hyderabad mein integrated townships banata hai, 51.67 million sq ft se zyada developed area ke saath. Oragadam ka Hiranandani Parks iska ek community hai, aur Parkville iska SmartFit 2 BHK launch hai.",
+   "de": "House of Hiranandani एक रियल एस्टेट डेवलपर है जो Mumbai, Bengaluru, Chennai और Hyderabad में इंटीग्रेटेड टाउनशिप बनाता है, 51.67 मिलियन वर्ग फुट से अधिक विकसित क्षेत्र के साथ। Oragadam का Hiranandani Parks इसका एक समुदाय है, और पार्कविल इसका स्मार्टफिट 2 BHK लॉन्च है।"
   }
  }
 ]
