@@ -50,8 +50,9 @@ def lang_ok(resp, expect):
     return True
 
 
-def chat(url, messages, max_tokens=220, temperature=0.3, timeout=300):
+def chat(url, messages, model="local", max_tokens=220, temperature=0.3, timeout=300):
     body = json.dumps({
+        "model": model,
         "messages": messages,
         "max_tokens": max_tokens,
         "temperature": temperature,
