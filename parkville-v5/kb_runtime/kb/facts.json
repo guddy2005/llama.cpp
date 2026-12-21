@@ -123,12 +123,15 @@
    "orchids",
    "thriveni academy",
    "स्कूल",
-   "school"
+   "school",
+   "tips",
+   "indian public school",
+   "cambridge"
   ],
   "answers": {
-   "en": "The township has two schools for residents: Orchids International School offering CBSE plus Cambridge curriculum, and Thriveni Academy with CBSE curriculum. Both are inside the Hiranandani Parks community.",
-   "ro": "Township mein residents ke liye do schools hain: Orchids International School (CBSE + Cambridge curriculum) aur Thriveni Academy (CBSE curriculum). Dono Hiranandani Parks community ke andar hain.",
-   "de": "टाउनशिप में निवासियों के लिए दो स्कूल हैं: Orchids International School (CBSE + कैम्ब्रिज पाठ्यक्रम) और Thriveni Academy (CBSE पाठ्यक्रम)। दोनों Hiranandani Parks समुदाय के अंदर हैं।"
+   "en": "The township has Thriveni Academy (CBSE, KG to Class XII, 1500+ students), The Indian Public School/TIPS (CBSE and Cambridge boards) and Orchids International School for residents. All schools are inside the Hiranandani Parks community.",
+   "ro": "Township mein Thriveni Academy (CBSE, KG se Class XII, 1500+ students), The Indian Public School/TIPS (CBSE aur Cambridge boards) aur Orchids International School residents ke liye hai. Saare schools Hiranandani Parks community ke andar hain.",
+   "de": "टाउनशिप में Thriveni Academy (CBSE, KG से Class XII, 1500+ students), The Indian Public School/TIPS (CBSE और Cambridge boards) और Orchids International School निवासियों के लिए है। सभी स्कूल Hiranandani Parks कम्युनिटी के अंदर हैं।"
   }
  },
  {
@@ -138,12 +141,17 @@
    "parvathy",
    "हॉस्पिटल",
    "अस्पताल",
-   "doctor"
+   "doctor",
+   "parks hospital",
+   "icu",
+   "pharmacy",
+   "ambulance",
+   "30 bed"
   ],
   "answers": {
-   "en": "Parvathy Hospital serves Hiranandani Parks residents with consultancy services and medical care. Being inside the township, healthcare access is convenient for Parkville families.",
-   "ro": "Parvathy Hospital Hiranandani Parks residents ko consultancy services aur medical care deta hai. Township ke andar hone ki wajah se Parkville families ke liye healthcare access convenient hai.",
-   "de": "Parvathy Hospital Hiranandani Parks निवासियों को परामर्श सेवाएं और चिकित्सा देखभाल प्रदान करता है। टाउनशिप के अंदर होने के कारण पार्कविल परिवारों के लिए हेल्थकेयर सुविधाजनक है।"
+   "en": "Hiranandani Parks Hospital inside the township is a 30-bed facility with surgical OT, ICU beds and 24x7 pharmacy and ambulance services. Parvathy Hospital also serves residents with consultancy care.",
+   "ro": "Township ke andar Hiranandani Parks Hospital ek 30-bed facility hai jisme surgical OT, ICU beds aur 24x7 pharmacy aur ambulance services hain. Parvathy Hospital bhi residents ko consultancy care deti hai.",
+   "de": "टाउनशिप के अंदर Hiranandani Parks Hospital एक 30-बेड सुविधा है जिसमें सर्जिकल OT, ICU बेड और 24x7 फार्मेसी व एम्बुलेंस सेवाएं हैं। Parvathy Hospital भी निवासियों को कंसल्टेंसी केयर देती है।"
   }
  },
  {
@@ -936,6 +944,216 @@
    "en": "House of Hiranandani also develops commercial and office spaces including Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall and Trafford - mainly in Thane and Mumbai for IT and GCC businesses. For verified details on sizes, pricing, possession timelines and availability, our sales team can share the information.",
    "ro": "House of Hiranandani commercial aur office spaces bhi develop karta hai jaise Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall aur Trafford - mainly Thane aur Mumbai mein IT aur GCC businesses ke liye. Sizes, pricing, possession timeline aur availability ki verified details ke liye hamari sales team information share kar sakti hai.",
    "de": "House of Hiranandani कमर्शियल और ऑफिस स्पेस भी विकसित करता है जैसे Centaurus, Quantum, Fulcrum, Solus, Olympus, Bellona, Lexington, Zenia, Tiffany, Lighthall और Trafford - मुख्य रूप से Thane और Mumbai में IT और GCC व्यवसायों के लिए। आकार, कीमत, कब्ज़ा समय-सीमा और उपलब्धता का सत्यापित विवरण हमारी सेल्स टीम साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "gym",
+  "keywords": [
+   "gym",
+   "gym hai",
+   "fitness",
+   "workout",
+   "waha gym",
+   "जिम",
+   "फिटनेस",
+   "kesarat",
+   "exercise",
+   "aqua gym"
+  ],
+  "answers": {
+   "en": "Yes, Hiranandani Parks has fitness facilities - the Club-De-Royale clubhouse includes a gymnasium, and the township also has fitness centers and the Thriveni Sports Arena. Access details for Parkville residents can be confirmed by our Sales Manager.",
+   "ro": "Haan, Hiranandani Parks mein fitness facilities hain - Club-De-Royale clubhouse mein gymnasium hai, aur township mein fitness centers aur Thriveni Sports Arena bhi hai. Parkville residents ke liye access details hamari Sales Manager confirm karengi.",
+   "de": "हाँ, Hiranandani Parks में फिटनेस सुविधाएं हैं - Club-De-Royale क्लबहाउस में जिम्नेजियम है, और टाउनशिप में फिटनेस सेंटर व Thriveni Sports Arena भी है। पार्कविल निवासियों के लिए एक्सेस डिटेल्स हमारी सेल्स टीम कन्फर्म करेगी।"
+  }
+ },
+ {
+  "id": "pool",
+  "keywords": [
+   "pool",
+   "swimming",
+   "swim",
+   "पूल",
+   "swimming pool",
+   "pool hai"
+  ],
+  "answers": {
+   "en": "Yes, Club-De-Royale clubhouse has a half-Olympic-size swimming pool for residents. Timings and access rules can be confirmed by our Sales Manager.",
+   "ro": "Haan, Club-De-Royale clubhouse mein half-Olympic-size swimming pool hai residents ke liye. Timings aur access rules hamari Sales Manager confirm karengi.",
+   "de": "हाँ, Club-De-Royale क्लबहाउस में निवासियों के लिए half-Olympic-size स्विमिंग पूल है। टाइमिंग्स और एक्सेस रूल्स हमारी सेल्स टीम कन्फर्म करेगी।"
+  }
+ },
+ {
+  "id": "sports",
+  "keywords": [
+   "sports",
+   "cricket",
+   "football",
+   "hockey",
+   "volleyball",
+   "basketball",
+   "tennis",
+   "squash",
+   "badminton",
+   "polo",
+   "equestrian",
+   "sports arena",
+   "खेल",
+   "स्टेडियम"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks has 8 full-sized sports facilities including the Thriveni Sports Arena - cricket, football, hockey, volleyball, basketball, tennis, squash, badminton, polo and equestrian. Which sport interests you most? Our Sales Manager can share facility details.",
+   "ro": "Hiranandani Parks mein 8 full-size sports facilities hain, Thriveni Sports Arena samet - cricket, football, hockey, volleyball, basketball, tennis, squash, badminton, polo aur equestrian. Kaunsa sport pasand hai? Hamari Sales Manager facility details share karengi.",
+   "de": "Hiranandani Parks में 8 फुल-साइज़ स्पोर्ट्स फैसिलिटीज हैं, Thriveni Sports Arena सहित - क्रिकेट, फुटबॉल, हॉकी, वॉलीबॉल, बास्केटबॉल, टेनिस, स्क्वैश, बैडमिंटन, पोलो और इक्वेस्ट्रियन। कौन सा खेल पसंद है? हमारी सेल्स टीम सुविधा विवरण देगी।"
+  }
+ },
+ {
+  "id": "golf",
+  "keywords": [
+   "golf",
+   "golf course",
+   "golfing",
+   "गोल्फ",
+   "driving range"
+  ],
+  "answers": {
+   "en": "Yes, Hiranandani Parks has a 55-acre 9-hole golf course with a driving range, designed by award-winning architect David Hemstock. Tee-time and membership details can be confirmed by our Sales Manager.",
+   "ro": "Haan, Hiranandani Parks mein 55-acre 9-hole golf course hai driving range ke saath, award-winning architect David Hemstock dwara design kiya gaya. Tee-time aur membership details hamari Sales Manager confirm karengi.",
+   "de": "हाँ, Hiranandani Parks में 55-एकड़ 9-होल गोल्फ कोर्स है जिसमें ड्राइविंग रेंज भी है, award-winning architect David Hemstock द्वारा डिज़ाइन किया गया। टी-टाइम और मेंबरशिप डिटेल्स हमारी सेल्स टीम कन्फर्म करेगी।"
+  }
+ },
+ {
+  "id": "clubhouse",
+  "keywords": [
+   "clubhouse",
+   "club de royale",
+   "royale",
+   "club",
+   "spa",
+   "cafe",
+   "café",
+   "क्लब",
+   "क्लबहाउस"
+  ],
+  "answers": {
+   "en": "Club-De-Royale is the 25,000 sq ft clubhouse at Hiranandani Parks with a half-Olympic swimming pool, gymnasium, spa, indoor badminton court and café. Membership and access terms can be confirmed by our Sales Manager.",
+   "ro": "Club-De-Royale Hiranandani Parks ka 25,000 sq ft clubhouse hai jisme half-Olympic swimming pool, gymnasium, spa, indoor badminton court aur café hai. Membership aur access terms hamari Sales Manager confirm karengi.",
+   "de": "Club-De-Royale Hiranandani Parks का 25,000 sq ft क्लबहाउस है जिसमें half-Olympic स्विमिंग पूल, जिम्नेजियम, स्पा, इंडोर बैडमिंटन कोर्ट और कैफे है। मेंबरशिप और एक्सेस टर्म्स हमारी सेल्स टीम कन्फर्म करेगी।"
+  }
+ },
+ {
+  "id": "gardens",
+  "keywords": [
+   "garden",
+   "gardens",
+   "themed garden",
+   "green",
+   "play area",
+   "Children",
+   "बगीचा",
+   "उद्यान",
+   "हरियाली"
+  ],
+  "answers": {
+   "en": "Over 80% of Hiranandani Parks is green space - 7 themed gardens, 7,000 trees and children's play areas. It's one of the township's biggest highlights for families.",
+   "ro": "Hiranandani Parks ka 80% se zyada hissa green space hai - 7 themed gardens, 7,000 trees aur children's play areas. Families ke liye yeh township ki sabse badi highlight hai.",
+   "de": "Hiranandani Parks का 80% से अधिक हिस्सा ग्रीन स्पेस है - 7 थीम्ड गार्डन्स, 7,000 पेड़ और चिल्ड्रंस प्ले एरियाज़। परिवारों के लिए यह टाउनशिप की सबसे बड़ी विशेषता है।"
+  }
+ },
+ {
+  "id": "retail",
+  "keywords": [
+   "supermarket",
+   "grocery",
+   "shop",
+   "shopping",
+   "restaurant",
+   "atm",
+   "retail",
+   "nilgiris",
+   "kirana",
+   "दुकान",
+   "किराना"
+  ],
+  "answers": {
+   "en": "Inside Hiranandani Parks you have Nilgiris Supermarket, multi-cuisine restaurants and an HDFC ATM for everyday needs - no need to step out for basics.",
+   "ro": "Hiranandani Parks ke andar Nilgiris Supermarket, multi-cuisine restaurants aur HDFC ATM hai rozana ki zaroorat ke liye - basics ke liye bahar jaane ki zaroorat nahi.",
+   "de": "Hiranandani Parks के अंदर Nilgiris Supermarket, मल्टी-क्यूसिन रेस्तरां और HDFC ATM है रोज़मर्रा की ज़रूरतों के लिए - बेसिक्स के लिए बाहर जाने की ज़रूरत नहीं।"
+  }
+ },
+ {
+  "id": "temple",
+  "keywords": [
+   "temple",
+   "mandir",
+   "church",
+   "mosque",
+   "place of worship",
+   "मंदिर"
+  ],
+  "answers": {
+   "en": "Yes, Hiranandani Parks has a temple complex dedicated to Lord Agatheeshwarar within the township for residents.",
+   "ro": "Haan, Hiranandani Parks mein residents ke liye Lord Agatheeshwarar ko samarpit temple complex hai township ke andar.",
+   "de": "हाँ, Hiranandani Parks में निवासियों के लिए Lord Agatheeshwarar को समर्पित टेम्पल कॉम्प्लेक्स है टाउनशिप के अंदर।"
+  }
+ },
+ {
+  "id": "security",
+  "keywords": [
+   "security",
+   "safe",
+   "guard",
+   "cctv",
+   "security guard",
+   "सुरक्षा",
+   "security hai",
+   "safe hai"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks has advanced security systems for resident safety. For specific details like guards, CCTV coverage and access control for Parkville, our Sales Manager or a site visit can confirm.",
+   "ro": "Hiranandani Parks mein residents ki safety ke liye advanced security systems hain. Parkville ke specific details jaise guards, CCTV coverage aur access control ke liye hamari Sales Manager ya site visit confirm kar sakti hai.",
+   "de": "Hiranandani Parks में निवासियों की सुरक्षा के लिए एडवांस्ड सिक्योरिटी सिस्टम्स हैं। पार्कविल के specific डिटेल्स जैसे गार्ड्स, CCTV कवरेज और एक्सेस कंट्रोल के लिए हमारी सेल्स टीम या साइट विज़िट कन्फर्म कर सकती है।"
+  }
+ },
+ {
+  "id": "infrastructure",
+  "keywords": [
+   "water",
+   "electricity",
+   "power",
+   "waste",
+   "infrastructure",
+   "sewage",
+   "लिफ्ट",
+   "बिजली",
+   "पानी",
+   "waste management"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks has sewage and water treatment plants, compost waste management and tree-lined boulevards as part of its civic infrastructure. Parkville homes get standard utilities - specifics can be confirmed by our Sales Manager.",
+   "ro": "Hiranandani Parks mein sewage aur water treatment plants, compost waste management aur tree-lined boulevards jaise civic infrastructure hai. Parkville homes ko standard utilities milti hain - specifics hamari Sales Manager confirm karengi.",
+   "de": "Hiranandani Parks में sewage और water ट्रीटमेंट प्लांट्स, कंपोस्ट वेस्ट मैनेजमेंट और ट्री-लाइन्ड बुलेवार्ड्स जैसे सिविक इन्फ्रास्ट्रक्चर है। पार्कविल होम्स को स्टैंडर्ड यूटिलिटीज मिलती हैं - specifics हमारी सेल्स टीम कन्फर्म करेगी।"
+  }
+ },
+ {
+  "id": "society_rules",
+  "keywords": [
+   "visitor",
+   "guest",
+   "rules",
+   "policy",
+   "rent",
+   "tenant",
+   "society rules",
+   "visitors allowed",
+   "किराये",
+   "नियम",
+   "visitor policy",
+   "rental policy"
+  ],
+  "answers": {
+   "en": "Community rules on visitors, pets, rentals and tenants follow the Hiranandani Parks township guidelines. Our Sales Manager or the residents' association can share the exact rules applicable to Parkville.",
+   "ro": "Visitors, pets, rentals aur tenants ke community rules Hiranandani Parks township guidelines follow karte hain. Parkville ke liye exact rules hamari Sales Manager ya residents' association share kar sakti hai.",
+   "de": "विज़िटर्स, पालतू जानवर, रेंटल्स और टेनेंट्स के कम्युनिटी रूल्स Hiranandani Parks टाउनशिप दिशानिर्देशों का पालन करते हैं। पार्कविल के लिए exact रूल्स हमारी सेल्स टीम या रेजिडेंट्स एसोसिएशन शेयर कर सकती है।"
   }
  }
 ]

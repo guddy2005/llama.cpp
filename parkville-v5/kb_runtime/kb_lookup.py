@@ -110,11 +110,17 @@ class KnowledgeBase:
                     best, best_hits = f, hits
             return (best, float(best_hits)) if best_hits else (None, 0.0)
         best, best_key, best_score = None, None, 0.0
+        ql = question.lower()
         for f in pool:
             kw_hit = len(qt & f["_kw_tokens"])
             ans_hit = len(qt & f["_ans_tokens"])
             # keyword matches weigh 3x - they are the intended triggers
             score = (3 * kw_hit + ans_hit) / (3 * max(len(qt), 1))
+            # verbatim multi-word keyword ("club de royale", "pool hai")
+            # breaks ties toward the specific fact over the generic one
+            if any(" " in kw and len(kw) > 4 and kw.lower() in ql
+                   for kw in f["keywords"]):
+                score += 0.2
             # tie-break: more keyword hits, then more answer-token hits
             key = (score, kw_hit, ans_hit)
             if best_key is None or key > best_key:
