@@ -152,6 +152,10 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.dumps(ev, ensure_ascii=False)
                 self.wfile.write(f"data: {payload}\n\n".encode("utf-8"))
                 self.wfile.flush()
+            # explicit terminator so clients stop reading immediately
+            # instead of waiting for connection close
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
         except Exception as e:
             err = json.dumps({"event": "error", "error": str(e)},
                              ensure_ascii=False)

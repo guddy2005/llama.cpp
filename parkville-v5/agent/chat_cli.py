@@ -49,8 +49,11 @@ def chat_stream(url: str, session_id: str | None, message: str):
             line = raw.decode("utf-8", "replace").strip()
             if not line.startswith("data:"):
                 continue
+            payload = line[5:].strip()
+            if payload == "[DONE]":
+                return
             try:
-                yield json.loads(line[5:].strip())
+                yield json.loads(payload)
             except Exception:
                 continue
 
