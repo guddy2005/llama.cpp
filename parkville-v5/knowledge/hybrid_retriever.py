@@ -5,6 +5,8 @@ Adds on top of knowledge.embeddings.KnowledgeIndex:
   - content dedupe
   - confidence levels for grounded answering
 """
+from __future__ import annotations
+
 import re
 from pathlib import Path
 

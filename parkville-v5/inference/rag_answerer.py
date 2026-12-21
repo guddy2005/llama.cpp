@@ -11,6 +11,8 @@ Flow per user message:
 The LLM callable signature: llm(system_prompt, context, question,
 history_messages) -> str
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
