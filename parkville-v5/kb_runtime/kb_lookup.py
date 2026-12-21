@@ -86,6 +86,17 @@ GENERIC_TOKENS = {
 }
 
 
+# township-level facts apply to the whole Hiranandani Parks community,
+# so they stay reachable even when the query names Chennai/OMR/other
+# localities that trip OTHER_PROJECT_RE
+TOWNSHIP_IDS = {
+    "amenities", "gym", "pool", "sports", "golf", "clubhouse", "gardens",
+    "retail", "temple", "security", "infrastructure", "society_rules",
+    "schools", "hospital", "connectivity", "airport", "location",
+    "township_size", "weather", "population",
+}
+
+
 def _tokens(text):
     return {_stem(t) for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
             if t not in STOPWORDS} - GENERIC_TOKENS
@@ -157,6 +168,7 @@ class KnowledgeBase:
         if OTHER_PROJECT_RE.search(question):
             pool = [f for f in self.facts
                     if f["id"].startswith("proj_")
+                    or f["id"] in TOWNSHIP_IDS
                     or f["id"] == "other_projects"]
             # a named project beats the generic overview fact
             ql = question.lower()

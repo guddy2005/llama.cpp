@@ -189,14 +189,22 @@
   "id": "vastu",
   "keywords": [
    "vastu",
+   "vaastu",
+   "vastu compliant",
    "वास्तु",
-   "compliant",
-   "compliance"
+   "balance",
+   "positive energy",
+   "balcony",
+   "balconies",
+   "बालकनी",
+   "direction",
+   "facing",
+   "face"
   ],
   "answers": {
-   "en": "Yes, all Parkville homes are designed as per Vastu principles for harmony and positive energy. The SmartFit layouts combine Vastu compliance with modern space efficiency.",
-   "ro": "Haan, saare Parkville homes harmony aur positive energy ke liye Vastu principles ke hisaab se design kiye gaye hain. SmartFit layouts Vastu compliance ko modern space efficiency ke saath combine karte hain.",
-   "de": "हां, सभी पार्कविल होम सामंजस्य और सकारात्मक ऊर्जा के लिए वास्तु सिद्धांतों के अनुसार डिज़ाइन किए गए हैं। स्मार्टफिट लेआउट वास्तु अनुपालन को आधुनिक जगह दक्षता के साथ जोड़ते हैं।"
+   "en": "Haan, Parkville ke saare homes Vastu principles ke hisaab se design kiye gaye hain - aur layouts mein large balconies hain jo cross-ventilation aur positive energy dono dete hain. SmartFit design Vastu compliance ko space efficiency ke saath combine karta hai.",
+   "ro": "Haan, Parkville ke saare homes Vastu principles ke hisaab se design kiye gaye hain - aur layouts mein large balconies hain jo cross-ventilation aur positive energy dono dete hain. SmartFit design Vastu compliance ko space efficiency ke saath combine karta hai.",
+   "de": "हाँ, Parkville के सभी homes Vastu principles के हिसाब से design किए गए हैं - और layouts में large balconies हैं जो cross-ventilation और positive energy दोनों देते हैं। SmartFit design Vastu compliance को space efficiency के साथ combine करता है।"
   }
  },
  {
@@ -546,15 +554,28 @@
    "station",
    "connectivity",
    "transport",
+   "highway",
+   "highways",
+   "gst road",
+   "road",
+   "corridor",
+   "economic",
+   "oragadam",
+   "airport",
+   "airport distance",
+   "दूरी",
    "मेट्रो",
    "रेल",
    "स्टेशन",
-   "सड़क"
+   "सड़क",
+   "हाईवे",
+   "कॉरिडोर",
+   "पinguém"
   ],
   "answers": {
-   "en": "Parkville is located in the Oragadam industrial corridor in Tamil Nadu, close to major industrial hubs and the Hiranandani Parks township amenities. For the latest metro, rail and road connectivity updates, our Sales Manager can confirm the details for you.",
-   "ro": "Parkville Tamil Nadu ke Oragadam industrial corridor mein hai, bade industrial hubs aur Hiranandani Parks township amenities ke kareeb. Latest metro, rail aur road connectivity updates ke liye hamare Sales Manager details confirm kar sakte hain.",
-   "de": "पार्कविल तमिलनाडु के ओरागांवम औद्योगिक गलियारे में है, बड़े औद्योगिक हब और Hiranandani Parks टाउनशिप सुविधाओं के करीब। नवीनतम मेट्रो, रेल और सड़क कनेक्टिविटी अपडेट के लिए हमारे सेल्स मैनेजर विवरण कन्फर्म कर सकते हैं।"
+   "en": "Parkville is in Oragadam, a satellite township southwest of Chennai and Asia-Pacific's largest automobile hub. Large 200-feet highways connect Oragadam to Chennai city and other economic growth corridors, and the area has rail, road and upcoming metro connectivity. For exact travel times, metro station details and GST Road routes, our Sales Manager can confirm the latest updates.",
+   "ro": "Parkville Oragadam mein hai - Chennai ke southwest mein ek satellite township aur Asia-Pacific ka sabse bada automobile hub. Bade 200-feet highways Oragadam ko Chennai city aur other economic growth corridors se connect karte hain, aur area mein rail, road aur upcoming metro connectivity hai. Exact travel times, metro station details aur GST Road routes ke liye hamare Sales Manager latest updates confirm kar sakte hain.",
+   "de": "Parkville Oragadam में है - Chennai के southwest में एक satellite township और Asia-Pacific का सबसे बड़ा automobile hub। बड़े 200-feet highways Oragadam को Chennai city और अन्य economic growth corridors से जोड़ते हैं, और क्षेत्र में rail, road और आगामी metro connectivity है। सटीक यात्रा समय, metro स्टेशन विवरण और GST Road मार्गों के लिए हमारे Sales Manager नवीनतम अपडेट confirm कर सकते हैं।"
   }
  },
  {
@@ -675,9 +696,9 @@
    "whatsapp pe"
   ],
   "answers": {
-   "en": "I cannot send documents or brochures automatically on WhatsApp. Our Sales Manager can share the brochure, price list and floor plans - just share your WhatsApp number or book a site visit and the team will send them over.",
-   "ro": "Main WhatsApp pe documents ya brochure automatically send nahi kar sakta. Hamare Sales Manager brochure, price list aur floor plans share kar sakte hain - apna WhatsApp number share karein ya site visit book karein, team bhej degi.",
-   "de": "मैं WhatsApp पर दस्तावेज़ या ब्रोशर अपने आप नहीं भेज सकता। हमारे सेल्स मैनेजर ब्रोशर, प्राइस लिस्ट और फ्लोर प्लान भेज सकते हैं - अपना WhatsApp नंबर share करें या साइट विज़िट बुक करें, टीम भेज देगी।"
+   "en": "Parkville ki brochure aur floor plans hamari website par available hain, aur hamari Sales Manager WhatsApp/email pe bhi share kar sakti hai. I cannot send documents automatically - Sales Manager se contact karein ya site visit book karein aur wo aapko brochure, price list aur unit plans bhej denge.",
+   "ro": "Parkville ki brochure aur floor plans hamari website par available hain, aur hamari Sales Manager WhatsApp/email pe bhi share kar sakti hai. I cannot send documents automatically - Sales Manager se contact karein ya site visit book karein aur wo aapko brochure, price list aur unit plans bhej denge.",
+   "de": "Parkville की brochure और floor plans हमारी website पर available हैं, और हमारी Sales Manager WhatsApp/email पर भी share कर सकती है। मैं documents automatically send नहीं कर सकती - Sales Manager से contact करें या site visit book करें और वे आपको brochure, price list और unit plans भेज देंगे।"
   }
  },
  {
@@ -777,9 +798,9 @@
    "who are they"
   ],
   "answers": {
-   "en": "House of Hiranandani is a real estate developer known for integrated townships across Mumbai, Bengaluru, Chennai and Hyderabad, with over 51.67 million sq ft developed. Hiranandani Parks in Oragadam is one of its communities, and Parkville is its SmartFit 2 BHK launch.",
-   "ro": "House of Hiranandani ek real estate developer hai jo Mumbai, Bengaluru, Chennai aur Hyderabad mein integrated townships banata hai, 51.67 million sq ft se zyada developed area ke saath. Oragadam ka Hiranandani Parks iska ek community hai, aur Parkville iska SmartFit 2 BHK launch hai.",
-   "de": "House of Hiranandani एक रियल एस्टेट डेवलपर है जो Mumbai, Bengaluru, Chennai और Hyderabad में इंटीग्रेटेड टाउनशिप बनाता है, 51.67 मिलियन वर्ग फुट से अधिक विकसित क्षेत्र के साथ। Oragadam का Hiranandani Parks इसका एक समुदाय है, और पार्कविल इसका स्मार्टफिट 2 BHK लॉन्च है।"
+   "en": "Parkville ka developer House of Hiranandani group ka part hai - promoter company Evita Constructions Private Limited hai. Hiranandani group ne India mein 51.67 million+ sq ft develop kiya hai Mumbai, Bengaluru, Chennai aur Hyderabad mein integrated townships ke saath. Hiranandani Parks Oragadam iska flagship 360-acre community hai. Detailed project approvals aur track record documents Sales Manager share kar sakti hai.",
+   "ro": "Parkville ka developer House of Hiranandani group ka part hai - promoter company Evita Constructions Private Limited hai. Hiranandani group ne India mein 51.67 million+ sq ft develop kiya hai Mumbai, Bengaluru, Chennai aur Hyderabad mein integrated townships ke saath. Hiranandani Parks Oragadam iska flagship 360-acre community hai. Detailed project approvals aur track record documents Sales Manager share kar sakti hai.",
+   "de": "Parkville का developer House of Hiranandani group का हिस्सा है - promoter company Evita Constructions Private Limited है। Hiranandani group ने India में 51.67 million+ वर्ग फुट develop किया है Mumbai, Bengaluru, Chennai और Hyderabad में integrated townships के साथ। Hiranandani Parks Oragadam इसका flagship 360-एकड़ समुदाय है। detailed project approvals और track record दस्तावेज़ Sales Manager share कर सकती है।"
   }
  },
  {
@@ -1623,6 +1644,148 @@
    "en": "Bengaluru ke liye Hiranandani Meadows Bannerghatta Road pe hai - luxury residential project. Mysuru/Mangalore jaise nearby cities ke liye bhi sales team details share kar sakti hai. Exact sizes, pricing, possession timelines aur availability ke liye unse contact karein.",
    "ro": "Bengaluru ke liye Hiranandani Meadows Bannerghatta Road pe hai - luxury residential project. Mysuru/Mangalore jaise nearby cities ke liye bhi sales team details share kar sakti hai. Exact sizes, pricing, possession timelines aur availability ke liye unse contact karein.",
    "de": "Bengaluru के लिए Hiranandani Meadows Bannerghatta Road पर है - luxury residential प्रोजेक्ट। Mysuru/Mangalore जैसे nearby शहरों के लिए भी सेल्स टीम विवरण साझा कर सकती है। सटीक आकार, कीमत, possession समय-सीमा और उपलब्धता के लिए उनसे संपर्क करें।"
+  }
+ },
+ {
+  "id": "airport",
+  "keywords": [
+   "airport",
+   "chennai airport",
+   "flight",
+   "फ्लाइट",
+   "हवाई अड्डा",
+   "हवाईअड्डा",
+   "airport se",
+   "kitni door",
+   "kitna door",
+   "distance",
+   "km",
+   "kilometer",
+   "kms"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks township Chennai International Airport se sirf lagbhag 30 minute ki drive pe hai - road, rail aur air teeno se well-connected. Exact travel time traffic ke hisaab se vary kar sakta hai, aur hamari Sales Manager site visit ke time route details share kar sakti hai.",
+   "ro": "Hiranandani Parks township Chennai International Airport se sirf lagbhag 30 minute ki drive pe hai - road, rail aur air teeno se well-connected. Exact travel time traffic ke hisaab se vary kar sakta hai, aur hamari Sales Manager site visit ke time route details share kar sakti hai.",
+   "de": "Hiranandani Parks township Chennai International Airport से सिर्फ लगभग 30 मिनट की drive पर है - road, rail और air तीनों से well-connected। सटीक यात्रा समय traffic के हिसाब से बदल सकता है, और हमारी Sales Manager site visit के समय route विवरण साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "mncs",
+  "keywords": [
+   "mnc",
+   "mncs",
+   "multinational",
+   "fortune 500",
+   "companies",
+   "company",
+   "industrial hub",
+   "hubs",
+   "jobs",
+   "job",
+   "employment",
+   "corporate",
+   "corporates",
+   "campus",
+   "cognizant",
+   "infosys",
+   "salary",
+   "salary man",
+   "ऑटोमोबाइल",
+   "नौकरी",
+   "कंपनियां",
+   "कंपनियाँ",
+   "रोजगार",
+   "lakh",
+   "crore",
+   "professionals",
+   "professional",
+   "conglomerate",
+   "conglomerates",
+   "automobile",
+   "auto hub",
+   "employment base",
+   "investments"
+  ],
+  "answers": {
+   "en": "Oragadam Asia-Pacific ka sabse bada automobile hub hai - 100+ MNCs aur 20+ Fortune 500 companies (automotive se FMCG tak) yahan operate karti hain, 3 lakh+ professionals ka employment base hai, aur investments 1.05 lakh crore+ hain. Isliye Parkville IT/automotive professionals ke liye convenient location hai. Aapke field ke hisaab se specific companies ke baare mein Sales Manager details share kar sakti hai.",
+   "ro": "Oragadam Asia-Pacific ka sabse bada automobile hub hai - 100+ MNCs aur 20+ Fortune 500 companies (automotive se FMCG tak) yahan operate karti hain, 3 lakh+ professionals ka employment base hai, aur investments 1.05 lakh crore+ hain. Isliye Parkville IT/automotive professionals ke liye convenient location hai. Aapke field ke hisaab se specific companies ke baare mein Sales Manager details share kar sakti hai.",
+   "de": "Oragadam Asia-Pacific का सबसे बड़ा automobile hub है - 100+ MNCs और 20+ Fortune 500 companies (automotive से FMCG तक) यहाँ operate करती हैं, 3 लाख+ professionals का employment base है, और investments 1.05 लाख करोड़+ हैं। इसलिए Parkville IT/automotive professionals के लिए convenient location है। आपके field के हिसाब से specific companies के बारे में Sales Manager विवरण साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "payment_plan",
+  "keywords": [
+   "payment plan",
+   "payment plans",
+   "installment",
+   "installments",
+   "emi",
+   "payment schedule",
+   "pay",
+   "paying",
+   "down payment",
+   "booking amount",
+   "खरीद",
+   "किस्त",
+   "ईएमआई",
+   "भुगतान",
+   "पेमेंट"
+  ],
+  "answers": {
+   "en": "Parkville SmartFit homes ke liye flexible payment options hain jisme down payment aur monthly rent structure ka concept hai. Exact payment schedule, booking amount, floor-rise charges aur bank loan details aapke chosen unit aur timing pe depend karte hain - hamari Sales Manager current payment plan share kar sakti hai.",
+   "ro": "Parkville SmartFit homes ke liye flexible payment options hain jisme down payment aur monthly rent structure ka concept hai. Exact payment schedule, booking amount, floor-rise charges aur bank loan details aapke chosen unit aur timing pe depend karte hain - hamari Sales Manager current payment plan share kar sakti hai.",
+   "de": "Parkville SmartFit homes के लिए flexible payment विकल्प हैं जिनमें down payment और monthly rent structure की अवधारणा है। सटीक payment schedule, booking amount, floor-rise charges और bank loan विवरण आपके चुने unit और timing पर निर्भर करते हैं - हमारी Sales Manager current payment plan साझा कर सकती है।"
+  }
+ },
+ {
+  "id": "specs_deflect",
+  "keywords": [
+   "flooring",
+   "kitchen",
+   "specification",
+   "specifications",
+   "specs",
+   "finishing",
+   "finishes",
+   "wooden",
+   "vitrified",
+   "granite",
+   "tiles",
+   "fittings",
+   "fixtures",
+   "सामग्री",
+   "फिनिशिंग",
+   "किचन"
+  ],
+  "answers": {
+   "en": "Parkville homes ki flooring, kitchen aur fittings ki detailed specifications aapke chosen unit ke plan pe depend karti hain. Hamari Sales Manager brochure aur unit plan ke saath exact specifications share kar sakti hai - ya aap site visit pe sample flat dekh sakte hain.",
+   "ro": "Parkville homes ki flooring, kitchen aur fittings ki detailed specifications aapke chosen unit ke plan pe depend karti hain. Hamari Sales Manager brochure aur unit plan ke saath exact specifications share kar sakti hai - ya aap site visit pe sample flat dekh sakte hain.",
+   "de": "Parkville homes की flooring, kitchen और fittings की detailed specifications आपके चुने unit के plan पर निर्भर करती हैं। हमारी Sales Manager brochure और unit plan के साथ सटीक specifications साझा कर सकती है - या आप site visit पर sample flat देख सकते हैं।"
+  }
+ },
+ {
+  "id": "township_context",
+  "keywords": [
+   "existing project",
+   "already",
+   "pehle se",
+   "same location",
+   "wahi",
+   "wahan",
+   "existing",
+   "old project",
+   "current project",
+   "occupied",
+   "residents",
+   "living",
+   "बसा",
+   "मौजूद",
+   "पुराना"
+  ],
+  "answers": {
+   "en": "Haan - Parkville Hiranandani Parks township ke andar hai, jo ek existing 360-acre integrated community hai jisme already residents rehte hain (750+ families). Township ke andar schools, hospital, golf course, clubhouse, gardens aur sports facilities pehle se operational hain - isliye Parkville buyers ko ready amenities ka fayda milta hai.",
+   "ro": "Haan - Parkville Hiranandani Parks township ke andar hai, jo ek existing 360-acre integrated community hai jisme already residents rehte hain (750+ families). Township ke andar schools, hospital, golf course, clubhouse, gardens aur sports facilities pehle se operational hain - isliye Parkville buyers ko ready amenities ka fayda milta hai.",
+   "de": "हाँ - Parkville Hiranandani Parks township के अंदर है, जो एक existing 360-एकड़ integrated समुदाय है जिसमें already residents रहते हैं (750+ families)। Township के अंदर schools, hospital, golf course, clubhouse, gardens और sports facilities पहले से operational हैं - इसलिए Parkville buyers को ready amenities का फायदा मिलता है।"
   }
  }
 ]
