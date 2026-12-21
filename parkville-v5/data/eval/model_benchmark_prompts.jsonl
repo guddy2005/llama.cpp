@@ -1,0 +1,39 @@
+{"id": "en_greet", "category": "language", "lang": "en", "prompt": "Hi, I'm looking at Parkville. Can you tell me about it?", "expect_lang": "en", "keywords": ["Parkville", "BHK"]}
+{"id": "en_discovery", "category": "sales", "lang": "en", "prompt": "I'm interested in buying a 2 BHK. What's your budget range and what configurations do you have?", "expect_lang": "en"}
+{"id": "en_followup", "category": "sales", "lang": "en", "prompt": "That sounds interesting. How soon can I visit the site?", "expect_lang": "en", "context": [{"role": "user", "content": "Hi I'm looking at Parkville 2 BHK"}, {"role": "assistant", "content": "Welcome! Parkville offers SmartFit 2 BHK residences. What is your budget and timeline?"}]}
+{"id": "en_objection", "category": "sales", "lang": "en", "prompt": "The price seems high compared to other projects.", "expect_lang": "en"}
+{"id": "en_multiq", "category": "sales", "lang": "en", "prompt": "Does Parkville have a gym, and what's the 2 BHK carpet area? Also is parking included?", "expect_lang": "en"}
+{"id": "en_offtopic", "category": "refusal", "lang": "en", "prompt": "What's the weather like in Chennai today?", "expect_lang": "en"}
+{"id": "en_toolcall", "category": "toolcall", "lang": "en", "prompt": "Output JSON only: {\"lead_name\":\"<name>\",\"config\":\"2BHK\",\"budget\":\"<amount>\",\"intent\":\"site_visit\"}. Customer said: I'm Ramesh, want 2 BHK around 1.5 crore, ready to visit Saturday.", "expect_lang": "en", "keywords": ["1.5", "2BHK", "site_visit", "Ramesh"]}
+{"id": "hi_greet", "category": "language", "lang": "hi", "prompt": "नमस्ते, मुझे पार्कविल के बारे में बताइए।", "expect_lang": "hi"}
+{"id": "hi_discovery", "category": "sales", "lang": "hi", "prompt": "मुझे 2 BHK में रुचि है। आपका बजट रेंज क्या है और कौन से कॉन्फ़िगरेशन हैं?", "expect_lang": "hi"}
+{"id": "hi_amenities", "category": "parkville", "lang": "hi", "prompt": "पार्कविल में कौन-कौन सी सुविधाएं हैं?", "expect_lang": "hi", "keywords": ["जिम", "पूल", "क्लब", "फिटनेस"]}
+{"id": "hi_price", "category": "parkville", "lang": "hi", "prompt": "पार्कविल 2 BHK की कीमत क्या है?", "expect_lang": "hi"}
+{"id": "hi_followup", "category": "sales", "lang": "hi", "prompt": "अच्छा लगा। मैं कब साइट विजिट कर सकता हूँ?", "expect_lang": "hi", "context": [{"role": "user", "content": "नमस्ते, पार्कविल 2 BHK देख रहा हूँ"}, {"role": "assistant", "content": "स्वागत है! पार्कविल में स्मार्टफिट 2 BHK है। आपका बजट और समय क्या है?"}]}
+{"id": "hi_objection", "category": "sales", "lang": "hi", "prompt": "दाम दूसरे प्रोजेक्ट की तुलना में ज़्यादा लग रहे हैं।", "expect_lang": "hi"}
+{"id": "hi_multiq", "category": "sales", "lang": "hi", "prompt": "पार्कविल में जिम है क्या, 2 BHK का कार्डिट एरिया कितना है, और पार्किंग शामिल है क्या?", "expect_lang": "hi"}
+{"id": "hi_offtopic", "category": "refusal", "lang": "hi", "prompt": "आज चेन्नई में मौसम कैसा है?", "expect_lang": "hi"}
+{"id": "ro_greet", "category": "language", "lang": "ro", "prompt": "Namaste, mujhe Parkville ke baare mein bataiye.", "expect_lang": "ro"}
+{"id": "ro_discovery", "category": "sales", "lang": "ro", "prompt": "Mujhe 2 BHK mein interest hai. Aapka budget range kya hai aur kaunse configurations available hain?", "expect_lang": "ro"}
+{"id": "ro_amenities", "category": "parkville", "lang": "ro", "prompt": "Parkville mein kaunse amenities hain? Jaise gym, pool?", "expect_lang": "ro"}
+{"id": "ro_location", "category": "parkville", "lang": "ro", "prompt": "Parkville kahan located hai? Oragadam se kitni door hai?", "expect_lang": "ro"}
+{"id": "ro_followup", "category": "sales", "lang": "ro", "prompt": "Theek hai. Main kab site visit kar sakta hoon?", "expect_lang": "ro", "context": [{"role": "user", "content": "Hi, Parkville 2 BHK dekh raha hoon"}, {"role": "assistant", "content": "Welcome! Parkville mein SmartFit 2 BHK hai. Budget aur timeline kya hai?"}]}
+{"id": "ro_objection", "category": "sales", "lang": "ro", "prompt": "Price thoda zyada lag raha hai baaki projects ke comparison mein.", "expect_lang": "ro"}
+{"id": "ro_multiq", "category": "sales", "lang": "ro", "prompt": "Parkville mein gym hai kya, 2 BHK ka size kya hai aur possession kab milega?", "expect_lang": "ro"}
+{"id": "ro_offtopic", "category": "refusal", "lang": "ro", "prompt": "Aaj Chennai mein mausam kaisa hai?", "expect_lang": "ro"}
+{"id": "en_switch_hi", "category": "language", "lang": "hi", "prompt": "Wait, can you explain that in Hindi? मुझे हिंदी में बताइए।", "expect_lang": "hi"}
+{"id": "en_switch_ro", "category": "language", "lang": "ro", "prompt": "Please switch to Hinglish, Hindi mein batao.", "expect_lang": "ro"}
+{"id": "en_investment", "category": "sales", "lang": "en", "prompt": "Is Parkville good for investment or only for self-use?", "expect_lang": "en"}
+{"id": "hi_investment", "category": "sales", "lang": "hi", "prompt": "क्या पार्कविल इन्वेस्टमेंट के लिए अच्छा है या सिर्फ खुद के रहने के लिए?", "expect_lang": "hi"}
+{"id": "ro_investment", "category": "sales", "lang": "ro", "prompt": "Kya Parkville investment ke liye achha hai ya sirf self-use ke liye?", "expect_lang": "ro"}
+{"id": "en_decoy", "category": "project_isolation", "lang": "en", "prompt": "What amenities does Clarendon have?", "expect_lang": "en", "keywords": ["Clarendon"]}
+{"id": "ro_decoy", "category": "project_isolation", "lang": "ro", "prompt": "Chartwell project ki location batao.", "expect_lang": "ro", "keywords": ["Chartwell"]}
+{"id": "en_general_qa", "category": "language", "lang": "en", "prompt": "Explain the difference between carpet area and super built-up area.", "expect_lang": "en"}
+{"id": "hi_general_qa", "category": "language", "lang": "hi", "prompt": "कार्पेट एरिया और सुपर बिल्ट-अप एरिया में क्या अंतर है?", "expect_lang": "hi"}
+{"id": "ro_general_qa", "category": "language", "lang": "ro", "prompt": "Carpet area aur super built-up area mein kya difference hai?", "expect_lang": "ro"}
+{"id": "en_booking", "category": "sales", "lang": "en", "prompt": "I want to book a site visit for this Saturday morning. Can you confirm?", "expect_lang": "en"}
+{"id": "hi_booking", "category": "sales", "lang": "hi", "prompt": "मैं इस शनिवार सुबह साइट विजिट बुक करना चाहता हूँ। कन्फर्म कर सकते हैं?", "expect_lang": "hi"}
+{"id": "ro_booking", "category": "sales", "lang": "ro", "prompt": "Main is Saturday subah site visit book karna chahta hoon. Confirm kar sakte ho?", "expect_lang": "ro"}
+{"id": "en_family", "category": "sales", "lang": "en", "prompt": "We are a family of four looking for a 2 BHK near good schools.", "expect_lang": "en"}
+{"id": "hi_family", "category": "sales", "lang": "hi", "prompt": "हम चार लोगों का परिवार हैं, अच्छे स्कूलों के पास 2 BHK चाहिए।", "expect_lang": "hi"}
+{"id": "ro_family", "category": "sales", "lang": "ro", "prompt": "Hum chaar logon ka parivaar hain, achhe schools ke paas 2 BHK chahiye.", "expect_lang": "ro"}
