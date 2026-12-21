@@ -65,11 +65,12 @@ BASE_SYSTEM = (
 
 class RagAnswerer:
     def __init__(self, retriever, llm=None, kb_lookup=None,
-                 max_history: int = 8):
+                 max_history: int = 8, log=None):
         self.retriever = retriever
         self.llm = llm
         self.kb_lookup = kb_lookup
         self.state = ConversationState(max_history=max_history)
+        self.log = log or (lambda *a: None)
 
     def _lang(self, text):
         return self.state.language or ConversationState.detect_lang(text) \
@@ -108,12 +109,16 @@ class RagAnswerer:
     def _retrieve(self, qtext, parkville=None):
         """Return (context, confidence)."""
         q = self._augmented(qtext)
+        t0 = __import__("time").time()
         try:
-            return self.retriever.context_block(q, k=3,
-                                                parkville=parkville,
-                                                max_chars=1800)
+            ctx, conf = self.retriever.context_block(
+                q, k=3, parkville=parkville, max_chars=1800)
         except Exception:
             return "", "low"
+        ms = (__import__("time").time() - t0) * 1000
+        self.log(f"[retrieval] {ms:.0f}ms conf={conf} "
+                 f"chars={len(ctx or '')}")
+        return ctx, conf
 
     def answer_sub(self, qtext, lang, history):
         """-> (answer_text, status, confidence)."""
@@ -235,11 +240,16 @@ def make_cli_llm(model_path: str, n_predict: int = 160,
 
 def make_http_llm(url: str, model_id: str = "local",
                   max_tokens: int = 140, temperature: float = 0.3,
-                  timeout: int = 300):
+                  timeout: int = 300, log=None):
     """llm(system, ctx, question, note, history)->str via llama-server
-    /v1/chat/completions. Model stays loaded - no per-call startup."""
+    /v1/chat/completions. Model stays loaded - no per-call startup.
+    Logs prompt/completion tokens, tok/s and latency when `log` is a
+    callable (e.g. print or logging.info)."""
     import json
+    import time
     import urllib.request
+
+    log = log or (lambda *a: None)
 
     def llm(system, context, question, note, history):
         messages = [{"role": "system", "content": system}]
@@ -258,7 +268,16 @@ def make_http_llm(url: str, model_id: str = "local",
         req = urllib.request.Request(
             url.rstrip("/") + "/v1/chat/completions", data=body,
             headers={"Content-Type": "application/json"})
+        t0 = time.time()
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read())
+        ms = (time.time() - t0) * 1000
+        usage = data.get("usage") or {}
+        timings = data.get("timings") or {}
+        ptok = usage.get("prompt_tokens")
+        ctok = usage.get("completion_tokens")
+        tps = timings.get("predicted_per_second")
+        log(f"[llm] {ms:.0f}ms prompt_tok={ptok} gen_tok={ctok} "
+            f"tok/s={tps and round(tps, 1)}")
         return data["choices"][0]["message"]["content"].strip()
     return llm

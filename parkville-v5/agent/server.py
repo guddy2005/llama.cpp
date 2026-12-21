@@ -58,13 +58,18 @@ class _LazyRetriever:
 _SHARED = {}  # retriever/llm/kb built once, shared across sessions
 
 
+def _log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
 def _shared():
     if not _SHARED:
         from inference.rag_answerer import make_http_llm
         from kb_lookup import KnowledgeBase
         _SHARED["retriever"] = _LazyRetriever()
         _SHARED["kb"] = KnowledgeBase()
-        _SHARED["llm"] = (make_http_llm(LLM_URL, model_id=MODEL_ID)
+        _SHARED["llm"] = (make_http_llm(LLM_URL, model_id=MODEL_ID,
+                                        log=_log)
                           if LLM_URL else None)
     return _SHARED
 
@@ -79,7 +84,7 @@ def get_answerer(session_id):
     sh = _shared()
     sid = session_id or uuid.uuid4().hex[:12]
     SESSIONS[sid] = RagAnswerer(
-        retriever=sh["retriever"], llm=sh["llm"],
+        retriever=sh["retriever"], llm=sh["llm"], log=_log,
         kb_lookup=lambda q: sh["kb"].answer(q))
     return SESSIONS[sid], sid
 
