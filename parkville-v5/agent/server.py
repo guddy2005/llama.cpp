@@ -19,6 +19,7 @@ Run:
 import argparse
 import json
 import sys
+import threading
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,17 +34,35 @@ SESSIONS = {}          # session_id -> RagAnswerer
 MAX_SESSIONS = 500
 
 
+class _LazyRetriever:
+    """Defers HybridRetriever+embedder load until first RAG query.
+    KB fast-path answers never wait for the ~10-20s embedder init."""
+
+    def __init__(self):
+        self._r = None
+        self._lock = threading.Lock()
+
+    def _get(self):
+        if self._r is None:
+            with self._lock:
+                if self._r is None:
+                    from knowledge.hybrid_retriever import HybridRetriever
+                    self._r = HybridRetriever()
+                    self._r.ensure()
+        return self._r
+
+    def context_block(self, *a, **k):
+        return self._get().context_block(*a, **k)
+
+
 _SHARED = {}  # retriever/llm/kb built once, shared across sessions
 
 
 def _shared():
     if not _SHARED:
-        from knowledge.hybrid_retriever import HybridRetriever
         from inference.rag_answerer import make_http_llm
         from kb_lookup import KnowledgeBase
-        retriever = HybridRetriever()
-        retriever.ensure()
-        _SHARED["retriever"] = retriever
+        _SHARED["retriever"] = _LazyRetriever()
         _SHARED["kb"] = KnowledgeBase()
         _SHARED["llm"] = (make_http_llm(LLM_URL, model_id=MODEL_ID)
                           if LLM_URL else None)
