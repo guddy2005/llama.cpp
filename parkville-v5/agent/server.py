@@ -64,13 +64,16 @@ def _log(*a):
 
 def _shared():
     if not _SHARED:
-        from inference.rag_answerer import make_http_llm
+        from inference.rag_answerer import (make_http_llm,
+                                            make_http_llm_stream)
         from kb_lookup import KnowledgeBase
         _SHARED["retriever"] = _LazyRetriever()
         _SHARED["kb"] = KnowledgeBase()
         _SHARED["llm"] = (make_http_llm(LLM_URL, model_id=MODEL_ID,
                                         log=_log)
                           if LLM_URL else None)
+        _SHARED["llm_stream"] = (make_http_llm_stream(
+            LLM_URL, model_id=MODEL_ID) if LLM_URL else None)
     return _SHARED
 
 
@@ -85,6 +88,7 @@ def get_answerer(session_id):
     sid = session_id or uuid.uuid4().hex[:12]
     SESSIONS[sid] = RagAnswerer(
         retriever=sh["retriever"], llm=sh["llm"], log=_log,
+        llm_stream=sh.get("llm_stream"),
         kb_lookup=lambda q: sh["kb"].answer(q))
     return SESSIONS[sid], sid
 
@@ -113,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if u.path != "/chat":
+        if u.path not in ("/chat", "/chat/stream"):
             return self._json(404, {"error": "not found"})
         try:
             n = int(self.headers.get("Content-Length", 0))
@@ -124,7 +128,38 @@ class Handler(BaseHTTPRequestHandler):
         if not msg:
             return self._json(400, {"error": "empty message"})
         sid = body.get("session_id")
+        if u.path == "/chat/stream":
+            return self._chat_stream(msg, sid)
         return self._json(200, self._answer(msg, sid))
+
+    def _chat_stream(self, msg, sid):
+        """Server-Sent Events: token deltas + done/replace events."""
+        try:
+            ans, sid = get_answerer(sid)
+        except Exception as e:
+            return self._json(200, {"error": f"init failed: {e}"})
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Connection", "keep-alive")
+        self.end_headers()
+        t0 = time.time()
+        try:
+            for ev in ans.respond_stream(msg):
+                ev.setdefault("session_id", sid)
+                if ev.get("event") == "done":
+                    ev["latency_ms"] = round((time.time() - t0) * 1000)
+                payload = json.dumps(ev, ensure_ascii=False)
+                self.wfile.write(f"data: {payload}\n\n".encode("utf-8"))
+                self.wfile.flush()
+        except Exception as e:
+            err = json.dumps({"event": "error", "error": str(e)},
+                             ensure_ascii=False)
+            try:
+                self.wfile.write(f"data: {err}\n\n".encode("utf-8"))
+                self.wfile.flush()
+            except Exception:
+                pass
 
     def _answer(self, msg, sid):
         t0 = time.time()
@@ -169,6 +204,17 @@ def main():
     LLM_URL = args.llm_url
     MODEL_ID = args.model_id
     print(f"Parkville agent on :{args.port}  llm={LLM_URL} model={MODEL_ID}")
+
+    # warm the retriever/embedder in background so the first RAG query
+    # does not pay the ~10s cold-load cost; KB answers stay instant
+    def _warm():
+        try:
+            _shared()["retriever"]._get()
+            _log("[warm] retriever ready")
+        except Exception as e:
+            _log(f"[warm] retriever failed: {e}")
+    threading.Thread(target=_warm, daemon=True).start()
+
     ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
 
 

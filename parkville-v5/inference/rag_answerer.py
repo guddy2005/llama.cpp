@@ -72,6 +72,57 @@ _META_RE = __import__("re").compile(
     r"question is about|customer wants to know|customer is interested|"
     r"grahak|sawaal pooch", __import__("re").I)
 
+# sensitive claims that need direct evidence in the retrieved context -
+# small models invent these from general real-estate knowledge
+_CLAIM_GROUPS = [
+    # (output terms, context terms that must appear to allow the claim)
+    ({"possession", "handover", "ready to move", "ready-to-move"},
+     {"possession", "handover", "tnrera", "ready"}),
+    ({"under construction", "construction", "completed", "built"},
+     {"construction", "tnrera", "progress", "built"}),
+    ({"gst", "stamp duty", "registration charge", "duty"},
+     {"gst", "stamp", "duty", "registration", "tax"}),
+    ({"payment plan", "installment", "installment", "down payment",
+      "emi", "loan", "finance", "interest", "bank", "%"},
+     {"loan", "emi", "finance", "bank", "payment", "installment",
+      "down payment", "%"}),
+]
+
+
+def _unsupported_claims(out: str, ctx: str) -> list:
+    """Sensitive claims in the answer whose topic has no supporting
+    term anywhere in the retrieved context."""
+    o, c = (out or "").lower(), (ctx or "").lower()
+    bad = []
+    for out_terms, ctx_terms in _CLAIM_GROUPS:
+        if any(t in o for t in out_terms) and \
+                not any(t in c for t in ctx_terms):
+            bad.append(sorted(out_terms)[0])
+    return bad
+
+
+def _norm_text(t: str) -> str:
+    return __import__("re").sub(r"\W+", "", (t or "").lower())[:120]
+
+
+def _lang_ok(out: str, lang: str) -> bool:
+    """Answer language must match the detected question language."""
+    if not out:
+        return False
+    has_dev = bool(__import__("re").search(r"[ऀ-ॿ]", out))
+    if lang == "hi-dev":
+        return has_dev
+    if has_dev:
+        return False
+    if lang == "hi-ro":
+        # roman-hindi answer should contain hindi function words or be
+        # a short interjection; pure-english paragraphs fail
+        return bool(__import__("re").search(
+            r"\b(hai|hain|kya|ka|ki|ke|mein|se|par|batao|chahiye|nahi|"
+            r"wala|liye|aur|milega|raha|tha|thi|accha|theek)\b",
+            out.lower())) or len(out.split()) <= 6
+    return True  # en
+
 _NUM_RE = __import__("re").compile(r"\d[\d,]*(?:\.\d+)?%?")
 
 
@@ -101,9 +152,10 @@ def _ungrounded_numbers(out: str, ctx: str) -> list:
 
 class RagAnswerer:
     def __init__(self, retriever, llm=None, kb_lookup=None,
-                 max_history: int = 8, log=None):
+                 max_history: int = 8, log=None, llm_stream=None):
         self.retriever = retriever
         self.llm = llm
+        self.llm_stream = llm_stream
         self.kb_lookup = kb_lookup
         self.state = ConversationState(max_history=max_history)
         self.log = log or (lambda *a: None)
@@ -148,7 +200,7 @@ class RagAnswerer:
         t0 = __import__("time").time()
         try:
             ctx, conf = self.retriever.context_block(
-                q, k=3, parkville=parkville, max_chars=1800)
+                q, k=2, parkville=parkville, max_chars=1100)
         except Exception:
             return "", "low"
         ms = (__import__("time").time() - t0) * 1000
@@ -189,8 +241,8 @@ class RagAnswerer:
                             "supported and say what is not confirmed.")
                 out = self.llm(sys_prompt, ctx, qtext, note, history)
                 if out:
-                    # reject meta-commentary ("the customer is asking...")
-                    # and answers with numbers absent from the context
+                    # reject meta-commentary, ungrounded numbers,
+                    # unsupported sensitive claims and wrong language
                     if _META_RE.search(out):
                         self.log(f"[guard] meta-commentary rejected: "
                                  f"{out[:60]}")
@@ -198,6 +250,13 @@ class RagAnswerer:
                         self.log(f"[guard] ungrounded numbers "
                                  f"{_ungrounded_numbers(out, ctx)} in: "
                                  f"{out[:60]}")
+                    elif _unsupported_claims(out, ctx):
+                        self.log(f"[guard] unsupported claims "
+                                 f"{_unsupported_claims(out, ctx)} in: "
+                                 f"{out[:60]}")
+                    elif not _lang_ok(out, lang):
+                        self.log(f"[guard] language mismatch "
+                                 f"(want {lang}): {out[:60]}")
                     else:
                         status = ("answered" if conf == "high"
                                   else "partial")
@@ -206,6 +265,81 @@ class RagAnswerer:
                 pass
         # no usable LLM output: never leak raw retrieval context
         return REFUSAL.get(lang, REFUSAL["en"]), "unknown", "low"
+
+    def _sub_route(self, qtext, history=None):
+        """-> ('kb', text) | ('llm', (gen, ctx, conf)) | ('refusal', text)"""
+        if self.kb_lookup and not self._is_followup(qtext):
+            try:
+                res = self.kb_lookup(qtext)
+                if res and res.get("answer"):
+                    return "kb", res["answer"]
+            except Exception:
+                pass
+        ctx, conf = self._retrieve(qtext)
+        if conf == "low" or not ctx:
+            ctx2, conf2 = self._retrieve(qtext, parkville=False)
+            if conf2 in ("high", "medium") and ctx2:
+                ctx, conf = ctx2, conf2
+        if conf == "low" or not ctx:
+            return "refusal", None
+        if self.llm_stream:
+            note = ("Some parts of the question may not be covered by "
+                    "the context - answer only what is supported and "
+                    "say what is not confirmed." if conf == "medium"
+                    else "")
+            gen = self.llm_stream(BASE_SYSTEM, ctx, qtext, note,
+                                  history or [])
+            return "llm", (gen, ctx, conf)
+        return "llm-nostream", (ctx, conf)
+
+    def respond_stream(self, user_text: str):
+        """Yield event dicts for SSE. Streams LLM tokens live for
+        single-sub queries; everything else falls back to respond()."""
+        subs = decompose(user_text)
+        if len(subs) == 1 and self.llm_stream:
+            self.state.observe_user(user_text)
+            self._prev_user = getattr(self, "_last_user", None)
+            self._last_user = user_text
+            lang = self._lang(user_text)
+            history = self.state.messages_for_model("")[-8:]
+            kind, res = self._sub_route(subs[0]["text"], history)
+            if kind in ("kb", "refusal"):
+                out = res if kind == "kb" else REFUSAL.get(
+                    lang, REFUSAL["en"])
+                tier = "kb" if kind == "kb" else "refusal"
+                self.state.observe_assistant(out)
+                yield {"event": "token", "text": out}
+                yield {"event": "done", "response": out,
+                       "language": lang, "tier": tier}
+                return
+            if kind == "llm":
+                gen, ctx, conf = res
+                # NOTE: history is baked into the prompt by the adapter
+                parts = []
+                for tok in gen:
+                    parts.append(tok)
+                    yield {"event": "token", "text": tok}
+                out = "".join(parts).strip()
+                bad = (_META_RE.search(out)
+                       or _ungrounded_numbers(out, ctx)
+                       or _unsupported_claims(out, ctx)
+                       or not _lang_ok(out, lang))
+                if bad or not out:
+                    self.log(f"[guard] streamed answer rejected: "
+                             f"{out[:60]}")
+                    out = REFUSAL.get(lang, REFUSAL["en"])
+                    yield {"event": "replace", "text": out}
+                out = sanitize(out)
+                self.state.observe_assistant(out)
+                yield {"event": "done", "response": out,
+                       "language": lang, "tier": "rag"}
+                return
+        # multi-sub or no streaming llm: normal path, emit as one chunk
+        r = self.respond(user_text)
+        yield {"event": "token", "text": r["response"]}
+        yield {"event": "done", "response": r["response"],
+               "language": r.get("language"),
+               "tier": "/".join(r.get("tiers") or ["llm"])}
 
     def respond(self, user_text: str) -> dict:
         self.state.observe_user(user_text)
@@ -238,15 +372,18 @@ class RagAnswerer:
             tracker.mark(i, status if status != "partial" else "answered")
             answers.append((q, text, status, conf))
 
-        if len(answers) == 1:
-            body = answers[0][1]
-        else:
-            def _strip_enum(t):
-                # drop leading "1." / "2)" the model may add - we number
-                return __import__("re").sub(
-                    r"^\s*\d+\s*[.)]\s*", "", t, count=1)
-            body = "\n".join(f"{j + 1}. {_strip_enum(t)}"
-                             for j, (_, t, _, _) in enumerate(answers))
+        # one natural conversational response: dedupe identical sub-
+        # answers, strip model-added numbering, join as flowing text
+        seen = set()
+        uniq = []
+        for _, t, _, _ in answers:
+            key = _norm_text(t)
+            if key and key not in seen:
+                seen.add(key)
+                uniq.append(__import__("re").sub(
+                    r"^\s*\d+\s*[.)]\s*", "", t, count=1).strip())
+        body = " ".join(u for u in uniq if u) or REFUSAL.get(
+            lang, REFUSAL["en"])
         body = sanitize(body)
 
         self.state.observe_assistant(body)
@@ -290,7 +427,7 @@ def make_cli_llm(model_path: str, n_predict: int = 160,
 
 
 def make_http_llm(url: str, model_id: str = "local",
-                  max_tokens: int = 140, temperature: float = 0.3,
+                  max_tokens: int = 80, temperature: float = 0.3,
                   timeout: int = 300, log=None):
     """llm(system, ctx, question, note, history)->str via llama-server
     /v1/chat/completions. Model stays loaded - no per-call startup.
@@ -332,3 +469,47 @@ def make_http_llm(url: str, model_id: str = "local",
             f"tok/s={tps and round(tps, 1)}")
         return data["choices"][0]["message"]["content"].strip()
     return llm
+
+
+def make_http_llm_stream(url: str, model_id: str = "local",
+                         max_tokens: int = 80, temperature: float = 0.3,
+                         timeout: int = 300):
+    """Streaming variant: yields content deltas from llama-server SSE.
+    Same prompt construction as make_http_llm."""
+    import json
+    import urllib.request
+
+    def llm_stream(system, context, question, note, history):
+        messages = [{"role": "system", "content": system}]
+        hist_txt = ""
+        for m in (history or [])[-6:]:
+            role = "Customer" if m["role"] == "user" else "Assistant"
+            hist_txt += f"{role}: {m['content']}\n"
+        user = (f"{note}\n\nVERIFIED CONTEXT:\n{context}\n\n"
+                f"CONVERSATION SO FAR:\n{hist_txt}\n"
+                f"Customer: {question}\nAssistant:")
+        messages.append({"role": "user", "content": user})
+        body = json.dumps({
+            "model": model_id, "messages": messages,
+            "max_tokens": max_tokens, "temperature": temperature,
+            "stream": True}).encode()
+        req = urllib.request.Request(
+            url.rstrip("/") + "/v1/chat/completions", data=body,
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            for raw in r:
+                line = raw.decode("utf-8", "replace").strip()
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    chunk = json.loads(payload)
+                except Exception:
+                    continue
+                for ch in chunk.get("choices", []):
+                    d = (ch.get("delta") or {}).get("content")
+                    if d:
+                        yield d
+    return llm_stream
