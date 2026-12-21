@@ -55,12 +55,48 @@ def sanitize(text: str) -> str:
 BASE_SYSTEM = (
     "You are a helpful real-estate assistant for House of Hiranandani "
     "customers. Answer ONLY from the verified context provided. Never "
-    "invent prices, dates, sizes, amenities or project names. If the "
-    "context does not contain the answer, say you don't have verified "
-    "information. Match the customer's language and script exactly: "
+    "invent prices, dates, sizes, amenities, payment plans, loan terms "
+    "or project names. If the context does not contain the answer, say "
+    "you don't have verified information. Answer the question directly "
+    "and concisely - never describe, restate or comment on what the "
+    "customer asked. Match the customer's language and script exactly: "
     "English->English, Devanagari->Devanagari, Roman Hindi->Roman Hindi. "
-    "Keep replies natural and conversational, suitable for a voice call."
+    "Keep replies natural and conversational, like a human sales "
+    "executive on a short chat - 1 to 3 sentences, no lists unless "
+    "asked."
 )
+
+# small models sometimes narrate instead of answering
+_META_RE = __import__("re").compile(
+    r"customer is asking|the user (is |was )?ask|they are asking|"
+    r"question is about|customer wants to know|customer is interested|"
+    r"grahak|sawaal pooch", __import__("re").I)
+
+_NUM_RE = __import__("re").compile(r"\d[\d,]*(?:\.\d+)?%?")
+
+
+def _ungrounded_numbers(out: str, ctx: str) -> list:
+    """Significant numbers in the answer missing from the retrieved
+    context - hallucination signal for small models. Single digits
+    (2 BHK, 3 BHK) are exempt; >=10, percentages and large figures
+    must be grounded."""
+    ctx_nums = {_NUM_RE.sub("", n) or n for n in _NUM_RE.findall(ctx or "")}
+    norm = lambda s: s.replace(",", "").rstrip("%").rstrip("0").rstrip(".")
+    ctx_norm = {norm(n) for n in ctx_nums}
+    bad = []
+    for raw in _NUM_RE.findall(out or ""):
+        is_pct = raw.endswith("%")
+        n = norm(raw)
+        if not n:
+            continue
+        try:
+            small = float(n) < 10 and not is_pct
+        except ValueError:
+            small = False
+        if small or n in ctx_norm or norm(n) in ctx_norm:
+            continue
+        bad.append(raw)
+    return bad
 
 
 class RagAnswerer:
@@ -153,8 +189,19 @@ class RagAnswerer:
                             "supported and say what is not confirmed.")
                 out = self.llm(sys_prompt, ctx, qtext, note, history)
                 if out:
-                    status = "answered" if conf == "high" else "partial"
-                    return out, status, conf
+                    # reject meta-commentary ("the customer is asking...")
+                    # and answers with numbers absent from the context
+                    if _META_RE.search(out):
+                        self.log(f"[guard] meta-commentary rejected: "
+                                 f"{out[:60]}")
+                    elif _ungrounded_numbers(out, ctx):
+                        self.log(f"[guard] ungrounded numbers "
+                                 f"{_ungrounded_numbers(out, ctx)} in: "
+                                 f"{out[:60]}")
+                    else:
+                        status = ("answered" if conf == "high"
+                                  else "partial")
+                        return out, status, conf
             except Exception:
                 pass
         # no usable LLM output: never leak raw retrieval context
@@ -194,7 +241,11 @@ class RagAnswerer:
         if len(answers) == 1:
             body = answers[0][1]
         else:
-            body = "\n".join(f"{j + 1}. {t}"
+            def _strip_enum(t):
+                # drop leading "1." / "2)" the model may add - we number
+                return __import__("re").sub(
+                    r"^\s*\d+\s*[.)]\s*", "", t, count=1)
+            body = "\n".join(f"{j + 1}. {_strip_enum(t)}"
                              for j, (_, t, _, _) in enumerate(answers))
         body = sanitize(body)
 

@@ -61,7 +61,9 @@ def split_questions(text: str) -> list[str]:
         parts = re.split(r"[,;،]\s+|\s+(?:aur|and|or|ya|lekin|but|phir|then|"
                          r"also|bhi|uske|isko|uska|iska)\s+", text, flags=re.I)
         parts = [p.strip(" .,") for p in parts if p.strip(" .,")]
-        if len(parts) > 1 and sum(1 for p in parts if QWORD.search(p)) >= 2:
+        # split only when EVERY part is a real question - otherwise
+        # fragments like "1", "2", "or 3 BHK" become fake sub-questions
+        if len(parts) > 1 and all(QWORD.search(p) for p in parts):
             # merge back weak trailing fragments ("... aur project hai"
             # must not split into "project hai")
             merged = []
