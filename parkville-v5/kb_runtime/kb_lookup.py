@@ -97,9 +97,64 @@ TOWNSHIP_IDS = {
 }
 
 
+# common devanagari domain words -> latin equivalents, so a hindi query
+# matches roman keywords (and vice versa) without duplicating keywords
+DEV2LAT = {
+    "पार्कविल": "parkville", "पार्क्विल": "parkville", "पार्क ville": "parkville",
+    "हीरानंदानी": "hiranandani", "हिरानंदानी": "hiranandani",
+    "पार्क्स": "parks", "ओरागांवम": "oragadam", "ओरागाडम": "oragadam",
+    "थ्रिवेणी": "thriveni", "चेन्नई": "chennai", "मुंबई": "mumbai",
+    "ठाणे": "thane", "कल्याण": "kalyan", "पनवेल": "panvel",
+    "हैदराबाद": "hyderabad", "बेंगलुरु": "bengaluru",
+    "बैंगलोर": "bangalore", "गोवा": "goa", "दिल्ली": "delhi",
+    "पुणे": "pune", "कोच्चि": "kochi", "जयपुर": "jaipur",
+    "एयरपोर्ट": "airport", "हवाई": "airport", "अड्डा": "airport",
+    "मेट्रो": "metro", "रेलवे": "railway", "रेल": "rail",
+    "स्टेशन": "station", "हाईवे": "highway", "हाई्वे": "highway",
+    "सड़क": "road", "जीएसटी": "gst", "कॉरिडोर": "corridor",
+    "आर्थिक": "economic", "जिम": "gym", "जिमnasium": "gymnasium",
+    "पूल": "pool", "तैराकी": "pool", "गोल्फ": "golf",
+    "क्लब": "club", "क्लबहाउस": "clubhouse", "क्लब हाउस": "clubhouse",
+    "स्कूल": "school", "विद्यालय": "school", "हॉस्पिटल": "hospital",
+    "अस्पताल": "hospital", "मंदिर": "temple", "सुरक्षा": "security",
+    "गार्डन": "garden", "बगीचा": "garden", "उद्यान": "garden",
+    "दुकान": "shop", "किराना": "grocery", "कीमत": "price",
+    "दाम": "price", "प्राइस": "price", "फ्लैट": "flat",
+    "फ्लैट्स": "flat", "अपार्टमेंट": "apartment", "बेडरूम": "bedroom",
+    "टावर": "tower", "टावरों": "tower", "मंजिल": "floor",
+    "फ्लोर": "floor", "निवेश": "investment", "लोन": "loan",
+    "कर्ज़": "loan", "कर्ज": "loan", "ईएमआई": "emi", "किस्त": "installment",
+    "बुकिंग": "booking", "बुक": "book", "वास्तु": "vastu",
+    "किराये": "rent", "किराया": "rent", "मेंटेनेंस": "maintenance",
+    "दस्तावेज़": "document", "कागज़ात": "document", "ब्रोशर": "brochure",
+    "ऑफर": "offer", "छूट": "discount", "डील": "deal",
+    "स्मार्टफिट": "smartfit", "मिनमैक्स": "minmax",
+    "टीएनआरईआरए": "tnrera", "पार्किंग": "parking",
+    "गाड़ी": "car", "वाहन": "vehicle", "प्लॉट": "plot",
+    "विला": "villa", "विलेज": "villa", "कितना": "kitna",
+    "कितनी": "kitni", "कितने": "kitne", "कब": "when",
+    "कहाँ": "where", "पास": "near",
+    "नज़दीक": "near", "आसपास": "nearby", "शहर": "city",
+    "नगर": "city", "रहता": "rehta", "रहती": "rehti",
+    "हूँ": "hu", "हु": "hu", "दूरी": "distance", "दूर": "distance",
+    "प्रमुख": "major", "कंपनी": "company", "कंपनियां": "companies",
+    "कंपनियाँ": "companies", "नौकरी": "job", "रोजगार": "employment",
+    "पेशेवर": "professional", "करोड़": "crore", "लाख": "lakh",
+    "खर्च": "price", "लागत": "price", "कुल": "total",
+    "मुफ्त": "free", "फ्री": "free",
+}
+
+
 def _tokens(text):
-    return {_stem(t) for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
-            if t not in STOPWORDS} - GENERIC_TOKENS
+    toks = {_stem(t) for t in re.findall(r"[a-z0-9ऀ-ॿ]+", text.lower())
+            if t not in STOPWORDS}
+    # add latin equivalents for mapped devanagari tokens
+    expanded = set(toks)
+    for t in toks:
+        lat = DEV2LAT.get(t)
+        if lat:
+            expanded.add(_stem(lat))
+    return expanded - GENERIC_TOKENS
 
 
 class KnowledgeBase:

@@ -25,14 +25,12 @@
    "area",
    "sq ft",
    "square",
-   "kitna",
    "sqft",
    "1070",
    "2 bhk",
    "2bhk",
    "kitna area",
    "area kitna",
-   "कितना",
    "कितना क्षेत्रफल",
    "parkvilla",
    "parkvil",
@@ -322,7 +320,22 @@
    "price kya",
    "parkvilla",
    "parkvil",
-   "park ville"
+   "park ville",
+   "खर्च",
+   "लागत",
+   "kitna price",
+   "कितना दाम",
+   "kitna ka",
+   "kitna ka hai",
+   "kitne ka",
+   "kitna lagega",
+   "kitna lage",
+   "कितना का",
+   "कितने का",
+   "कितना लगेगा",
+   "कितना पड़ेगा",
+   "cost kitna",
+   "kitni price"
   ],
   "answers": {
    "en": "Parkville 2 BHK SMARTFIT homes of 1070 sq ft saleable area start at ₹65 lakhs plus taxes. Exact floor-wise pricing depends on the unit you choose, and our Sales Manager shares the detailed pricing for your preferred home.",
@@ -346,8 +359,6 @@
    "options",
    "available",
    "kaunse",
-   "कौन",
-   "कौन से",
    "which projects",
    "what projects",
    "all projects",
@@ -383,7 +394,8 @@
    "willow",
    "upscale",
    "fortune",
-   "tierra iii"
+   "tierra iii",
+   "कौन"
   ],
   "answers": {
    "en": "Hiranandani Parks township has several options: 2 BHK at Warwick (ready to move) and Parkville (new launch); 3 BHK Premium/Luxury at Chartwell and Clarendon; 3 BHK Luxury at Chatsworth, Wilton and Windsor (all ready to move); villas at Willows; and managed villa plots at Tierra and Tierra III. Outside the township, Hiranandani also has Upscale (OMR), Fortune City (Panvel), Maitri Park (Chembur) and projects across India. For exact pricing and availability, our sales team can help.",
@@ -524,8 +536,7 @@
    "monthly",
    "बिल",
    "मेंटेनेंस",
-   "चार्ज",
-   "खर्च"
+   "चार्ज"
   ],
   "answers": {
    "en": "Maintenance charges depend on the tower and unit you choose, so our Sales Manager shares the exact monthly maintenance breakup for your home. This covers society upkeep, security and community facility costs.",
