@@ -1,0 +1,11 @@
+{
+  "source": "foundation_v1.jsonl",
+  "replay_ratio": 0.25,
+  "total_samples": 294,
+  "language_distribution": {
+    "en": 103,
+    "hi-dev": 78,
+    "hi-ro": 113
+  },
+  "min_per_language": 20
+}
