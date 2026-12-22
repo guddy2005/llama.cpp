@@ -445,6 +445,218 @@ def main():
             "Are there any offers on Parkville?",
             "Kya Parkville pe koi offers hain?",
             "क्या पार्कविल पर कोई offers हैं?"),
+        "proj_chartwell": (
+            "What is Chartwell?",
+            "Chartwell kya hai?",
+            "चार्टवेल क्या है?"),
+        "proj_chatsworth": (
+            "What is Chatsworth?",
+            "Chatsworth kya hai?",
+            "चैट्सवर्थ क्या है?"),
+        "proj_clarendon": (
+            "What is Clarendon?",
+            "Clarendon kya hai?",
+            "क्लेरेंडन क्या है?"),
+        "proj_tierra": (
+            "What is Tierra?",
+            "Tierra kya hai?",
+            "तिएरा क्या है?"),
+        "company": (
+            "Which company develops Parkville?",
+            "Parkville kaunsi company develop karti hai?",
+            "पार्कविल कौन सी company develop करती है?"),
+        "proj_maitripark": (
+            "What is Hiranandani Maitri Park?",
+            "Hiranandani Maitri Park kya hai?",
+            "हीरानंदानी मैत्री पार्क क्या है?"),
+        "proj_bluecrest": (
+            "What is Hiranandani Bluecrest?",
+            "Hiranandani Bluecrest kya hai?",
+            "हीरानंदानी ब्लूक्रेस्ट क्या है?"),
+        "proj_castalia": (
+            "What is Hiranandani Castalia?",
+            "Hiranandani Castalia kya hai?",
+            "हीरानंदानी कास्टेलिया क्या है?"),
+        "proj_estate": (
+            "What is Hiranandani Estate?",
+            "Hiranandani Estate kya hai?",
+            "हीरानंदानी एस्टेट क्या है?"),
+        "proj_wellspring": (
+            "What is Hiranandani Woodspring?",
+            "Hiranandani Woodspring kya hai?",
+            "हीरानंदानी वुडस्प्रिंग क्या है?"),
+        "proj_bridgewood": (
+            "What is Bridgewood?",
+            "Bridgewood kya hai?",
+            "ब्रिजवुड क्या है?"),
+        "proj_meadows": (
+            "What is Hiranandani Meadows?",
+            "Hiranandani Meadows kya hai?",
+            "हीरानंदानी मीडोज़ क्या है?"),
+        "proj_gardens_powai": (
+            "What is Hiranandani Gardens Powai?",
+            "Hiranandani Gardens Powai kya hai?",
+            "हीरानंदानी गार्डन्स पवई क्या है?"),
+        "proj_omr_chennai": (
+            "What is the Hiranandani OMR Chennai project?",
+            "Hiranandani OMR Chennai project kya hai?",
+            "हीरानंदानी OMR चेन्नई प्रोजेक्ट क्या है?"),
+        "proj_shankarpally": (
+            "What is Hiranandani Shankarpally?",
+            "Hiranandani Shankarpally kya hai?",
+            "हीरानंदानी शंकरपल्ली क्या है?"),
+        "proj_commercial": (
+            "Does Hiranandani have commercial projects?",
+            "Kya Hiranandani ke commercial projects hain?",
+            "क्या हीरानंदानी के commercial projects हैं?"),
+        "gym": (
+            "Does Parkville have a gym?",
+            "Kya Parkville mein gym hai?",
+            "क्या पार्कविल में gym है?"),
+        "pool": (
+            "Is there a swimming pool at Parkville?",
+            "Kya Parkville mein swimming pool hai?",
+            "क्या पार्कविल में swimming pool है?"),
+        "sports": (
+            "What sports facilities are there?",
+            "Kaunse sports facilities hain?",
+            "कौन से sports facilities हैं?"),
+        "golf": (
+            "Is there a golf course?",
+            "Kya golf course hai?",
+            "क्या golf course है?"),
+        "clubhouse": (
+            "What is the clubhouse at Hiranandani Parks?",
+            "Hiranandani Parks ka clubhouse kya hai?",
+            "हीरानंदानी पार्क्स का clubhouse क्या है?"),
+        "gardens": (
+            "What gardens are there in the township?",
+            "Township mein kaunse gardens hain?",
+            "टाउनशिप में कौन से gardens हैं?"),
+        "retail": (
+            "Is there retail space in the township?",
+            "Kya township mein retail space hai?",
+            "क्या township में retail space है?"),
+        "temple": (
+            "Is there a temple complex?",
+            "Kya temple complex hai?",
+            "क्या temple complex है?"),
+        "security": (
+            "How is security at Parkville?",
+            "Parkville mein security kaisi hai?",
+            "पार्कविल में security कैसी है?"),
+        "infrastructure": (
+            "What infrastructure is planned?",
+            "Kaunsi infrastructure planned hai?",
+            "कौन सी infrastructure planned है?"),
+        "society_rules": (
+            "What are the society rules?",
+            "Society rules kya hain?",
+            "society rules क्या हैं?"),
+        "proj_warwick": (
+            "What is Warwick?",
+            "Warwick kya hai?",
+            "वारविक क्या है?"),
+        "proj_wilton": (
+            "What is Wilton?",
+            "Wilton kya hai?",
+            "विल्टन क्या है?"),
+        "proj_windsor": (
+            "What is Windsor?",
+            "Windsor kya hai?",
+            "विंडसर क्या है?"),
+        "proj_willows": (
+            "What is Willows?",
+            "Willows kya hai?",
+            "विलो क्या है?"),
+        "proj_upsickle": (
+            "What is Hiranandani Upscale?",
+            "Hiranandani Upscale kya hai?",
+            "हीरानंदानी अपस्केल क्या है?"),
+        "proj_fortune": (
+            "What is Hiranandani Fortune City?",
+            "Hiranandani Fortune City kya hai?",
+            "हीरानंदानी फॉर्च्यून सिटी क्या है?"),
+        "parkville_status": (
+            "What is the status of Parkville?",
+            "Parkville ki status kya hai?",
+            "पार्कविल की status क्या है?"),
+        "proj_nearby": (
+            "What projects are near Parkville?",
+            "Parkville ke paas kaunse projects hain?",
+            "पार्कविल के पास कौन से projects हैं?"),
+        "proj_thane_area": (
+            "What Hiranandani projects are in Thane?",
+            "Thane mein kaunse Hiranandani projects hain?",
+            "थाणे में कौन से Hiranandani projects हैं?"),
+        "proj_mumbai_area": (
+            "What Hiranandani projects are in Mumbai?",
+            "Mumbai mein kaunse Hiranandani projects hain?",
+            "मुंबई में कौन से Hiranandani projects हैं?"),
+        "proj_panvel_area": (
+            "What Hiranandani projects are in Panvel?",
+            "Panvel mein kaunse Hiranandani projects hain?",
+            "पनवेल में कौन से Hiranandani projects हैं?"),
+        "proj_chennai_area": (
+            "What Hiranandani projects are in Chennai?",
+            "Chennai mein kaunse Hiranandani projects hain?",
+            "चेन्नई में कौन से Hiranandani projects हैं?"),
+        "proj_hyderabad_area": (
+            "What Hiranandani projects are in Hyderabad?",
+            "Hyderabad mein kaunse Hiranandani projects hain?",
+            "हैदराबाद में कौन से Hiranandani projects हैं?"),
+        "proj_bengaluru_area": (
+            "What Hiranandani projects are in Bengaluru?",
+            "Bengaluru mein kaunse Hiranandani projects hain?",
+            "बेंगलुरु में कौन से Hiranandani projects हैं?"),
+        "airport": (
+            "How far is the airport from Parkville?",
+            "Parkville se airport kitna door hai?",
+            "पार्कविल से airport कितना दूर है?"),
+        "mncs": (
+            "Which MNCs are near Parkville?",
+            "Parkville ke paas kaunse MNCs hain?",
+            "पार्कविल के पास कौन से MNCs हैं?"),
+        "payment_plan": (
+            "What is the payment plan for Parkville?",
+            "Parkville ka payment plan kya hai?",
+            "पार्कविल का payment plan क्या है?"),
+        "specs_deflect": (
+            "What are the flat specifications?",
+            "Flat specifications kya hain?",
+            "फ्लैट specifications क्या हैं?"),
+        "township_context": (
+            "Tell me about Hiranandani Parks township.",
+            "Hiranandani Parks township ke baare me batao.",
+            "हीरानंदानी पार्क्स टाउनशिप के बारे में बताओ।"),
+        "cricket_ground": (
+            "Does Parkville have a cricket ground?",
+            "Kya Parkville mein cricket ground hai?",
+            "क्या पार्कविल में cricket ground है?"),
+        "rooftop_deck": (
+            "Does Parkville have a rooftop deck?",
+            "Kya Parkville mein rooftop deck hai?",
+            "क्या पार्कविल में rooftop deck है?"),
+        "loan_prepayment": (
+            "What is the loan prepayment penalty?",
+            "Loan prepayment penalty kya hai?",
+            "loan prepayment penalty क्या है?"),
+        "brochure_interest": (
+            "How do I download the brochure or register my interest?",
+            "Brochure kaise download karun ya interest kaise register karun?",
+            "brochure कैसे download करूँ या interest कैसे register करूँ?"),
+        "township_services": (
+            "Are there supermarkets and restaurants inside the township?",
+            "Kya township ke andar supermarkets aur restaurants hain?",
+            "क्या township के अंदर supermarkets और restaurants हैं?"),
+        "tower_amenities": (
+            "What exclusive amenities are inside Parkville towers?",
+            "Parkville towers ke andar kaun-si exclusive amenities hain?",
+            "Parkville towers के अंदर कौन-सी exclusive amenities हैं?"),
+        "kids_seniors": (
+            "What amenities are there for kids and senior citizens?",
+            "Bachchon aur senior citizens ke liye kaunse amenities hain?",
+            "बच्चों और senior citizens के लिए कौन से amenities हैं?"),
     }
     LANG_KEYS = ("en", "hi-ro", "hi-dev")
     ANS_KEYS = {"en": "en", "hi-ro": "ro", "hi-dev": "de"}

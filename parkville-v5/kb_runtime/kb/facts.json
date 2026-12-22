@@ -1791,5 +1791,121 @@
    "ro": "Haan - Parkville Hiranandani Parks township ke andar hai, jo ek existing 360-acre integrated community hai jisme already residents rehte hain (750+ families). Township ke andar schools, hospital, golf course, clubhouse, gardens aur sports facilities pehle se operational hain - isliye Parkville buyers ko ready amenities ka fayda milta hai.",
    "de": "हाँ - Parkville Hiranandani Parks township के अंदर है, जो एक existing 360-एकड़ integrated समुदाय है जिसमें already residents रहते हैं (750+ families)। Township के अंदर schools, hospital, golf course, clubhouse, gardens और sports facilities पहले से operational हैं - इसलिए Parkville buyers को ready amenities का फायदा मिलता है।"
   }
+ },
+ {
+  "id": "cricket_ground",
+  "keywords": [
+   "cricket",
+   "cricket ground",
+   "cricket net",
+   "क्रिकेट"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks has sports facilities where cricket nets and courts may be available. For the exact sports list at Parkville, our Sales Manager can share the details.",
+   "ro": "Hiranandani Parks mein sports facilities hain jisme cricket nets aur courts ho sakte hain. Parkville ke exact sports list ke liye hamari Sales Manager details share kar sakti hai.",
+   "de": "Hiranandani Parks में sports facilities हैं जहाँ cricket nets और courts हो सकते हैं। Parkville की exact sports list के लिए हमारी Sales Manager विवरण share कर सकती है।"
+  }
+ },
+ {
+  "id": "rooftop_deck",
+  "keywords": [
+   "rooftop",
+   "roof",
+   "terrace",
+   "rooftop deck",
+   "छत"
+  ],
+  "answers": {
+   "en": "Rooftop amenities may be available on the higher floors of Parkville towers. For the exact rooftop facilities, please confirm with our Sales Manager.",
+   "ro": "Parkville towers ki higher floors par rooftop amenities ho sakte hain. Exact rooftop facilities ke liye hamari Sales Manager se confirm karwa lein.",
+   "de": "Parkville towers की higher floors पर rooftop amenities हो सकते हैं। Exact rooftop facilities के लिए हमारी Sales Manager से confirm करवाएँ।"
+  }
+ },
+ {
+  "id": "loan_prepayment",
+  "keywords": [
+   "prepayment",
+   "prepay",
+   "foreclosure",
+   "foreclose",
+   "penalty",
+   "प्रीपेमेंट"
+  ],
+  "answers": {
+   "en": "Loan prepayment terms depend on your bank - some banks charge foreclosure fees. Please confirm the exact prepayment and penalty terms with your lender or our Sales Manager.",
+   "ro": "Loan prepayment terms aapke bank par depend karte hain - kuch banks mein foreclosure charges hote hain. Exact prepayment aur penalty terms lender ya hamari Sales Manager se confirm karein.",
+   "de": "Loan prepayment terms आपके bank पर depend करते हैं - कुछ banks में foreclosure charges होते हैं। Exact prepayment और penalty terms lender या हमारी Sales Manager से confirm करें।"
+  }
+ },
+ {
+  "id": "brochure_interest",
+  "keywords": [
+   "brochure",
+   "download",
+   "interest",
+   "register",
+   "website",
+   "booklet",
+   "पुस्तिका",
+   "brochure download"
+  ],
+  "answers": {
+   "en": "You can download the Parkville brochure and register your interest on the official website. Our Sales Manager can also share the brochure and unit plans during a site visit or call.",
+   "ro": "Aap official website par Parkville brochure download kar sakte hain aur apni interest register kar sakte hain. Hamari Sales Manager site visit ya call ke dauran brochure aur unit plans share kar sakti hai.",
+   "de": "आप official website पर Parkville brochure download कर सकते हैं और अपनी interest register कर सकते हैं। हमारी Sales Manager site visit या call के दौरान brochure और unit plans share कर सकती है।"
+  }
+ },
+ {
+  "id": "township_services",
+  "keywords": [
+   "supermarket",
+   "restaurant",
+   "grocery",
+   "mall",
+   "shops",
+   "daily needs",
+   "किराना",
+   "supermarket"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks township has retail spaces and shops for daily needs. For the exact list of supermarkets, restaurants and retail stores inside the township, our Sales Manager can share the details.",
+   "ro": "Hiranandani Parks township mein daily needs ke liye retail spaces aur shops hain. Township ke andar supermarkets, restaurants aur retail stores ki exact list ke liye hamari Sales Manager details share kar sakti hai.",
+   "de": "Hiranandani Parks township में daily needs के लिए retail spaces और shops हैं। Township के अंदर supermarkets, restaurants और retail stores की exact list के लिए हमारी Sales Manager विवरण share कर सकती है।"
+  }
+ },
+ {
+  "id": "tower_amenities",
+  "keywords": [
+   "tower amenity",
+   "tower amenities",
+   "inside tower",
+   "tower facilities",
+   "club floor",
+   "sky"
+  ],
+  "answers": {
+   "en": "Parkville towers offer residents-only amenities like the clubhouse access, fitness facilities and community spaces. The exact tower-level facility list depends on your chosen floor and unit - our Sales Manager can share the details.",
+   "ro": "Parkville towers residents-only amenities dete hain jaise clubhouse access, fitness facilities aur community spaces. Exact tower-level facility list aapke chosen floor aur unit par depend karti hai - hamari Sales Manager details share kar sakti hai.",
+   "de": "Parkville towers residents-only amenities देते हैं जैसे clubhouse access, fitness facilities और community spaces। Exact tower-level facility list आपके chosen floor और unit पर depend करती है - हमारी Sales Manager विवरण share कर सकती है।"
+  }
+ },
+ {
+  "id": "kids_seniors",
+  "keywords": [
+   "kids",
+   "children",
+   "senior",
+   "elderly",
+   "play area",
+   "reflexology",
+   "junior",
+   "बच्चे",
+   "senior citizen"
+  ],
+  "answers": {
+   "en": "Hiranandani Parks township has kids play areas and senior citizen facilities like reflexology paths and community spaces for all ages. For the exact amenity list near your chosen Parkville unit, our Sales Manager can share details.",
+   "ro": "Hiranandani Parks township mein kids play areas aur senior citizens ke liye reflexology paths jaise facilities hain. Aapke chosen Parkville unit ke paas exact amenity list ke liye hamari Sales Manager details share kar sakti hai.",
+   "de": "Hiranandani Parks township में kids play areas और senior citizens के लिए reflexology paths जैसे facilities हैं। आपके chosen Parkville unit के पास exact amenity list के लिए हमारी Sales Manager विवरण share कर सकती है।"
+  }
  }
 ]
