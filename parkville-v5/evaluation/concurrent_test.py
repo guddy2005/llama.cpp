@@ -37,6 +37,15 @@ QUERIES = [
     "how is the neighbourhood at night, is it safe?",
     "tell me about Club de Royale membership rules",
     "agar main 5th floor choose karun to koi difference padega?",
+    # compound questions - two intents in one message, answers must merge
+    "What is the flat size and is parking available?",
+    "kya Parkville mein gym hai aur swimming pool bhi?",
+    "What is the price and possession date of Parkville 2 BHK?",
+    "कहाँ located है Parkville और metro kitni दूर है?",
+    "kya pets allowed hain aur maintenance charges kitne hain?",
+    "Tell me about Parkville location, amenities and booking process.",
+    "Warwick kahan hai aur uska status kya hai?",
+    "Flat size batao aur carpet area bhi batao.",
 ]
 
 LEAK_MARKERS = ("[Parkville fact", "Parkville fact:", "VERIFIED CONTEXT",
@@ -62,6 +71,11 @@ CONVERSATIONS = [
      "flat ka size kitna hai?", "kya investment achha hai?"],
     ["kya loan prepayment penalty hai?", "brochure kaise download karun?",
      "kya senior citizens ke liye amenities hain?", "theek hai"],
+    # compound-question conversation: merged multi-intent turns
+    ["What is the flat size and is parking available?",
+     "kya price aur possession date batao?",
+     "kya gym hai aur golf course bhi?",
+     "thanks, site visit book karwana hai"],
 ]
 
 
