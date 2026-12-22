@@ -244,7 +244,9 @@ def main():
     ap.add_argument("--reconnect", type=float, default=0.10,
                     help="probability a customer 'reconnects' mid-script")
     ap.add_argument("--mem-floor-mb", type=int, default=1200)
-    ap.add_argument("--swap-ceiling-mb", type=int, default=2048)
+    ap.add_argument("--swap-growth-mb", type=int, default=2048,
+                    help="abort if swap usage grows by more than this "
+                         "during the test (pre-existing swap is ignored)")
     ap.add_argument("--skip-isolation", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -401,6 +403,7 @@ def main():
 
     # ------------------------------------------------------ monitors
     def sysmon():
+        _, swap_base = meminfo()   # pre-existing swap is not our problem
         prev_per_core, prev_idle, prev_tot = cpu_jiffies()
         prev_ticks = {}
         llm_pid = agent_pid = None
@@ -445,9 +448,11 @@ def main():
                 wjson(err_f, {"event": "ABORT_MEM",
                               "mem_avail_mb": mem_av, "ts": utcnow()})
                 stop_all.set()
-            if swap_used > args.swap_ceiling_mb:
+            if swap_used - swap_base > args.swap_growth_mb:
                 wjson(err_f, {"event": "ABORT_SWAP",
-                              "swap_used_mb": swap_used, "ts": utcnow()})
+                              "swap_used_mb": swap_used,
+                              "swap_base_mb": swap_base,
+                              "ts": utcnow()})
                 stop_all.set()
             time.sleep(2)
 
