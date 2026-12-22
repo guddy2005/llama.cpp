@@ -43,10 +43,35 @@ LEAK_MARKERS = ("[Parkville fact", "Parkville fact:", "VERIFIED CONTEXT",
                 "CONVERSATION SO FAR", "(Note:")
 
 
-def chat(url: str, q: str) -> dict:
-    body = json.dumps({"message": q}).encode("utf-8")
+# Multi-turn conversation scripts. Each job runs one script top-to-bottom
+# sharing a session_id, so context retention and per-turn latency are tested.
+CONVERSATIONS = [
+    ["what is parkville?", "what is the flat size?",
+     "kya 3 BHK bhi hai?", "thank you"],
+    ["Where is Parkville located?", "metro station kitni door hai?",
+     "schools ke paas hai?", "site visit book karna hai"],
+    ["what is the price of 2 BHK?", "payment plan kya hai?",
+     "loan mil sakta hai?", "kab possession milegi?"],
+    ["kya parkville mein gym hai?", "clubhouse kya facilities hain?",
+     "golf course hai kya?", "cricket ground hai?"],
+    ["kya pets allowed hain?", "parking available hai?",
+     "maintenance charges kitne hain?", "society rules kya hain?"],
+    ["compare Parkville and Hiranandani Woodspring",
+     "Warwick kahan hai?", "Belicia kya hai?", "thank you"],
+    ["hi", "main 2 BHK flat ke baare me jaanna chahta hoon",
+     "flat ka size kitna hai?", "kya investment achha hai?"],
+    ["kya loan prepayment penalty hai?", "brochure kaise download karun?",
+     "kya senior citizens ke liye amenities hain?", "theek hai"],
+]
+
+
+def chat(url: str, q: str, session_id: str | None = None) -> dict:
+    body = {"message": q}
+    if session_id:
+        body["session_id"] = session_id
     req = urllib.request.Request(
-        url.rstrip("/") + "/chat", data=body,
+        url.rstrip("/") + "/chat",
+        data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json"})
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=300) as r:
@@ -58,7 +83,10 @@ def chat(url: str, q: str) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8474")
-    ap.add_argument("--requests", type=int, default=20)
+    ap.add_argument("--requests", type=int, default=20,
+                    help="number of conversations (each runs --turns)")
+    ap.add_argument("--turns", type=int, default=1,
+                    help="messages per conversation; >1 uses CONVERSATIONS")
     ap.add_argument("--concurrency", type=int, default=8)
     args = ap.parse_args()
 
@@ -69,14 +97,24 @@ def main():
         print(f"server unreachable: {e}")
         sys.exit(1)
 
-    jobs = [QUERIES[i % len(QUERIES)] for i in range(args.requests)]
+    if args.turns > 1:
+        jobs = [CONVERSATIONS[i % len(CONVERSATIONS)]
+                for i in range(args.requests)]
+    else:
+        jobs = [[q] for q in
+                (QUERIES[i % len(QUERIES)] for i in range(args.requests))]
     results, errors = [], []
 
-    def work(q):
-        try:
-            results.append(chat(args.url, q))
-        except Exception as e:
-            errors.append(f"{q[:40]}: {e}")
+    def work(turns):
+        sid = None
+        for q in turns:
+            try:
+                r = chat(args.url, q, sid)
+                sid = r.get("session_id") or sid
+                r["_q"] = q
+                results.append(r)
+            except Exception as e:
+                errors.append(f"{q[:40]}: {e}")
 
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
@@ -91,7 +129,8 @@ def main():
     leaks = [r["response"][:60] for r in results
              if any(m in (r.get("response") or "") for m in LEAK_MARKERS)]
 
-    print(f"requests={n} errors={len(errors)} wall={total:.1f}s "
+    print(f"conversations={args.requests} turns={args.turns} "
+          f"results={n} errors={len(errors)} wall={total:.1f}s "
           f"conc={args.concurrency}")
     print(f"tiers={tiers}")
     if lat:
