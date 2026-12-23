@@ -106,10 +106,18 @@ class ParkLLMRouter:
 
     # ---------------- internals ----------------
 
-    def _pick_worker(self):
+    def _pick_worker(self, job=None):
         healthy = [w for w in self.workers if w.healthy]
         if not healthy:
             return None
+        # session-affinity: same session_id -> same worker keeps its
+        # KV/prefix cache warm (cache-aware routing)
+        sid = (job or {}).get("session_id")
+        if sid and len(self.workers) > 1:
+            pref = self.workers[
+                hash(sid) % len(self.workers)]
+            if pref in healthy and pref.load() < pref.max_inflight:
+                return pref
         return min(healthy, key=lambda w: w.load() / max(w.max_inflight, 1))
 
     def _dispatch_loop(self):
@@ -126,7 +134,7 @@ class ParkLLMRouter:
                     job["future"].set_exception(
                         TimeoutError("queue wait exceeded"))
                 continue
-            worker = self._pick_worker()
+            worker = self._pick_worker(job)
             if worker is None:
                 # all workers unhealthy: requeue once, else fail
                 try:
