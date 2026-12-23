@@ -207,14 +207,13 @@ def main():
                 ww.writerow([utcnow(), elapsed, meta["name"],
                              meta["port"], pid, cpu_pct, mem_pct,
                              rss_mb, threads])
-            ww.writerow([]) if False else None
             wcsv.flush()
 
             # ---- system per-core ----
             per_core, busy, tot = cpu_jiffies()
             row = [utcnow(), elapsed]
             if prev_sys:
-                _pb, pi, pt = prev_sys
+                pb, pi, pt = prev_sys
                 row.append(round(100 * (busy - pi) / max(tot - pt, 1), 1))
                 for (b, t), (ob, ot) in zip(per_core, pb):
                     row.append(round(100 * (b - ob) / max(t - ot, 1), 1))
