@@ -36,7 +36,7 @@ def req_log(rec):
 
 
 class LBHandler(BaseHTTPRequestHandler):
-    router: ParkLLMRouter = None  # set in main
+    router: "ParkLLMRouter | None" = None  # set in main
     protocol_version = "HTTP/1.1"
 
     def _send(self, code, obj):
@@ -48,8 +48,10 @@ class LBHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        router = self.router
+        assert router is not None
         if self.path == "/health":
-            snap = self.router.snapshot()
+            snap = router.snapshot()
             ok = any(w["healthy"] for w in snap["workers"])
             self._send(200 if ok else 503,
                        {"status": "ok" if ok else "degraded",
@@ -57,7 +59,7 @@ class LBHandler(BaseHTTPRequestHandler):
                            ("queued", "active", "submitted",
                             "completed", "failed")}})
         elif self.path == "/stats":
-            self._send(200, self.router.snapshot())
+            self._send(200, router.snapshot())
         else:
             self._send(404, {"error": "not found"})
 
@@ -79,11 +81,13 @@ class LBHandler(BaseHTTPRequestHandler):
             or self.headers.get("X-Session-Id")
         req_id = payload.get("req_id") or \
             f"{int(time.time()*1000)}-{threading.get_ident()}"
+        router = self.router
+        assert router is not None
         t0 = time.time()
-        fut = self.router.submit(job, req_id=req_id, session_id=sid,
-                                 timeout=self.router.max_queue_wait + 60)
+        fut = router.submit(job, req_id=req_id, session_id=sid,
+                            timeout=router.max_queue_wait + 60)
         try:
-            result = fut.result(timeout=self.router.max_queue_wait + 120)
+            result = fut.result(timeout=router.max_queue_wait + 120)
             total = time.time() - t0
             worker_url = result.pop("_worker", None) \
                 if isinstance(result, dict) else None
@@ -112,7 +116,7 @@ class LBHandler(BaseHTTPRequestHandler):
             self._send(code, {"error": f"{type(e).__name__}: {e}",
                               "elapsed_s": round(total, 2)})
 
-    def log_message(self, fmt, *args):
+    def log_message(self, format, *args):
         pass  # quiet; stats via /stats
 
 
