@@ -14,10 +14,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
+import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from parkllm.infer import ParkLLMRouter
+
+_REQ_LOG_LOCK = threading.Lock()
+_REQ_LOG_FH = None
+
+
+def req_log(rec):
+    global _REQ_LOG_FH
+    if _REQ_LOG_FH is None:
+        return
+    with _REQ_LOG_LOCK:
+        _REQ_LOG_FH.write(json.dumps(rec) + "\n")
+        _REQ_LOG_FH.flush()
 
 
 class LBHandler(BaseHTTPRequestHandler):
@@ -62,17 +77,40 @@ class LBHandler(BaseHTTPRequestHandler):
         # chat completions need a slot/session id for isolation tracking
         sid = payload.get("user") or payload.get("session_id") \
             or self.headers.get("X-Session-Id")
+        req_id = payload.get("req_id") or \
+            f"{int(time.time()*1000)}-{threading.get_ident()}"
         t0 = time.time()
-        fut = self.router.submit(job, req_id=None, session_id=sid,
+        fut = self.router.submit(job, req_id=req_id, session_id=sid,
                                  timeout=self.router.max_queue_wait + 60)
         try:
             result = fut.result(timeout=self.router.max_queue_wait + 120)
+            total = time.time() - t0
+            worker_url = result.pop("_worker", None) \
+                if isinstance(result, dict) else None
+            tm = (result or {}).get("timings", {}) \
+                if isinstance(result, dict) else {}
+            req_log({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                     "req_id": req_id, "session_id": sid,
+                     "endpoint": endpoint, "worker": worker_url,
+                     "total_s": round(total, 3),
+                     "prefill_ms": tm.get("prompt_ms"),
+                     "decode_ms": tm.get("predicted_ms"),
+                     "completion_tokens":
+                         (result or {}).get("tokens_predicted")
+                         if isinstance(result, dict) else None,
+                     "error": None})
             self._send(200, result)
         except Exception as e:
+            total = time.time() - t0
+            req_log({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                     "req_id": req_id, "session_id": sid,
+                     "endpoint": endpoint, "worker": None,
+                     "total_s": round(total, 3),
+                     "error": f"{type(e).__name__}: {e}"})
             code = 503 if "queue" in str(e).lower() or \
                 "healthy" in str(e).lower() else 500
             self._send(code, {"error": f"{type(e).__name__}: {e}",
-                              "elapsed_s": round(time.time() - t0, 2)})
+                              "elapsed_s": round(total, 2)})
 
     def log_message(self, fmt, *args):
         pass  # quiet; stats via /stats
@@ -87,7 +125,16 @@ def main():
     ap.add_argument("--queue-timeout", type=float, default=300.0)
     ap.add_argument("--inflight", type=int, default=0,
                     help="per-worker max inflight (0=auto from slots)")
+    ap.add_argument("--req-log", default=None,
+                    help="jsonl path for per-request records")
     args = ap.parse_args()
+
+    global _REQ_LOG_FH
+    if args.req_log:
+        from pathlib import Path
+        p = Path(args.req_log)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        _REQ_LOG_FH = open(p, "a")
 
     urls = []
     for w in args.workers.split(","):
@@ -95,16 +142,23 @@ def main():
         urls.append(w if w.startswith("http") else "http://" + w)
 
     router = ParkLLMRouter(urls, max_queue=args.max_queue,
-                           max_queue_wait=args.queue_timeout)
-    if args.inflight:
-        for wk in router.workers:
-            wk.max_inflight = args.inflight
-            wk.sem = __import__("threading").Semaphore(args.inflight)
+                           max_queue_wait=args.queue_timeout,
+                           per_worker_inflight=args.inflight or None)
 
     LBHandler.router = router
     srv = ThreadingHTTPServer(("127.0.0.1", args.port), LBHandler)
     print(f"parkllm lb on :{args.port} -> {urls} "
-          f"(queue={args.max_queue}, timeout={args.queue_timeout}s)")
+          f"(queue={args.max_queue}, timeout={args.queue_timeout}s, "
+          f"inflight={args.inflight or 'auto'})")
+
+    def _shutdown(signum, frame):
+        print("shutting down lb", flush=True)
+        srv.shutdown()
+        router.shutdown()
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, _shutdown)
+    signal.signal(signal.SIGINT, _shutdown)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

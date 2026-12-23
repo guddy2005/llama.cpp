@@ -33,6 +33,8 @@ class Worker:
         self.in_flight = 0
         self.healthy = True
         self.fail_count = 0
+        self.completed = 0
+        self.failed = 0
         self._lock = threading.Lock()
 
     def acquire(self):
@@ -54,12 +56,14 @@ class ParkLLMRouter:
     """Bounded async queue + least-loaded worker dispatch."""
 
     def __init__(self, urls, max_queue=256, health_interval=8.0,
-                 max_queue_wait=300.0):
-        self.workers = [Worker(u) for u in urls]
+                 max_queue_wait=300.0, per_worker_inflight=None):
+        self.workers = [Worker(u, per_worker_inflight)
+                        for u in urls]
         self.pending = queue.Queue(maxsize=max_queue)
         self.max_queue_wait = max_queue_wait
         self.stats = {"submitted": 0, "completed": 0, "failed": 0,
-                      "timed_out": 0, "queue_full": 0}
+                      "timed_out": 0, "queue_full": 0,
+                      "queue_wait_total_s": 0.0, "dispatched": 0}
         self._stats_lock = threading.Lock()
         self._stop = threading.Event()
         self._dispatcher = threading.Thread(target=self._dispatch_loop,
@@ -98,7 +102,10 @@ class ParkLLMRouter:
         s["queued"] = self.pending.qsize()
         s["active"] = sum(w.load() for w in self.workers)
         s["workers"] = [{"url": w.url, "in_flight": w.load(),
-                         "healthy": w.healthy} for w in self.workers]
+                         "healthy": w.healthy,
+                         "max_inflight": w.max_inflight,
+                         "completed": w.completed,
+                         "failed": w.failed} for w in self.workers]
         return s
 
     def shutdown(self):
@@ -146,6 +153,10 @@ class ParkLLMRouter:
                         job["future"].set_exception(
                             RuntimeError("no healthy workers"))
                 continue
+            waited = time.time() - job["enqueued"]
+            with self._stats_lock:
+                self.stats["queue_wait_total_s"] += waited
+                self.stats["dispatched"] += 1
             threading.Thread(target=self._run_job,
                              args=(worker, job), daemon=True,
                              name=f"parkllm-job-{job['req_id']}").start()
@@ -160,12 +171,16 @@ class ParkLLMRouter:
             endpoint = payload.pop("_endpoint", "/completion")
             result = self._http_post(worker.url + endpoint,
                                      payload, job["timeout"])
+            if isinstance(result, dict):
+                result["_worker"] = worker.url
             if not fut.done():
                 fut.set_result(result)
                 with self._stats_lock:
                     self.stats["completed"] += 1
+                worker.completed += 1
         except Exception as e:
             worker.fail_count += 1
+            worker.failed += 1
             if worker.fail_count >= 3:
                 worker.healthy = False
             with self._stats_lock:
