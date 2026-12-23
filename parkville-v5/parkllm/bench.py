@@ -139,6 +139,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--prompts", default=None,
                     help="file with one prompt per line")
+    ap.add_argument("--no-warmup", action="store_true",
+                    help="skip the single warmup generation")
     args = ap.parse_args()
 
     prompts = PARKVILLE_PROMPTS
@@ -160,6 +162,16 @@ def main():
 
     def get_url(wid):
         return args.url
+
+    # warmup: absorb one-time graph alloc / first-token cost outside timing
+    if not args.no_warmup:
+        if router is not None:
+            for w in router.workers:
+                chat_once(w.url,
+                          [{"role": "user", "content": "hi"}], 8, 60)
+        else:
+            chat_once(args.url,
+                      [{"role": "user", "content": "hi"}], 8, 60)
 
     barrier = threading.Barrier(args.concurrency)
     results = []

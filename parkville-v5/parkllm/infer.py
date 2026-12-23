@@ -53,7 +53,7 @@ class Worker:
 class ParkLLMRouter:
     """Bounded async queue + least-loaded worker dispatch."""
 
-    def __init__(self, urls, max_queue=256, health_interval=15.0,
+    def __init__(self, urls, max_queue=256, health_interval=8.0,
                  max_queue_wait=300.0):
         self.workers = [Worker(u) for u in urls]
         self.pending = queue.Queue(maxsize=max_queue)

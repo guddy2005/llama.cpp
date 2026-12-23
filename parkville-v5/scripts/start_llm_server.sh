@@ -6,7 +6,9 @@ set -u
 PORT="${LLM_PORT:-9931}"
 CTX="${CTX:-8192}"
 THREADS="${THREADS:-$(nproc 2>/dev/null || echo 8)}"
+TB="${TB:-$THREADS}"
 SLOTS="${SLOTS:-4}"
+EXTRA_ARGS="${EXTRA_ARGS:-}"
 HOST="${HOST:-127.0.0.1}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO_ROOT="$(cd "$ROOT/.." && pwd)"
@@ -54,8 +56,8 @@ nohup ./build/bin/llama-server \
   -m "$MODEL" \
   --alias parkville-loadtest \
   --host "$HOST" --port "$PORT" \
-  -c "$CTX" -np "$SLOTS" --threads "$THREADS" \
-  --jinja > "$LOG" 2>&1 &
+  -c "$CTX" -np "$SLOTS" --threads "$THREADS" --threads-batch "$TB" \
+  $EXTRA_ARGS --jinja > "$LOG" 2>&1 &
 PID=$!
 echo "started llama-server pid=$PID log=$LOG"
 
@@ -63,6 +65,11 @@ echo "started llama-server pid=$PID log=$LOG"
 for i in $(seq 1 120); do
   if curl -sf "http://$HOST:$PORT/health" >/dev/null 2>&1; then
     echo "READY after ${i}s: http://$HOST:$PORT/health"
+    # warmup: force graph alloc + first-token path so benchmarks don't pay it
+    curl -sf "http://$HOST:$PORT/v1/chat/completions" \
+      -H "Content-Type: application/json" \
+      -d '{"messages":[{"role":"user","content":"hi"}],"max_tokens":8}' \
+      >/dev/null 2>&1 && echo "warmup done"
     exit 0
   fi
   if ! kill -0 "$PID" 2>/dev/null; then
