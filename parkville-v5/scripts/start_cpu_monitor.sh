@@ -4,6 +4,7 @@
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+mkdir -p logs/parkllm/cpu
 
 if pgrep -f "parkllm.monitor" >/dev/null 2>&1; then
   echo "cpu monitor already running:"
