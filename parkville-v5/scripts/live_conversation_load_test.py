@@ -239,6 +239,13 @@ def main():
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--think-min", type=float, default=4.0)
     ap.add_argument("--think-max", type=float, default=25.0)
+    ap.add_argument("--max-turns", type=int, default=0,
+                    help="cap turns per session (0 = full script)")
+    ap.add_argument("--no-think", action="store_true",
+                    help="burst mode: no think time, pauses or reconnects")
+    ap.add_argument("--turn-grace", type=int, default=300,
+                    help="seconds after stage_end a session may keep "
+                         "sending remaining turns (no message drops)")
     ap.add_argument("--long-pause", type=float, default=0.08,
                     help="probability of a 30-120s pause mid-conversation")
     ap.add_argument("--reconnect", type=float, default=0.10,
@@ -289,6 +296,8 @@ def main():
             fh.flush()
 
     def think():
+        if args.no_think:
+            return
         if random.random() < args.long_pause:
             time.sleep(random.uniform(30, 120))
         else:
@@ -300,15 +309,19 @@ def main():
         # occasionally trim/extend script for variety
         if random.random() < 0.3 and len(script) > 3:
             script = script[:random.randint(3, len(script))]
+        if args.max_turns:
+            script = script[:args.max_turns]
         sid = None
         first = True
+        cust_end = target_stage_end + args.turn_grace
         for turn, q in enumerate(script):
-            if stop_all.is_set() or time.time() > target_stage_end:
+            if stop_all.is_set() or time.time() > cust_end:
                 break
             if not first:
                 think()
                 # simulated disconnect/reconnect with same session
-                if sid and random.random() < args.reconnect:
+                if sid and not args.no_think and \
+                        random.random() < args.reconnect:
                     C["reconnected"] += 1
                     time.sleep(random.uniform(10, 40))
             rid = f"{cid}-m{turn+1}"
@@ -394,8 +407,8 @@ def main():
             # drain loop below waits on in_flight instead
 
         spawner()
-        # drain: let remaining customers finish current think+turn
-        drain_end = time.time() + args.think_max + args.timeout
+        # drain: sessions may keep sending remaining turns until cust_end
+        drain_end = stage_end + args.turn_grace + args.timeout
         while time.time() < drain_end and C["in_flight"] > 0:
             if stop_all.is_set():
                 break
