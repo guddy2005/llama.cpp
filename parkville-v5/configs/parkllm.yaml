@@ -1,0 +1,37 @@
+# ParkLLM CPU inference tuning - single source of truth.
+# Scripts read these via env vars with these values as defaults.
+# Rollback: scripts/rollback_llm.sh restores the baseline below.
+
+model: parkville_v1-q8_0.gguf        # or parkville_v1-q4_k_m.gguf after conversion
+
+# ---- single worker (baseline/rollback) ----
+single:
+  port: 9931
+  ctx: 16384                        # total context; /slots per worker
+  slots: 4                          # -np : max simultaneous generations
+  threads: 8                        # -t  : generation threads (= vCPU)
+  threads_batch: 8                  # -tb : prompt/batch threads
+  batch: 2048                       # -b  : logical batch (default ok)
+  ubatch: 512                       # -ub : physical micro-batch (chunked prefill)
+  extra_args: "-ctk q8_0 -ctv q8_0 -fa on --poll 100"
+
+# ---- multi-worker behind LB ----
+workers:
+  count: 2                          # benchmark 1..4 before choosing
+  port0: 9931
+  lb_port: 9930
+  threads_total: 8                  # split across workers (min 2 each)
+  slots_per_worker: 4
+  ctx_per_worker: 16384
+  inflight_per_worker: 0            # 0 = match slots
+  max_queue: 512
+  queue_timeout_s: 300
+
+# ---- agent api ----
+agent:
+  port: 8474
+  llm_url: http://127.0.0.1:9930    # point at LB; use 9931 for single worker
+
+# ---- safety ----
+min_mem_available_mb: 2500          # abort worker start below this
+swap_growth_abort_mb: 2048          # load-test abort if swap grows > this
