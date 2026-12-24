@@ -22,7 +22,7 @@ EXTRA_ARGS="${EXTRA_ARGS:--fa on --poll 100}"
 MIN_FREE_MB="${MIN_FREE_MB:-2500}"
 PER_THREADS=$(( TOTAL_THREADS / WORKERS ))
 [ "$PER_THREADS" -lt 1 ] && PER_THREADS=1
-MODEL="$ROOT/models/merged/parkville_v1-q8_0.gguf"
+MODEL="${MODEL_PATH:-$ROOT/models/merged/parkville_v1-q8_0.gguf}"
 [ -f "$MODEL" ] || MODEL=$(ls "$ROOT"/models/merged/*parkville*.gguf 2>/dev/null | head -1)
 
 START_LB=1
