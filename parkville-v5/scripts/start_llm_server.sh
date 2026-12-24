@@ -17,16 +17,19 @@ mkdir -p "$LOG_DIR"
 TS="$(date +%Y%m%d_%H%M%S)"
 LOG="$LOG_DIR/server_${TS}.log"
 
-# ---- locate existing GGUF (never download, never modify) ----
-MODEL=""
-for cand in \
+# ---- locate GGUF (never download, never modify) ----
+# MODEL_PATH env overrides auto-detection (e.g. q4_k_m variant)
+MODEL="${MODEL_PATH:-}"
+if [ -z "$MODEL" ]; then
+  for cand in \
   "$ROOT/models/merged/parkville_v2-q8_0.gguf" \
   "$ROOT/models/merged/parkville_v1-q8_0.gguf" \
   "$ROOT/models/merged/"*parkville*.gguf \
   "$REPO_ROOT/models/"*parkville*.gguf \
   "$ROOT/models/"*parkville*.gguf; do
   if [ -f "$cand" ]; then MODEL="$cand"; break; fi
-done
+  done
+fi
 if [ -z "$MODEL" ]; then
   echo "ERROR: no parkville GGUF found under $ROOT/models or $REPO_ROOT/models" >&2
   exit 1
